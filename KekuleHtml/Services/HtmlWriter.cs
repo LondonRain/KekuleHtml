@@ -127,9 +127,12 @@ section {
 /*__MARYHILL_COLOURS__*/
 .number {
     display: inline-block;
-    /* per-generation width, set on the enclosing <section> (see GetWidthEmForGeneration); falls back to 6em */
-    width: var(--kekule-number-width, 6em);
+    /* room for as many digits as set on the enclosing <section> (see GetNumberColumnDigits), plus a gap before the name.
+       1ch is the width of a zero in the font actually used, and tabular figures make every digit just as wide,
+       so the column fits in whatever font the system provides. */
+    width: calc(var(--kekule-number-digits, 10) * 1ch + 0.5em);
     font-weight: bold;
+    font-variant-numeric: tabular-nums;
 }
 .dates {
     color: #555;
@@ -711,7 +714,7 @@ window.addEventListener('afterprint', function()
 
         foreach (var generation in familyTree.Generations)
         {
-            html.AppendLine($"<section id=\"gen{generation.GenerationNumber}\" style=\"--kekule-number-width: {GetWidthEmForGeneration(generation)}em;\">");
+            html.AppendLine($"<section id=\"gen{generation.GenerationNumber}\" style=\"--kekule-number-digits: {GetNumberColumnDigits(generation)};\">");
 
             // h3 as nested in the ancestor list; it keeps the look of an h2, see .sectionHeading h3
             WriteSectionHeading(html, "h3", $"{generation.ExternalName}: {generation.Description}");
@@ -1419,14 +1422,14 @@ function showFocusCopied()
     }
 
     /// <summary>
-    /// Gets the column width (in <c>em</c>) for the Kekule numbers of a whole generation.
+    /// Gets the number of digits the column for the Kekule numbers of a whole generation has room for.
     /// </summary>
     /// <remarks>
-    /// In the page's bold Segoe UI font every digit shares the same advance (~0.575em), so the required width depends solely on the digit count
-    /// of the largest number in the generation. The result is snapped to a small set of tiers so narrow generations stay compact while wide ones
-    /// stop overlapping the name. 12em covers the 20-digit maximum (generation 63, ulong.MaxValue).
+    /// The CSS turns this into a width in <c>ch</c>, which fits in any font as the digits are tabular (see <c>.number</c>).
+    /// The digit count of the largest number in the generation is snapped to a small set of tiers, so the name column of the
+    /// earlier generations lines up while wide ones stop overlapping the name. 20 digits cover the maximum (generation 63, ulong.MaxValue).
     /// </remarks>
-    private static int GetWidthEmForGeneration(Generation generation)
+    private static int GetNumberColumnDigits(Generation generation)
     {
         var maxNumber = generation.Persons.Count == 0
             ? 0UL
@@ -1436,10 +1439,10 @@ function showFocusCopied()
 
         return digits switch
         {
-            <= 10 => 6,
-            <= 13 => 8,
-            <= 16 => 10,
-            _ => 12,
+            <= 10 => 10,
+            <= 13 => 13,
+            <= 16 => 16,
+            _ => 20,
         };
     }
 
