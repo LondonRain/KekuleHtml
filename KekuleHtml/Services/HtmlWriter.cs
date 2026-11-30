@@ -31,6 +31,27 @@ public static class HtmlWriter
 <script src="https://unpkg.com/leaflet.fullscreen@5.3.3/dist/Control.FullScreen.umd.js"
      integrity="sha256-76nJS+hRncotlJSYGPCYqK1sdV0PH6ZgvifqNus3K/w="
      crossorigin=""></script>
+<script>
+// "save page as -> complete" in chrome/firefox stores the files above next to the page, but keeps integrity and
+// crossorigin. a page opened via file:// cannot make cors requests, so both attributes block these local copies
+// and the map breaks. load them again without the two attributes. the cdn urls of the generated page never start
+// with file: and stay protected by their hash.
+document.querySelectorAll('link[integrity], script[integrity]').forEach(function(blocked)
+{
+    const url = blocked.href || blocked.src;
+    if (!url.startsWith('file:'))
+        return;
+
+    // document.write keeps the order, so both scripts have run before the map script.
+    // note: no quote directly after src= or href=, the unit tests would take this for another external file.
+    document.write(blocked.tagName === 'LINK'
+        ? '<link rel="stylesheet" href=' + JSON.stringify(url) + '>'
+        : '<script src=' + JSON.stringify(url) + '><\/script>');
+
+    // otherwise a copy saved again would keep the blocked tag as well.
+    blocked.remove();
+});
+</script>
 <style>
 body {
     font-family: Segoe UI, sans-serif;
@@ -725,6 +746,11 @@ overflow-wrap: anywhere;
         html.AppendLine("<script>");
 
         html.AppendLine("""
+// "save page as -> complete" in chrome/firefox stores the current dom, i.e. the finished map with everything
+// leaflet put into and onto the container. this script then runs again in the saved copy and would build a
+// second map on top. so always start from the container exactly as written above.
+document.getElementById('migrationMap').outerHTML = '<div id="migrationMap"></div>';
+
 const migrationMap = L.map('migrationMap');
 
 migrationMap.addControl(new L.Control.FullScreen());
