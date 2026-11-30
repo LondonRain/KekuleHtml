@@ -160,6 +160,10 @@
     <value>Kekule list for {0}</value>
     <comment>{0} = name of the start person.</comment>
   </data>
+  <data name="HtmlHeadingAncestorList" xml:space="preserve">
+    <value>Ancestors by generation</value>
+    <comment>Heading of the section wrapping all generations; not listed in the table of contents.</comment>
+  </data>
   <data name="HtmlHeadingMigrationMap" xml:space="preserve">
     <value>Geographic distribution of the ancestral lines</value>
   </data>
@@ -194,6 +198,10 @@
   <data name="HtmlFocusCopy" xml:space="preserve">
     <value>Copy</value>
     <comment>Label of the button copying the research-focus section as plain text to the clipboard.</comment>
+  </data>
+  <data name="HtmlSectionPrint" xml:space="preserve">
+    <value>Print</value>
+    <comment>Label of the button next to every section heading that prints only this section.</comment>
   </data>
   <data name="HtmlHeadingTableOfContents" xml:space="preserve">
     <value>Contents</value>

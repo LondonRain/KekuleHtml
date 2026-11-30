@@ -153,6 +153,9 @@
   <data name="HtmlHeadingKekuleListFor" xml:space="preserve">
     <value>Kekule-Liste für {0}</value>
   </data>
+  <data name="HtmlHeadingAncestorList" xml:space="preserve">
+    <value>Ahnenliste nach Generationen</value>
+  </data>
   <data name="HtmlHeadingMigrationMap" xml:space="preserve">
     <value>Geographische Verteilung der Ahnenlinien</value>
   </data>
@@ -179,6 +182,9 @@
   </data>
   <data name="HtmlFocusCopy" xml:space="preserve">
     <value>Kopieren</value>
+  </data>
+  <data name="HtmlSectionPrint" xml:space="preserve">
+    <value>Drucken</value>
   </data>
   <data name="HtmlHeadingTableOfContents" xml:space="preserve">
     <value>Inhalt</value>

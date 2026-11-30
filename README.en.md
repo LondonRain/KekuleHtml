@@ -28,13 +28,13 @@
 
 Based on a [GEDCOM](https://en.wikipedia.org/wiki/GEDCOM) file, it generates a compact HTML family tree according to [Kekule](https://en.wikipedia.org/wiki/Ahnentafel), which can help, for example, with navigating your own data and the directory structures of your sources.
 
-In addition, it generates generational statistics and—provided geodata is available—a map that allows you to visualize migration patterns across different generations and family branches. A further section summarizes the most common places and family names per family branch, showing at a glance where the bulk of your research data lies.
+In addition, it generates generational statistics and - provided geodata is available - a map that allows you to visualize migration patterns across different generations and family branches. A further section summarizes the most common places and family names per family branch, showing at a glance where the bulk of your research data lies.
 
 ## Requirements
 
 - > ℹ️ The application requires the [.NET 10 runtime environment](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). For Windows, the version **".NET Desktop Runtime for Windows x64"** is usually required from the .NET download page. For use on macOS, see the ["macOS and Linux"](#macos-and-linux) section.
 - To ensure that date values are imported correctly, they must comply with the [GEDCOM standard](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#date). For example, German month names do not work.
-- For the map functionality, locations must have been georeferenced. The program does not perform its own georeferencing based on place names. See the section [“Geographic Distribution of Ancestral Lines”](#geographic-distribution-of-ancestral-lines).
+- For the map functionality, locations must have been georeferenced. The program does not perform its own georeferencing based on place names. See the section ["Geographic Distribution of Ancestral Lines"](#geographic-distribution-of-ancestral-lines).
 
 ## Usage
 
@@ -53,7 +53,7 @@ There is also a user interface. To use it, run `KekuleHtmlUi.exe`.
 
 ![User Interface](img/ui.png)
 
-You can select a GEDCOM file using “Browse...”. Alternatively, you can drag and drop the file (e.g., from Windows Explorer) onto the window to open it. Under “Select Starting Person...”, you can open a drop-down list to specify the starting person. Typing in the text field filters the drop-down list accordingly. Under “Generations” you can limit the output to a specified number of generations. You can use the checkbox to specify whether the file generated after clicking “Create HTML File” should open directly.
+You can select a GEDCOM file using "Browse...". Alternatively, you can drag and drop the file (e.g., from Windows Explorer) onto the window to open it. Under "Select Starting Person...", you can open a drop-down list to specify the starting person. Typing in the text field filters the drop-down list accordingly. Under "Generations" you can limit the output to a specified number of generations. You can use the checkbox to specify whether the file generated after clicking "Create HTML File" should open directly.
 
 ### macOS and Linux
 
@@ -102,7 +102,7 @@ If geolocated places are available for individuals ([LATI and LONG tags](https:/
 
 #### Data Basis
 
-As the basis for the map, the following events are collected for each person, including name, date, family branch, and location—if a location with coordinates is available:
+As the basis for the map, the following events are collected for each person, including name, date, family branch, and location - if a location with coordinates is available:
 - Place of birth
 - Place of marriage
 - Place of death
@@ -121,7 +121,7 @@ If event clusters from multiple family branches exist at a single location, they
 
 ![Cluster with Offset](img/migration_map_offset.png)
 
-Clicking on one of the clusters opens a pop-up showing the place name, the number of events, and the time period of the events. Under “Details,” you’ll find an alphabetically sorted list of the people associated with that location, including their birth (*), death (✝), and marriage (⚭) years, as well as the time period during which they lived there (⌂).
+Clicking on one of the clusters opens a pop-up showing the place name, the number of events, and the time period of the events. Under "Details," you'll find an alphabetically sorted list of the people associated with that location, including their birth (*), death (✝), and marriage (⚭) years, as well as the time period during which they lived there (⌂).
 
 ![Cluster Details](img/migration_map_details.png)
 
@@ -135,20 +135,27 @@ Each card shows a coloured dot representing the family branch in the header, alo
 
 - **Key figures:** The number of different places, family names and individuals in the family branch.
 - **Top places (events):** the most common places, counted by events (as on the map), meaning that a person may appear multiple times at a single place.
-- **Top family names (persons):** the most common family names, counted by people – each person is counted exactly once.
+- **Top family names (persons):** the most common family names, counted by people - each person is counted exactly once.
 
 Both rankings show up to five entries.
 
-Unlike on the map, places **without** coordinates are also included in the count here – only the place name counts. Individuals are counted only once, even across [pedigree collapse](https://en.wikipedia.org/wiki/Pedigree_collapse). Common placeholders for unknown family names are omitted.
+Unlike on the map, places **without** coordinates are also included in the count here - only the place name counts. Individuals are counted only once, even across [pedigree collapse](https://en.wikipedia.org/wiki/Pedigree_collapse). Common placeholders for unknown family names are omitted.
 
 To the right of the heading, there is a Copy button. It copies the entire section (the summary bar and all four cards) as plain text to the clipboard. This allows you to share your own research focus areas in a forum, an email or a chat, for example, without having to send a screenshot.
 
 ### Kekule List
-In the actual ancestor list, all individuals for each generation are displayed in a compact format. Here, too, Mary Hill’s color-coding system is used.
+In the actual ancestor list, all individuals for each generation are displayed in a compact format. Here, too, Mary Hill's color-coding system is used.
 
 For each generation, the time period covering births and deaths is displayed, and the average and median lifespans for that generation are calculated.
 
 ![Ancestor List](img/kekule.png)
+
+### Printing
+To the right of every section heading, there is a Print button. It prints only that one section, for example the map or a single generation. The heading "Ancestors by generation" lets you print all generations together.
+
+When printed on their own, the timeline and the map come out in landscape. The map then shows the area currently visible on screen.
+
+The Print button at the top heading prints the whole document.
 
 ## Dependencies
 

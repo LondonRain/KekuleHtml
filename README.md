@@ -150,6 +150,13 @@ Pro Generation wird der Zeitraum der vorkommenden Geburten und Todesfälle ausge
 
 ![Ahnenliste](img/kekule.png)
 
+### Drucken
+Rechts neben jeder Abschnittsüberschrift gibt es einen Drucken-Knopf. Er druckt nur diesen einen Abschnitt, zum Beispiel die Karte oder eine einzelne Generation. Über die Überschrift "Ahnenliste nach Generationen" lassen sich alle Generationen zusammen drucken.
+
+Druckt man die Zeitleiste oder die Karte einzeln, kommen sie im Querformat aufs Papier. Die Karte zeigt dabei den Ausschnitt, der gerade auf dem Bildschirm zu sehen ist.
+
+Der Drucken-Knopf an der obersten Überschrift druckt das gesamte Dokument.
+
 ## Abhängigkeiten
 
 - **KekuleHtml** nutzt [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom) zum Parsen der GEDCOM-Datei.

@@ -46,7 +46,7 @@ There is a thread on the [Ahnenblatt Support Portal](https://www.ahnenblattporta
 
 ### Installation
 
-The downloaded archive file containing the plugin version must – like all other Ahnenblatt plugins – be extracted and then placed in `%USERPROFILE%\Documents\Ahnenblatt\PlugIns`. (e.g: `"C:\Users\Max Mustermann\Documents\Ahnenblatt\PlugIns"`) The folder structure will then look as follows:
+The downloaded archive file containing the plugin version must - like all other Ahnenblatt plugins - be extracted and then placed in `%USERPROFILE%\Documents\Ahnenblatt\PlugIns`. (e.g: `"C:\Users\Max Mustermann\Documents\Ahnenblatt\PlugIns"`) The folder structure will then look as follows:
 
 ```
 Documents/

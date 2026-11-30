@@ -160,6 +160,15 @@ namespace KekuleHtml.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ancestors by generation.
+        /// </summary>
+        internal static string HtmlHeadingAncestorList {
+            get {
+                return ResourceManager.GetString("HtmlHeadingAncestorList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Kekule list for {0}.
         /// </summary>
         internal static string HtmlHeadingKekuleListFor {
@@ -246,6 +255,15 @@ namespace KekuleHtml.Properties {
         internal static string HtmlFocusCopy {
             get {
                 return ResourceManager.GetString("HtmlFocusCopy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Print.
+        /// </summary>
+        internal static string HtmlSectionPrint {
+            get {
+                return ResourceManager.GetString("HtmlSectionPrint", resourceCulture);
             }
         }
 

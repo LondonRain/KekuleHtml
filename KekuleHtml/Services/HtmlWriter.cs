@@ -103,6 +103,10 @@ a:hover {
 section {
     page-break-inside: avoid;
 }
+/* the wrapper around all generations is far longer than a page, so it has to be allowed to break */
+#ancestorList {
+    page-break-inside: auto;
+}
 
 /* single person entries */
 .person {
@@ -144,6 +148,32 @@ section {
     margin-bottom: 2rem;
     border: 1px solid #ddd;
 }
+/* while the map is prepared for printing on its own, the section takes the size of an A4 landscape page, so leaflet lays out
+   exactly what goes on paper. a css pixel is 1/96 inch when printed: A4 landscape is 1123 x 794 px, less 0.5in browser margins
+   (48px, firefox's default; chrome's are smaller) that leaves 1027 x 698 px, less the body margin (32px) and a little slack.
+   other paper sizes can be fitted via the scaling of the print dialog.
+   the map gets whatever height the legend leaves, so a legend wrapping onto two lines cannot push it onto a second page.
+   fixed pixels on purpose: leaflet measures the container on screen, and the print layout has to keep that very size. */
+#migration.mapPrint
+{
+    display: flex;
+    flex-direction: column;
+    height: 660px;
+}
+/* not printed anyway (see the print rules), and it must not take room from the map while leaflet measures it */
+#migration.mapPrint > .sectionHeading
+{
+    display: none;
+}
+#migration.mapPrint #migrationMap
+{
+    flex: 1;
+    min-height: 0;
+
+    width: 1020px;
+    height: auto;
+    margin: 0 auto;
+}
 .migrationLegend
 {
     display: flex;
@@ -180,32 +210,47 @@ section {
 
 /* research focus dashboard */
 
-/* the heading shares its line with the copy button, so the button needs no line of its own */
-.focusHeading
+/* every section heading shares its line with the section's buttons, so the buttons need no line of their own */
+.sectionHeading
 {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.25rem;
 
     /* the bottom margin an h2 would contribute itself (browser default 0.83em at 1.5rem font size).
-       it lives here because the h2 inside this flex row has none - flex items do not collapse margins,
-       so leaving it on the h2 would make this row taller and push the button below the heading's centre. */
+       it lives here because the heading inside this flex row has none - flex items do not collapse margins,
+       so leaving it on the heading would make this row taller and push the buttons below the heading's centre. */
     margin: 2rem 0 calc(0.83 * 1.5rem);
 }
-.focusHeading h2
+.sectionHeading h1,
+.sectionHeading h2,
+.sectionHeading h3
 {
-    /* margins moved to the flex container above, so the button stays on the heading's centre line */
-    margin: 0;
+    /* margins moved to the flex container above, so the buttons stay on the heading's centre line.
+       the auto margin pushes the buttons to the far right of the line, flush with the content below;
+       together with the gap the padding keeps the former 1rem distance between heading and buttons. */
+    margin: 0 auto 0 0;
+    padding-right: 0.75rem;
+}
+/* the generations are nested in the ancestor list and therefore h3, but keep the size they had as h2 */
+.sectionHeading h3
+{
+    font-size: 1.5em;
+}
+/* the line of the main heading, the only one directly in the body: the margins of the h1 itself
+   (browser default 0.67em at 2rem font size on top, 1rem below as set for h1 above) */
+body > .sectionHeading
+{
+    margin: calc(0.67 * 2rem) 0 1rem;
 }
 
-/* the only interactive control of the document: a flat icon, no frame, no background of its own */
-.copyButton
+/* the interactive controls of the document: flat icons, no frame, no background of their own */
+.iconButton
 {
-    /* pushed to the far right of the heading line, flush with the cards below */
-    margin-left: auto;
-
     /* anchors the absolutely positioned label */
     position: relative;
+
+    flex: none;
 
     display: inline-flex;
     align-items: center;
@@ -227,22 +272,28 @@ section {
     transition: background 0.15s ease, color 0.15s ease;
 }
 /* no outline reset: the browser's focus ring follows the border-radius on its own */
-.copyButton:hover
+.iconButton:hover
 {
     background: #f0f0f0;
     color: #222;
 }
-.copyIcon
+.icon
 {
     width: 1.25rem;
     height: 1.25rem;
 }
 /* the label is taken out of the flow entirely, so neither the icon nor the heading moves when it appears */
-.copyLabel
+.iconLabel
 {
     position: absolute;
     right: 100%;
     margin-right: 0.4rem;
+
+    /* the label of the rightmost button slides over its neighbour, so it brings its own background */
+    z-index: 1;
+    padding: 0 0.25rem;
+    border-radius: 3px;
+    background: white;
 
     opacity: 0;
     transform: translateX(0.35rem);
@@ -256,34 +307,34 @@ section {
 
     transition: opacity 0.15s ease, transform 0.15s ease;
 }
-.copyButton:hover .copyLabel,
-.copyButton:focus-visible .copyLabel
+.iconButton:hover .iconLabel,
+.iconButton:focus-visible .iconLabel
 {
     opacity: 1;
     transform: translateX(0);
 }
-/* success: the icon becomes a check mark and turns green for a second */
+/* copy success: the icon becomes a check mark and turns green for a second */
 .copyIconDone
 {
     display: none;
 }
-.copyButton.copied
+.iconButton.copied
 {
     color: #2E7D32;
 }
-.copyButton.copied .copyIconCopy
+.iconButton.copied .copyIconCopy
 {
     display: none;
 }
-.copyButton.copied .copyIconDone
+.iconButton.copied .copyIconDone
 {
     display: block;
 }
 @media (prefers-reduced-motion: reduce)
 {
-    .copyLabel,
-    .copyButton:hover .copyLabel,
-    .copyButton:focus-visible .copyLabel
+    .iconLabel,
+    .iconButton:hover .iconLabel,
+    .iconButton:focus-visible .iconLabel
     {
         transform: none;
     }
@@ -448,10 +499,48 @@ overflow-wrap: anywhere;
 /* controls are meaningless on paper */
 @media print
 {
-    .copyButton,
-    .copySource
+    .iconButton,
+    .copySource,
+    .leaflet-control-zoom,
+    .leaflet-control-zoom-fullscreen
     {
         display: none;
+    }
+}
+
+/* printing a single section via its print button. the button's script marks the body, the section and - for a generation -
+   the ancestor list around it. ctrl+p marks nothing, so it keeps printing the whole document as before. */
+@media print
+{
+    @page landscape
+    {
+        size: landscape;
+    }
+
+    /* everything but the section. the main heading names the starting person and stays for the generations only (printTitle).
+       it is the only heading line directly in the body, all others are inside their sections.
+       the heading of the ancestor list and the one of the map are left out, the main heading says it all and the map wants the room. */
+    body.printSection > *:not(.printTarget):not(.printTargetParent):not(.sectionHeading),
+    body.printSection:not(.printTitle) > .sectionHeading,
+    body.printSection .printTargetParent > *:not(.printTarget),
+    body.printSection #ancestorList.printTarget > .sectionHeading,
+    body.printSection #migration.printTarget > .sectionHeading
+    {
+        display: none;
+    }
+
+    /* the timeline and the map are wider than high, so they are printed in landscape.
+       the page name sits on the body rather than on the section: firefox appends an empty page after a named element otherwise. */
+    body.printSection:has(> #timeline.printTarget, > #migration.printTarget)
+    {
+        page: landscape;
+    }
+
+    /* the timeline keeps its fixed width on screen and is scaled down to the width of the page (see its viewBox) */
+    body.printSection #timeline.printTarget .timeline
+    {
+        width: 100%;
+        height: auto;
     }
 }
 </style>
@@ -484,6 +573,87 @@ overflow-wrap: anywhere;
         return sb.ToString();
     }
 
+    /// <summary>
+    /// The printer icon of the print buttons, drawn like the copy icon: strokes only, coloured via currentColor so hover can change it.
+    /// The sheets in the tray and in the output end at the housing as open paths, so nothing has to be covered up and the icon
+    /// stays correct on any background.
+    /// </summary>
+    private const string PRINT_ICON = """
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M7 9V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v5"/>
+<path d="M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+<path d="M7 14v6a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-6z"/>
+</svg>
+""";
+
+    /// <summary>
+    /// Prints a single section via its print button. Written before all sections, as the map registers its print preparation here.
+    /// </summary>
+    private const string PRINT_SCRIPT = """
+<script>
+// the print button of a section marks the section and the body, the print stylesheet then hides everything else.
+// ctrl+p marks nothing, so it keeps printing the whole document. so does the print button of the main heading,
+// which is not inside any section.
+
+// sections that have to prepare themselves for paper register here, keyed by their id:
+// prepare(done) calls done() once the section is ready, restore() undoes the preparation after printing.
+const sectionPrintHooks = {};
+
+// the section currently being printed, null otherwise
+let printedSection = null;
+
+document.addEventListener('click', function(e)
+{
+    const button = e.target.closest('.printButton');
+
+    // a second click while a section is still being prepared is ignored
+    if (!button || printedSection)
+        return;
+
+    // the button of the main heading: the whole document, just like ctrl+p
+    if (!button.closest('section'))
+    {
+        window.print();
+        return;
+    }
+
+    printedSection = button.closest('section');
+    printedSection.classList.add('printTarget');
+
+    // a generation is nested in the ancestor list, which therefore has to stay visible itself
+    printedSection.parentElement.closest('section')?.classList.add('printTargetParent');
+
+    document.body.classList.add('printSection');
+
+    // the main heading names the starting person, which only matters on printed generations
+    if (printedSection.closest('#ancestorList'))
+        document.body.classList.add('printTitle');
+
+    const hooks = sectionPrintHooks[printedSection.id];
+
+    if (hooks)
+        hooks.prepare(function() { window.print(); });
+    else
+        window.print();
+});
+
+// fired after printing as well as after cancelling the dialog
+window.addEventListener('afterprint', function()
+{
+    if (!printedSection)
+        return;
+
+    sectionPrintHooks[printedSection.id]?.restore();
+
+    document.body.classList.remove('printSection', 'printTitle');
+    printedSection.parentElement.closest('section')?.classList.remove('printTargetParent');
+    printedSection.classList.remove('printTarget');
+
+    printedSection = null;
+});
+</script>
+""";
+
     #endregion
 
     #region Write
@@ -513,7 +683,10 @@ overflow-wrap: anywhere;
 
         html.AppendLine(CSS.Replace("/*__MARYHILL_COLOURS__*/", BuildColourCss()));
 
-        html.AppendLine($"<h1>{string.Format(Resources.HtmlHeadingKekuleListFor, EscapeHtml(rootPerson.GetFormattedName()))}</h1>");
+        html.AppendLine(PRINT_SCRIPT);
+
+        // the main heading carries the print button for the whole document, which does just what ctrl+p does
+        WriteSectionHeading(html, "h1", string.Format(Resources.HtmlHeadingKekuleListFor, rootPerson.GetFormattedName()));
 
         WriteTableOfContents(html, familyTree, HasTimeline(familyTree), migrationClusters.Any(), researchFocusCards.Any());
 
@@ -523,11 +696,17 @@ overflow-wrap: anywhere;
 
         WriteResearchFocus(html, researchFocusCards);
 
+        // all generations in one wrapper, so the whole list can be printed at once. it has no entry in the table of contents.
+        html.AppendLine("<section id=\"ancestorList\">");
+
+        WriteSectionHeading(html, "h2", Resources.HtmlHeadingAncestorList);
+
         foreach (var generation in familyTree.Generations)
         {
             html.AppendLine($"<section id=\"gen{generation.GenerationNumber}\" style=\"--kekule-number-width: {GetWidthEmForGeneration(generation)}em;\">");
 
-            html.AppendLine($"<h2>{generation.ExternalName}: {generation.Description}</h2>");
+            // h3 as nested in the ancestor list; it keeps the look of an h2, see .sectionHeading h3
+            WriteSectionHeading(html, "h3", $"{generation.ExternalName}: {generation.Description}");
 
             WriteStatistics(html, generation);
 
@@ -537,12 +716,39 @@ overflow-wrap: anywhere;
             html.AppendLine("</section>");
         }
 
+        html.AppendLine("</section>");
+
         html.AppendLine("""
 </body>
 </html>
 """);
 
         File.WriteAllText(fileName, html.ToString(), Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Writes the heading line of a section: the heading itself, the section's own buttons, if any, and the print button every section has.
+    /// Also used for the main heading, whose print button prints the whole document, as it is not inside a section.
+    /// </summary>
+    /// <param name="heading">Plain text, escaped here, as it goes into the heading as well as into the button's aria-label.</param>
+    private static void WriteSectionHeading(StringBuilder html, string tag, string heading, string? buttons = null)
+    {
+        html.AppendLine("<div class=\"sectionHeading\">");
+        html.AppendLine($"<{tag}>{EscapeHtml(heading)}</{tag}>");
+
+        if (buttons != null)
+            html.AppendLine(buttons);
+
+        // the print button is the rightmost one in every section.
+        // its visible label is the same everywhere, so a screen reader listing all buttons could not tell them apart:
+        // the aria-label adds the heading. it starts with the visible label, so voice control ("click print") still finds the button.
+        var ariaLabel = EscapeHtml($"{Resources.HtmlSectionPrint}: {heading}");
+
+        html.AppendLine($"<button type=\"button\" class=\"iconButton printButton\" aria-label=\"{ariaLabel}\"><span class=\"iconLabel\">{Resources.HtmlSectionPrint}</span>");
+        html.AppendLine(PRINT_ICON);
+        html.AppendLine("</button>");
+
+        html.AppendLine("</div>");
     }
 
     private static void WriteTableOfContents(StringBuilder html, FamilyTree familyTree, bool hasTimeline, bool hasMigrationMap, bool hasResearchFocus)
@@ -590,9 +796,10 @@ overflow-wrap: anywhere;
         }
 
         html.AppendLine("<section id=\"timeline\">");
-        html.AppendLine($"<h2>{Resources.HtmlHeadingTimeline}</h2>");
+        WriteSectionHeading(html, "h2", Resources.HtmlHeadingTimeline);
 
-        html.AppendLine($"<svg class=\"timeline\" width=\"{chartWidth}\" height=\"{chartHeight}\" xmlns=\"http://www.w3.org/2000/svg\">");
+        // the viewBox changes nothing on screen, but lets the print stylesheet scale the chart down to the width of the page
+        html.AppendLine($"<svg class=\"timeline\" width=\"{chartWidth}\" height=\"{chartHeight}\" viewBox=\"0 0 {chartWidth} {chartHeight}\" xmlns=\"http://www.w3.org/2000/svg\">");
 
         // --- background lines (every 50 years)
 
@@ -709,7 +916,7 @@ overflow-wrap: anywhere;
 
         // note: the anchor id lives on the <section>; the Leaflet container div below keeps the separate id "migrationMap", so the two must not be merged.
         html.AppendLine("<section id=\"migration\">");
-        html.AppendLine($"<h2>{Resources.HtmlHeadingMigrationMap}</h2>");
+        WriteSectionHeading(html, "h2", Resources.HtmlHeadingMigrationMap);
 
         html.AppendLine($"""
 <div class="migrationLegend">
@@ -755,7 +962,8 @@ const migrationMap = L.map('migrationMap');
 
 migrationMap.addControl(new L.Control.FullScreen());
 
-L.tileLayer(
+// kept, as printing waits for its tiles
+const migrationTiles = L.tileLayer(
     'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
     {
         maxZoom: 18,
@@ -892,6 +1100,73 @@ if (bounds.length > 0)
             padding: [40, 40]
         });
 }
+
+// printing the map on its own: the area visible on screen is fitted onto a landscape page (see #migration.mapPrint).
+// the area is kept rather than the zoom: the zoom follows the size of the paper, in or out. fitBounds never cuts off any of
+// the visible area, so where the paper's aspect ratio differs from the screen's, the printout shows a little more around it.
+sectionPrintHooks.migration =
+{
+    view: null,
+
+    prepare: function(done)
+    {
+        const visible = migrationMap.getBounds();
+
+        this.view =
+        {
+            center: migrationMap.getCenter(),
+            zoom: migrationMap.getZoom(),
+            zoomSnap: migrationMap.options.zoomSnap
+        };
+
+        document.getElementById('migration').classList.add('mapPrint');
+
+        // quarter zoom steps let the area fill the paper more closely than whole steps would
+        migrationMap.options.zoomSnap = 0.25;
+        migrationMap.invalidateSize({ animate: false, pan: false });
+        migrationMap.fitBounds(visible, { animate: false });
+
+        whenMigrationTilesLoaded(done);
+    },
+
+    restore: function()
+    {
+        document.getElementById('migration').classList.remove('mapPrint');
+
+        migrationMap.options.zoomSnap = this.view.zoomSnap;
+        migrationMap.invalidateSize({ animate: false, pan: false });
+        migrationMap.setView(this.view.center, this.view.zoom, { animate: false });
+    }
+};
+
+// the print dialog takes its picture right away, so the tiles of the new area have to be there first.
+// without a network they never arrive, hence the time limit: then the map is printed as far as it got.
+function whenMigrationTilesLoaded(done)
+{
+    let finished = false;
+
+    function finish()
+    {
+        if (finished)
+            return;
+
+        finished = true;
+
+        clearTimeout(timeout);
+        migrationTiles.off('load', finish);
+
+        // loaded tiles still fade in (0.2s)
+        setTimeout(done, 300);
+    }
+
+    const timeout = setTimeout(finish, 3000);
+
+    migrationTiles.on('load', finish);
+
+    // all tiles of the new area may already be cached, then no load event follows
+    if (!migrationTiles.isLoading())
+        finish();
+}
 """);
 
         html.AppendLine("</script>");
@@ -940,25 +1215,21 @@ if (bounds.length > 0)
 
         html.AppendLine($"<section id=\"placesAndNames\" style=\"--name-col: {nameColEm}em\">");
 
-        // heading and copy button share one line; the button shows nothing but its clipboard icon until hovered
-        html.AppendLine("<div class=\"focusHeading\">");
-        html.AppendLine($"<h2>{Resources.HtmlHeadingResearchFocus}</h2>");
-        html.AppendLine($"<button type=\"button\" id=\"focusCopyButton\" class=\"copyButton\"><span class=\"copyLabel\">{Resources.HtmlFocusCopy}</span>");
-
+        // the copy button exists in this section only. like the print button it shows nothing but its icon until hovered.
         // Both icon states live in the markup and are swapped via CSS, so the script needs no icon knowledge.
         // The rear sheet is an open path rather than a second filled rectangle: nothing has to be covered up,
         // which keeps the icon correct on any background. currentColor lets hover and success colour it.
-        html.AppendLine("""
-<svg class="copyIcon copyIconCopy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        WriteSectionHeading(html, "h2", Resources.HtmlHeadingResearchFocus, $"""
+<button type="button" id="focusCopyButton" class="iconButton"><span class="iconLabel">{Resources.HtmlFocusCopy}</span>
+<svg class="icon copyIconCopy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <rect x="8" y="8" width="13" height="13" rx="2"/>
 <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
 </svg>
-<svg class="copyIcon copyIconDone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="icon copyIconDone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 12.5 9.5 18 20 6"/>
 </svg>
 </button>
 """);
-        html.AppendLine("</div>");
 
         // the plain-text twin of this section, kept off-screen and handed to the clipboard on click
         html.AppendLine(
