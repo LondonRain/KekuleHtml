@@ -733,7 +733,8 @@ L.tileLayer(
     'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
     {
         maxZoom: 18,
-        attribution: '©️ OpenStreetMap',
+        // the link names the licence of the map data. a new tab keeps the report open.
+        attribution: '©️ <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
     })
     .addTo(migrationMap);
 
