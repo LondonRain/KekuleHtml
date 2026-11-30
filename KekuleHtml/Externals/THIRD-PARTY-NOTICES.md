@@ -8,9 +8,6 @@ https://github.com/TheGeneGenieProject/GeneGenie.Gedcom
 License:
 AGPL-3.0
 
-Included version:
-ed777a3 - 2026-11-26 - v2.1.1 (NuGet)
-
 Leaflet
 -------
 Copyright (©) 2010-2026, Volodymyr Agafonkin
@@ -30,3 +27,16 @@ https://github.com/brunob/leaflet.fullscreen
 
 License:
 MIT
+
+MSTest
+------
+Copyright (©) Microsoft Corporation. All rights reserved.
+
+Repository:
+https://github.com/microsoft/testfx
+
+License:
+MIT
+
+Usage:
+Unit tests only, not part of the released application.
