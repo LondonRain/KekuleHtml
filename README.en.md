@@ -125,6 +125,10 @@ Clicking on one of the clusters opens a pop-up showing the place name, the numbe
 
 ![Cluster Details](img/migration_map_details.png)
 
+#### Showing and Hiding Family Branches
+
+Individual family branches can be shown or hidden on the map. This works via the layers icon in the top right corner of the map, which is also available in full screen mode, or by clicking the corresponding entry of the legend above the map. Hidden branches appear paler in the legend. The visible map area stays the same. When printing, the map is output exactly as it is currently displayed. Hidden branches are then also left out of the printed legend. When the page is opened, all family branches are always visible.
+
 ### Most Common Places and Family Names of the Ancestral Lines
 
 Directly below the map, a dashboard summarises the main focus of your research data and which family names occur most frequently. There is one card for each of the four family branches according to Mary Hill, with a narrow summary bar above them covering all branches.

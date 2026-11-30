@@ -187,6 +187,15 @@ namespace KekuleHtml.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Show or hide family branches on the map.
+        /// </summary>
+        internal static string HtmlMapToggleBranches {
+            get {
+                return ResourceManager.GetString("HtmlMapToggleBranches", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Research focus of the ancestral lines.
         /// </summary>
         internal static string HtmlHeadingResearchFocus {

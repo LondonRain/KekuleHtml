@@ -219,6 +219,53 @@ section {
     display: inline-block;
 }
 /* .legendColor.blue/.green/.red/.yellow backgrounds are generated, see BuildColourCss() */
+/* a branch with places on the map can be shown or hidden via its legend entry. the button looks just like the other entries,
+   the negative margin gives the hover background some room without moving anything. */
+button.legendItem
+{
+    margin: -0.15rem -0.4rem;
+    padding: 0.15rem 0.4rem;
+
+    border: none;
+    border-radius: 4px;
+
+    background: none;
+    color: inherit;
+    line-height: inherit;
+
+    cursor: pointer;
+}
+button.legendItem:hover
+{
+    background: #eee;
+}
+button.legendItem[aria-pressed="false"]
+{
+    opacity: 0.4;
+}
+/* the layer control lists the branches just like the legend */
+.leaflet-control-layers
+{
+    font-size: 0.95rem;
+}
+.leaflet-control-layers .legendColor
+{
+    vertical-align: middle;
+}
+/* leaflet draws the collapsed layer control larger than the zoom buttons. it gets their size here (leaflet-bar a),
+   with or without the touch layout. */
+.leaflet-control-layers-toggle
+{
+    width: 26px;
+    height: 26px;
+    background-size: 18px 18px;
+}
+.leaflet-touch .leaflet-control-layers-toggle
+{
+    width: 30px;
+    height: 30px;
+    background-size: 20px 20px;
+}
 
 /* research focus dashboard */
 
@@ -513,7 +560,14 @@ overflow-wrap: anywhere;
     .iconButton,
     .copySource,
     .leaflet-control-zoom,
-    .leaflet-control-zoom-fullscreen
+    .leaflet-control-zoom-fullscreen,
+    .leaflet-control-layers
+    {
+        display: none;
+    }
+
+    /* a hidden branch is missing on the printed map, so its legend entry goes as well */
+    button.legendItem[aria-pressed="false"]
     {
         display: none;
     }
@@ -929,31 +983,46 @@ window.addEventListener('afterprint', function()
         html.AppendLine("<section id=\"migration\">");
         WriteSectionHeading(html, "h2", Resources.HtmlHeadingMigrationMap);
 
-        html.AppendLine($"""
-<div class="migrationLegend">
+        // the four family branches, each starting at one grandparent (kekule numbers 4 to 7)
+        var branches = new[]
+        {
+            (Colour: MaryHillColour.Blue, Surname: familyTree.GetPerson(4)?.Surname),
+            (Colour: MaryHillColour.Green, Surname: familyTree.GetPerson(5)?.Surname),
+            (Colour: MaryHillColour.Red, Surname: familyTree.GetPerson(6)?.Surname),
+            (Colour: MaryHillColour.Yellow, Surname: familyTree.GetPerson(7)?.Surname)
+        };
 
-    <div class="legendItem">
-        <span class="legendColor blue"></span>
-        {EscapeHtml(familyTree.GetPerson(4)?.Surname)}
-    </div>
+        // only branches with places on the map can be shown or hidden
+        var shownColours = migrationClusters.Select(c => c.MaryHillColour).ToHashSet();
 
-    <div class="legendItem">
-        <span class="legendColor green"></span>
-        {EscapeHtml(familyTree.GetPerson(5)?.Surname)}
-    </div>
+        html.AppendLine("<div class=\"migrationLegend\">");
 
-    <div class="legendItem">
-        <span class="legendColor red"></span>
-        {EscapeHtml(familyTree.GetPerson(6)?.Surname)}
-    </div>
+        foreach (var branch in branches)
+        {
+            var name = GetColourName(branch.Colour);
+            var label = $"<span class=\"legendColor {name}\"></span>\n        {EscapeHtml(branch.Surname)}";
 
-    <div class="legendItem">
-        <span class="legendColor yellow"></span>
-        {EscapeHtml(familyTree.GetPerson(7)?.Surname)}
-    </div>
-
-</div>
+            // a branch that can be switched becomes a button. the title also names a button whose grandparent is unknown,
+            // which shows nothing but its colour dot.
+            if (shownColours.Contains(branch.Colour))
+            {
+                html.AppendLine($"""
+    <button type="button" class="legendItem" data-colour="{name}" aria-pressed="true" title="{EscapeHtml(Resources.HtmlMapToggleBranches)}">
+        {label}
+    </button>
 """);
+            }
+            else
+            {
+                html.AppendLine($"""
+    <div class="legendItem">
+        {label}
+    </div>
+""");
+            }
+        }
+
+        html.AppendLine("</div>");
 
         // --- Map
 
@@ -985,7 +1054,13 @@ const migrationTiles = L.tileLayer(
 
 const bounds = [];
 
-function addMigrationCluster(latLng, style, html)
+// one layer per family branch, keyed by its colour name, so a whole branch can be shown or hidden at once
+const migrationLayers = {};
+
+// all circles in the order they were added: the biggest first, so smaller ones of any colour lie on top of them
+const migrationMarkers = [];
+
+function addMigrationCluster(colour, latLng, style, html)
 {
     // leaflet rewrites string popup contents on every update(), which would collapse the details again.
     // on the other hand an element is only detached and re-attached, so the open state survives.
@@ -1025,9 +1100,38 @@ function addMigrationCluster(latLng, style, html)
     // always start collapsed the next time this popup is opened.
     marker.on('popupclose', function() { details.open = false; });
 
-    marker.addTo(migrationMap);
+    marker.addTo(migrationLayers[colour]);
+    migrationMarkers.push(marker);
     bounds.push(latLng);
 }
+""");
+
+        // the layers in the order of the legend, each listed in the layer control with the legend's dot and surname
+        var overlays = new List<string>();
+
+        foreach (var branch in branches.Where(b => shownColours.Contains(b.Colour)))
+        {
+            var name = GetColourName(branch.Colour);
+
+            html.AppendLine($"migrationLayers.{name} = L.layerGroup().addTo(migrationMap);");
+
+            // leaflet inserts the name as html, hence escaped for html first and then for the string literal
+            overlays.Add($"    \"<span class=\\\"legendColor {name}\\\"></span> {EscapeJs(EscapeHtml(branch.Surname))}\": migrationLayers.{name}");
+        }
+
+        html.AppendLine($$"""
+
+const migrationLayersControl = L.control.layers(
+    null,
+    {
+{{string.Join(",\n", overlays)}}
+    })
+    .addTo(migrationMap);
+
+// the icon of the collapsed control is a link without text, so its title is the name screen readers announce. leaflet's
+// own is english only and cannot be set via an option. as a tooltip it never shows: hover and focus expand the control at once.
+migrationLayersControl.getContainer().querySelector('.leaflet-control-layers-toggle').title = "{{EscapeJs(Resources.HtmlMapToggleBranches)}}";
+
 """);
 
         // draw the small circles on top
@@ -1090,6 +1194,7 @@ function addMigrationCluster(latLng, style, html)
 
             html.AppendLine($$"""
 addMigrationCluster(
+    "{{GetColourName(cluster.MaryHillColour)}}",
     [{{latitudeText}}, {{longitudeText}}],
     {
         radius: {{radiusText}},
@@ -1111,6 +1216,52 @@ if (bounds.length > 0)
             padding: [40, 40]
         });
 }
+
+// the legend switches the branches as well. the map is the only place that knows what is shown: the legend switches
+// the layers there, and the layer control as well as the legend follow every change. the view stays where it is.
+const migrationLegendButtons = document.querySelectorAll('.migrationLegend button[data-colour]');
+
+function updateMigrationLegend()
+{
+    migrationLegendButtons.forEach(function(button)
+    {
+        button.setAttribute('aria-pressed', migrationMap.hasLayer(migrationLayers[button.dataset.colour]));
+    });
+}
+
+migrationLegendButtons.forEach(function(button)
+{
+    button.addEventListener('click', function()
+    {
+        const layer = migrationLayers[button.dataset.colour];
+
+        if (migrationMap.hasLayer(layer))
+            migrationMap.removeLayer(layer);
+        else
+            migrationMap.addLayer(layer);
+    });
+});
+
+migrationMap.on('overlayadd overlayremove', updateMigrationLegend);
+
+// leaflet draws a branch as a whole: the first time once the map has its view (see fitBounds above) and again whenever it is
+// shown again, then on top of all others. so its big circles would cover the small ones of the other branches.
+// bring every circle on the map to the front once more in the original order, so the smallest end up on top again.
+function sortMigrationMarkers()
+{
+    migrationMarkers.forEach(function(marker)
+    {
+        if (migrationMap.hasLayer(marker))
+            marker.bringToFront();
+    });
+}
+
+sortMigrationMarkers();
+
+migrationMap.on('overlayadd', sortMigrationMarkers);
+
+// "save page as -> complete" stores the legend as it was switched, but the map starts with all branches again
+updateMigrationLegend();
 
 // printing the map on its own: the area visible on screen is fitted onto a landscape page (see #migration.mapPrint).
 // the area is kept rather than the zoom: the zoom follows the size of the paper, in or out. fitBounds never cuts off any of
@@ -1519,6 +1670,11 @@ function showFocusCopied()
     /// The table of contents uses the same check so it never links to a section that was skipped.
     /// </summary>
     private static bool HasTimeline(FamilyTree familyTree) => familyTree.Generations.Count != 0 && familyTree.MinYear != 0 && familyTree.MaxYear != 0;
+
+    /// <summary>
+    /// The lowercase name of a colour, as used for the CSS classes and the map layers (e.g. <c>blue</c>).
+    /// </summary>
+    private static string GetColourName(MaryHillColour colour) => colour.ToString().ToLowerInvariant();
 
     private static string EscapeHtml(string? value)
     {

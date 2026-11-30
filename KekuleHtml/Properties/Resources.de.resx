@@ -159,6 +159,9 @@
   <data name="HtmlHeadingMigrationMap" xml:space="preserve">
     <value>Geographische Verteilung der Ahnenlinien</value>
   </data>
+  <data name="HtmlMapToggleBranches" xml:space="preserve">
+    <value>Familienzweige auf der Karte ein- oder ausblenden</value>
+  </data>
   <data name="HtmlHeadingResearchFocus" xml:space="preserve">
     <value>Häufigste Orte und Familiennamen der Ahnenlinien</value>
   </data>

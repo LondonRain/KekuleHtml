@@ -125,6 +125,10 @@ Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereigni
 
 ![Cluster-Details](img/migration_map_details.png)
 
+#### Familienzweige ein- und ausblenden
+
+Einzelne Familienzweige lassen sich auf der Karte ein- und ausblenden. Das geht über das Ebenen-Symbol oben rechts in der Karte, das auch im Vollbildmodus zur Verfügung steht, oder mit einem Klick auf den jeweiligen Eintrag der Legende über der Karte. Ausgeblendete Zweige erscheinen in der Legende blasser. Der Kartenausschnitt bleibt dabei unverändert. Beim Drucken wird die Karte so ausgegeben, wie sie gerade angezeigt wird. Ausgeblendete Zweige fehlen dann auch in der gedruckten Legende. Beim Öffnen der Seite sind immer alle Familienzweige sichtbar.
+
 ### Häufigste Orte und Familiennamen der Ahnenlinien
 
 Direkt unter der Karte fasst ein Dashboard zusammen, wo die eigenen Forschungsdaten schwerpunktmäßig liegen und welche Familiennamen am häufigsten vorkommen. Für jeden der vier Familienzweige nach Mary Hill gibt es eine Kachel, darüber eine schmale Gesamtleiste über alle Zweige hinweg.

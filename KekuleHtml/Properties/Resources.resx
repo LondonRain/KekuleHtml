@@ -167,6 +167,10 @@
   <data name="HtmlHeadingMigrationMap" xml:space="preserve">
     <value>Geographic distribution of the ancestral lines</value>
   </data>
+  <data name="HtmlMapToggleBranches" xml:space="preserve">
+    <value>Show or hide family branches on the map</value>
+    <comment>Tooltip of the clickable legend entries and of the layer control of the map.</comment>
+  </data>
   <data name="HtmlHeadingResearchFocus" xml:space="preserve">
     <value>Most common places and family names of the ancestral lines</value>
     <comment>Heading of the dashboard section listing the most common places / family names per line.</comment>
