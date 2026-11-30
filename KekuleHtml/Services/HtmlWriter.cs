@@ -54,13 +54,22 @@ document.querySelectorAll('link[integrity], script[integrity]').forEach(function
 </script>
 <style>
 body {
-    font-family: Segoe UI, sans-serif;
+    /* the font of every system's own user interface (Segoe UI on windows, San Francisco on apple devices, Roboto on android),
+       so nothing has to be loaded. the only place naming a font: everything else inherits it, see below. */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     margin: 2rem auto;
     max-width: 1200px;
     line-height: 1.4;
     /* enable background printing. makes sure that Mary-Hill colour legend circles will always be printed. */
     -webkit-print-color-adjust:exact !important;
     print-color-adjust:exact !important;
+}
+/* buttons do not take the page's font by default, and leaflet sets its own for the whole map (popups, attribution, layer control).
+   leaflet's zoom buttons and the popup's close button keep their own, they set it for those glyphs on purpose. */
+button,
+.leaflet-container
+{
+    font-family: inherit;
 }
 /* general styling */
 h1 {
@@ -302,7 +311,6 @@ body > .sectionHeading
     pointer-events: none;
 
     color: inherit;
-    font-family: inherit;
     font-size: 0.95rem;
 
     transition: opacity 0.15s ease, transform 0.15s ease;
