@@ -1,13 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using KekuleHtml;
-using KekuleHtml.Services;
-using KekuleHtmlUi.Properties;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 
-namespace KekuleHtmlUi.Presenters;
+namespace KekuleHtmlUi;
 
 /// <summary>
 /// Presenter for the main window.
@@ -251,7 +249,7 @@ public class MainPresenter : BindableBase
 
     private void SetErrorStatus(Exception ex, string message)
     {
-        StatusText = string.Format(message, KekuleHtml.Helpers.ExceptionHelper.GetMessageText(ex));
+        StatusText = string.Format(message, KekuleHtml.ExceptionHelper.GetMessageText(ex));
         HasError = true;
     }
 

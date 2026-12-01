@@ -3,7 +3,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace KekuleHtmlUi.Presenters;
+namespace KekuleHtmlUi;
 
 /// <summary>
 /// Base class for presenters whose properties are bound in XAML.

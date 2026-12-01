@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
-using KekuleHtml.Models;
-using KekuleHtml.Services;
 
-namespace KekuleHtml.Extensions;
+namespace KekuleHtml;
 
 /// <summary>
 /// Single source of truth for the hex colours of the four <see cref="MaryHillColour"/> lines.

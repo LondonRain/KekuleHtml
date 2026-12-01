@@ -4,7 +4,7 @@ using GeneGenie.Gedcom;
 using GeneGenie.Gedcom.Parser;
 using System.Diagnostics.CodeAnalysis;
 
-namespace KekuleHtml.Services;
+namespace KekuleHtml;
 
 /// <summary>
 /// Handles parsing of Gedcom files via GeneGenie.

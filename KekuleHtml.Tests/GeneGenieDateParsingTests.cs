@@ -2,7 +2,6 @@
 // Copyright (C) 2026 Tim
 using GeneGenie.Gedcom;
 using GeneGenie.Gedcom.Parser;
-using KekuleHtml.Extensions;
 using System.Globalization;
 
 namespace KekuleHtml.Tests;

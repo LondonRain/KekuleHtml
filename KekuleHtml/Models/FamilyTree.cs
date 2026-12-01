@@ -1,8 +1,7 @@
 ﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
-using KekuleHtml.Extensions;
 
-namespace KekuleHtml.Models
+namespace KekuleHtml
 {
     /// <summary>
     /// Family tree holds all our <see cref="Generation"/>s consisting of <see cref="Person"/>s.

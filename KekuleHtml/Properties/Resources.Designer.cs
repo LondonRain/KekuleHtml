@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace KekuleHtml.Properties {
+namespace KekuleHtml {
     using System;
     
     
@@ -106,6 +106,33 @@ namespace KekuleHtml.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to after {0}.
+        /// </summary>
+        internal static string GedcomQualifierAfter {
+            get {
+                return ResourceManager.GetString("GedcomQualifierAfter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to before {0}.
+        /// </summary>
+        internal static string GedcomQualifierBefore {
+            get {
+                return ResourceManager.GetString("GedcomQualifierBefore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to between {0} and {1}.
+        /// </summary>
+        internal static string GedcomQualifierBetween {
+            get {
+                return ResourceManager.GetString("GedcomQualifierBetween", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to calculated {0}.
         /// </summary>
         internal static string GedcomQualifierCalculated {
@@ -124,38 +151,11 @@ namespace KekuleHtml.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to before {0}.
-        /// </summary>
-        internal static string GedcomQualifierBefore {
-            get {
-                return ResourceManager.GetString("GedcomQualifierBefore", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to after {0}.
-        /// </summary>
-        internal static string GedcomQualifierAfter {
-            get {
-                return ResourceManager.GetString("GedcomQualifierAfter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to from {0}.
         /// </summary>
         internal static string GedcomQualifierFrom {
             get {
                 return ResourceManager.GetString("GedcomQualifierFrom", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to until {0}.
-        /// </summary>
-        internal static string GedcomQualifierTo {
-            get {
-                return ResourceManager.GetString("GedcomQualifierTo", resourceCulture);
             }
         }
         
@@ -169,11 +169,11 @@ namespace KekuleHtml.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to between {0} and {1}.
+        ///   Looks up a localized string similar to until {0}.
         /// </summary>
-        internal static string GedcomQualifierBetween {
+        internal static string GedcomQualifierTo {
             get {
-                return ResourceManager.GetString("GedcomQualifierBetween", resourceCulture);
+                return ResourceManager.GetString("GedcomQualifierTo", resourceCulture);
             }
         }
         
@@ -241,6 +241,69 @@ namespace KekuleHtml.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copy.
+        /// </summary>
+        internal static string HtmlFocusCopy {
+            get {
+                return ResourceManager.GetString("HtmlFocusCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Persons.
+        /// </summary>
+        internal static string HtmlFocusPersons {
+            get {
+                return ResourceManager.GetString("HtmlFocusPersons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Places.
+        /// </summary>
+        internal static string HtmlFocusPlaces {
+            get {
+                return ResourceManager.GetString("HtmlFocusPlaces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Family names.
+        /// </summary>
+        internal static string HtmlFocusSurnames {
+            get {
+                return ResourceManager.GetString("HtmlFocusSurnames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Top places (events).
+        /// </summary>
+        internal static string HtmlFocusTopPlaces {
+            get {
+                return ResourceManager.GetString("HtmlFocusTopPlaces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Top family names (persons).
+        /// </summary>
+        internal static string HtmlFocusTopSurnames {
+            get {
+                return ResourceManager.GetString("HtmlFocusTopSurnames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total.
+        /// </summary>
+        internal static string HtmlFocusTotal {
+            get {
+                return ResourceManager.GetString("HtmlFocusTotal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Ancestors by generation.
         /// </summary>
         internal static string HtmlHeadingAncestorList {
@@ -266,97 +329,16 @@ namespace KekuleHtml.Properties {
                 return ResourceManager.GetString("HtmlHeadingMigrationMap", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Show or hide family branches on the map.
-        /// </summary>
-        internal static string HtmlMapToggleBranches {
-            get {
-                return ResourceManager.GetString("HtmlMapToggleBranches", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Research focus of the ancestral lines.
+        ///   Looks up a localized string similar to Most common places and family names of the ancestral lines.
         /// </summary>
         internal static string HtmlHeadingResearchFocus {
             get {
                 return ResourceManager.GetString("HtmlHeadingResearchFocus", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Total.
-        /// </summary>
-        internal static string HtmlFocusTotal {
-            get {
-                return ResourceManager.GetString("HtmlFocusTotal", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Persons.
-        /// </summary>
-        internal static string HtmlFocusPersons {
-            get {
-                return ResourceManager.GetString("HtmlFocusPersons", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Places.
-        /// </summary>
-        internal static string HtmlFocusPlaces {
-            get {
-                return ResourceManager.GetString("HtmlFocusPlaces", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Family names.
-        /// </summary>
-        internal static string HtmlFocusSurnames {
-            get {
-                return ResourceManager.GetString("HtmlFocusSurnames", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Top places (events).
-        /// </summary>
-        internal static string HtmlFocusTopPlaces {
-            get {
-                return ResourceManager.GetString("HtmlFocusTopPlaces", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Top family names (persons).
-        /// </summary>
-        internal static string HtmlFocusTopSurnames {
-            get {
-                return ResourceManager.GetString("HtmlFocusTopSurnames", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Copy.
-        /// </summary>
-        internal static string HtmlFocusCopy {
-            get {
-                return ResourceManager.GetString("HtmlFocusCopy", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Print.
-        /// </summary>
-        internal static string HtmlSectionPrint {
-            get {
-                return ResourceManager.GetString("HtmlSectionPrint", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Contents.
         /// </summary>
@@ -385,6 +367,15 @@ namespace KekuleHtml.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show or hide family branches on the map.
+        /// </summary>
+        internal static string HtmlMapToggleBranches {
+            get {
+                return ResourceManager.GetString("HtmlMapToggleBranches", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Details.
         /// </summary>
         internal static string HtmlPopupDetails {
@@ -408,6 +399,15 @@ namespace KekuleHtml.Properties {
         internal static string HtmlPopupPeriod {
             get {
                 return ResourceManager.GetString("HtmlPopupPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Print.
+        /// </summary>
+        internal static string HtmlSectionPrint {
+            get {
+                return ResourceManager.GetString("HtmlSectionPrint", resourceCulture);
             }
         }
         

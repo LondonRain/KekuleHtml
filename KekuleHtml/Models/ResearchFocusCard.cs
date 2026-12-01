@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
-using KekuleHtml.Services;
 
-namespace KekuleHtml.Models;
+namespace KekuleHtml;
 
 /// <summary>
 /// A label with its count, used for the ranked "top places" / "top surnames" lists.

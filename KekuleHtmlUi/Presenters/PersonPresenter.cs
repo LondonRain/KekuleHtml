@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using GeneGenie.Gedcom;
-using KekuleHtml.Extensions;
+using KekuleHtml;
 using System.Diagnostics;
 
-namespace KekuleHtmlUi.Presenters;
+namespace KekuleHtmlUi;
 
 /// <summary>
 /// Represents a person from the GEDCOM file, as displayed and selected in the combobox.

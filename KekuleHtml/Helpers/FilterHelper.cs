@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
-namespace KekuleHtml.Helpers;
+namespace KekuleHtml;
 
 /// <summary>
 /// Shared name-list filtering used by both the console and the SuggestionComboBox.

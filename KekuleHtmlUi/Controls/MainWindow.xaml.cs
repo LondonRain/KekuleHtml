@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
-using KekuleHtml.Services;
-using KekuleHtmlUi.Presenters;
+using KekuleHtml;
 using Microsoft.Win32;
 using System.Windows;
 
-namespace KekuleHtmlUi.Controls;
+namespace KekuleHtmlUi;
 
 public partial class MainWindow : Window
 {
@@ -50,8 +49,8 @@ public partial class MainWindow : Window
     {
         var dialog = new OpenFileDialog
         {
-            Title = Properties.Resources.OpenFileDialogTitle,
-            Filter = Properties.Resources.OpenFileDialogFilter
+            Title = KekuleHtmlUi.Resources.OpenFileDialogTitle,
+            Filter = KekuleHtmlUi.Resources.OpenFileDialogFilter
         };
 
         if (dialog.ShowDialog(this) == true)

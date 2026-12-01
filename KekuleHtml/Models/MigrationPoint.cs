@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Tim
 using System.Diagnostics;
 
-namespace KekuleHtml.Models;
+namespace KekuleHtml;
 
 public enum PointOrigin
 {

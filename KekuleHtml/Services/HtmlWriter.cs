@@ -1,15 +1,12 @@
 ﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using GeneGenie.Gedcom;
-using KekuleHtml.Extensions;
-using KekuleHtml.Models;
-using KekuleHtml.Properties;
 using System.Globalization;
 using System.Net;
 using System.Reflection;
 using System.Text;
 
-namespace KekuleHtml.Services;
+namespace KekuleHtml;
 
 /// <summary>
 /// Writes the final HTML file.

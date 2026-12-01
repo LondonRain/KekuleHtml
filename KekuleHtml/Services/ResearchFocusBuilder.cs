@@ -1,10 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
-using KekuleHtml.Models;
-using KekuleHtml.Properties;
 using System.Collections.Frozen;
 
-namespace KekuleHtml.Services;
+namespace KekuleHtml;
 
 /// <summary>
 /// Aggregates the migration points and persons into research focus cards.
@@ -152,7 +150,6 @@ public static class ResearchFocusBuilder
 
         return _UnknownSurnamePlaceholders.Contains(normalized);
     }
-
 
     #endregion
 }

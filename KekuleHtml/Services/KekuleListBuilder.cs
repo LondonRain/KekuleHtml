@@ -1,11 +1,8 @@
 ﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using GeneGenie.Gedcom;
-using KekuleHtml.Extensions;
-using KekuleHtml.Helpers;
-using KekuleHtml.Models;
 
-namespace KekuleHtml.Services;
+namespace KekuleHtml;
 
 /// <summary>
 /// Parses the gedcom file to get create a data structure for a Kekule list for the selected person.

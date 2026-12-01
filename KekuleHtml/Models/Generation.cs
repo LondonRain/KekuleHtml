@@ -1,9 +1,8 @@
 ﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
-using KekuleHtml.Properties;
 using System.Diagnostics;
 
-namespace KekuleHtml.Models;
+namespace KekuleHtml;
 
 /// <summary>
 /// One generation holding all its <see cref="Person"/>s.

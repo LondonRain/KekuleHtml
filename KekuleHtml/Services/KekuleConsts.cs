@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
-namespace KekuleHtml.Services;
+namespace KekuleHtml;
 
 /// <summary>
 /// Shared defaults, limits and constants for the Kekule list generation, used by both the console application and the UI so they stay in sync.

@@ -1,10 +1,10 @@
 <!--SPDX-License-Identifier: AGPL-3.0-or-later-->
 <!--Copyright (C) 2026 Tim-->
-<Window x:Class="KekuleHtmlUi.Controls.AboutWindow"
+<Window x:Class="KekuleHtmlUi.AboutWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:localProperties="clr-namespace:KekuleHtmlUi.Properties"
-        Title="{x:Static localProperties:Resources.AboutWindowTitle}"
+        xmlns:local="clr-namespace:KekuleHtmlUi"
+        Title="{x:Static local:Resources.AboutWindowTitle}"
         SizeToContent="WidthAndHeight"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
@@ -43,7 +43,7 @@
                    TextAlignment="Center" />
 
         <!-- Copyright -->
-        <TextBlock Text="{x:Static localProperties:Resources.AboutCopyright}"
+        <TextBlock Text="{x:Static local:Resources.AboutCopyright}"
                    Margin="0 2 0 0"
                    Foreground="Gray"
                    HorizontalAlignment="Center"
@@ -59,7 +59,7 @@
                    TextAlignment="Center">
             <Hyperlink x:Name="LicenseLink"
                        RequestNavigate="Hyperlink_RequestNavigate">
-                <Run Text="{x:Static localProperties:Resources.AboutLinkLicense}" />
+                <Run Text="{x:Static local:Resources.AboutLinkLicense}" />
             </Hyperlink>
         </TextBlock>
 
@@ -69,7 +69,7 @@
                    TextAlignment="Center">
             <Hyperlink x:Name="DocumentationLink"
                        RequestNavigate="Hyperlink_RequestNavigate">
-                <Run Text="{x:Static localProperties:Resources.AboutLinkDocumentation}" />
+                <Run Text="{x:Static local:Resources.AboutLinkDocumentation}" />
             </Hyperlink>
         </TextBlock>
 
@@ -79,7 +79,7 @@
                    TextAlignment="Center">
             <Hyperlink x:Name="ThirdPartyLink"
                        RequestNavigate="Hyperlink_RequestNavigate">
-                <Run Text="{x:Static localProperties:Resources.AboutLinkThirdParty}" />
+                <Run Text="{x:Static local:Resources.AboutLinkThirdParty}" />
             </Hyperlink>
         </TextBlock>
 
@@ -89,12 +89,12 @@
                    TextAlignment="Center">
             <Hyperlink x:Name="ReleasesLink"
                        RequestNavigate="Hyperlink_RequestNavigate">
-                <Run Text="{x:Static localProperties:Resources.AboutLinkReleases}" />
+                <Run Text="{x:Static local:Resources.AboutLinkReleases}" />
             </Hyperlink>
         </TextBlock>
 
         <!-- Close -->
-        <Button Content="{x:Static localProperties:Resources.AboutCloseButton}"
+        <Button Content="{x:Static local:Resources.AboutCloseButton}"
                 Margin="0 20 0 0"
                 Padding="16 4"
                 HorizontalAlignment="Center"

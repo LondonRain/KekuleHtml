@@ -3,7 +3,7 @@
 using System.Diagnostics;
 using System.Text;
 
-namespace KekuleHtml.Models
+namespace KekuleHtml
 {
     /// <summary>
     /// A cluster of several <see cref="MigrationPoints"/>.

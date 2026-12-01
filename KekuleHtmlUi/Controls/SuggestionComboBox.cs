@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
-using KekuleHtml.Helpers;
+using KekuleHtml;
 using System.Collections;
 using System.ComponentModel;
 using System.Windows;
@@ -8,7 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 
-namespace KekuleHtmlUi.Controls;
+namespace KekuleHtmlUi;
 
 /// <summary>
 /// <para>

@@ -3,7 +3,7 @@
 using System.Globalization;
 using System.Windows.Data;
 
-namespace KekuleHtmlUi.Converters
+namespace KekuleHtmlUi
 {
     public class BoolToNotBoolConverter : IValueConverter
     {

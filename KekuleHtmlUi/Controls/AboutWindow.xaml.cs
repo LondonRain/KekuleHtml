@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
-using KekuleHtml.Services;
+using KekuleHtml;
 using System.Diagnostics;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Navigation;
 
-namespace KekuleHtmlUi.Controls;
+namespace KekuleHtmlUi;
 
 /// <summary>
 /// Small info window showing copyright, the application version and links to the project on GitHub (license, documentation, third-party notices, releases).
@@ -32,7 +32,7 @@ public partial class AboutWindow : Window
     {
         InitializeComponent();
 
-        VersionText.Text = Properties.Resources.AboutVersionLabel(AppOptions.Version);
+        VersionText.Text = KekuleHtmlUi.Resources.AboutVersionLabel(AppOptions.Version);
 
         LicenseLink.NavigateUri = new Uri(LicenseUrl);
         ThirdPartyLink.NavigateUri = new Uri(ThirdPartyUrl);

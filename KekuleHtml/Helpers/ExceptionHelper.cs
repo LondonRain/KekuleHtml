@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Tim
 using System.Text;
 
-namespace KekuleHtml.Helpers
+namespace KekuleHtml
 {
     /// <summary>
     /// Provides helper methods for <see cref="Exception"/>s.

@@ -3,7 +3,7 @@
 using System.Globalization;
 using System.Reflection;
 
-namespace KekuleHtml.Services;
+namespace KekuleHtml;
 
 /// <summary>
 /// Command-line / startup options shared by the console application and the UI.
@@ -32,7 +32,7 @@ public sealed class AppOptions
 
     /// <summary>
     /// UI language/culture, or <see langword="null"/> when no valid <c>-lang</c> was given - in that case the current system culture is kept.
-    /// Applied via <see cref="KekuleHtml.Helpers.CultureHelper.Apply(CultureInfo?)"/>.
+    /// Applied via <see cref="KekuleHtml.CultureHelper.Apply(CultureInfo?)"/>.
     /// </summary>
     public CultureInfo? Language { get; init; }
 

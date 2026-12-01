@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Tim
 using System.Globalization;
 
-namespace KekuleHtml.Helpers;
+namespace KekuleHtml;
 
 /// <summary>
 /// Applies the UI language/culture. Shared by the console application and the UI so both the <c>-lang</c> command-line option and the <c>FORCE_ENGLISH</c> test build use the same logic.

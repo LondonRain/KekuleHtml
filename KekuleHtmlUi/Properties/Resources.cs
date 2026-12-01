@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Resources;
 
-namespace KekuleHtmlUi.Properties;
+namespace KekuleHtmlUi;
 
 /// <summary>
 /// Thin wrapper around the compiled .resx resources.

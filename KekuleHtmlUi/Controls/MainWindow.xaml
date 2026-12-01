@@ -1,15 +1,12 @@
 <!--SPDX-License-Identifier: AGPL-3.0-or-later-->
 <!--Copyright (C) 2026 Tim-->
-<Window x:Class="KekuleHtmlUi.Controls.MainWindow"
+<Window x:Class="KekuleHtmlUi.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:kekuleHtmlServices="clr-namespace:KekuleHtml.Services;assembly=KekuleHtml"
-        xmlns:localControls="clr-namespace:KekuleHtmlUi.Controls"
-        xmlns:localConverters="clr-namespace:KekuleHtmlUi.Converters"
-        xmlns:localPresenters="clr-namespace:KekuleHtmlUi.Presenters"
-        xmlns:localProperties="clr-namespace:KekuleHtmlUi.Properties"
+        xmlns:kekuleHtml="clr-namespace:KekuleHtml;assembly=KekuleHtml"
+        xmlns:local="clr-namespace:KekuleHtmlUi"
         Title="KekuleHtml"
         Height="400"
         MinHeight="400"
@@ -22,10 +19,10 @@
         DragLeave="Window_DragLeave"
         Drop="Window_Drop"
         mc:Ignorable="d"
-        d:DataContext="{d:DesignInstance Type=localPresenters:MainPresenter, IsDesignTimeCreatable=False}">
+        d:DataContext="{d:DesignInstance Type=local:MainPresenter, IsDesignTimeCreatable=False}">
 
     <Window.Resources>
-        <localConverters:BoolToNotBoolConverter x:Key="BoolToNotBoolConverter" />
+        <local:BoolToNotBoolConverter x:Key="BoolToNotBoolConverter" />
     </Window.Resources>
 
     <Grid>
@@ -46,8 +43,8 @@
             </Menu.ItemsPanel>
 
             <MenuItem DockPanel.Dock="Right"
-                      Header="{x:Static localProperties:Resources.MenuHelpHeader}">
-                <MenuItem Header="{x:Static localProperties:Resources.MenuAbout}"
+                      Header="{x:Static local:Resources.MenuHelpHeader}">
+                <MenuItem Header="{x:Static local:Resources.MenuAbout}"
                           Click="AboutMenuItem_Click">
                     <MenuItem.Icon>
                         <Image Source="pack://application:,,,/Resources/KekuleHtmlIcon.ico"
@@ -76,7 +73,7 @@
                     Padding="20 8"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center">
-                <TextBlock Text="{x:Static localProperties:Resources.DropOverlayText}"
+                <TextBlock Text="{x:Static local:Resources.DropOverlayText}"
                            Foreground="White"
                            FontSize="18"
                            FontWeight="SemiBold"
@@ -102,12 +99,12 @@
             <StackPanel Grid.Row="0">
 
                 <!-- File header -->
-                <TextBlock Text="{x:Static localProperties:Resources.GedcomFileHeader}"
+                <TextBlock Text="{x:Static local:Resources.GedcomFileHeader}"
                            FontWeight="Bold" />
 
                 <!-- File hint -->
                 <TextBlock Margin="0 6 0 0"
-                           Text="{x:Static localProperties:Resources.GedcomFileHint}"
+                           Text="{x:Static local:Resources.GedcomFileHint}"
                            Foreground="Gray" />
 
                 <!-- File selection -->
@@ -130,7 +127,7 @@
                     <Button Grid.Column="1"
                             Margin="8 0 0 0"
                             Padding="8,4"
-                            Content="{x:Static localProperties:Resources.BrowseButton}"
+                            Content="{x:Static local:Resources.BrowseButton}"
                             Click="BrowseButton_Click" />
                 </Grid>
             </StackPanel>
@@ -140,16 +137,16 @@
 
                 <!-- Person header -->
                 <TextBlock Margin="0 12 0 0"
-                           Text="{x:Static localProperties:Resources.PersonHeader}"
+                           Text="{x:Static local:Resources.PersonHeader}"
                            FontWeight="Bold" />
 
                 <!-- Person hint -->
                 <TextBlock Margin="0 6 0 0"
-                           Text="{x:Static localProperties:Resources.PersonHint}"
+                           Text="{x:Static local:Resources.PersonHint}"
                            Foreground="Gray" />
 
                 <!-- Persons -->
-                <localControls:SuggestionComboBox Margin="0 4 0 0"
+                <local:SuggestionComboBox Margin="0 4 0 0"
                                                   Padding="6,4"
                                                   ItemsSource="{Binding Persons}"
                                                   DisplayMemberPath="DisplayName"
@@ -163,21 +160,21 @@
 
                 <!-- Generations header -->
                 <TextBlock Margin="0 12 0 0"
-                           Text="{x:Static localProperties:Resources.MaxGenerationsHeader}"
+                           Text="{x:Static local:Resources.MaxGenerationsHeader}"
                            FontWeight="Bold" />
 
                 <!-- Generations hint -->
                 <TextBlock Margin="0 6 0 0"
                            TextWrapping="Wrap"
-                           Text="{x:Static localProperties:Resources.MaxGenerationsHint}"
+                           Text="{x:Static local:Resources.MaxGenerationsHint}"
                            Foreground="Gray" />
 
                 <!-- Generations input -->
-                <localControls:NumericUpDown Margin="0 4 0 0"
+                <local:NumericUpDown Margin="0 4 0 0"
                                              Width="60"
                                              HorizontalAlignment="Left"
-                                             Minimum="{x:Static kekuleHtmlServices:KekuleConsts.MinGenerations}"
-                                             Maximum="{x:Static kekuleHtmlServices:KekuleConsts.MaxGenerations}"
+                                             Minimum="{x:Static kekuleHtml:KekuleConsts.MinGenerations}"
+                                             Maximum="{x:Static kekuleHtml:KekuleConsts.MaxGenerations}"
                                              Value="{Binding MaxGenerations}" />
             </StackPanel>
 
@@ -185,7 +182,7 @@
             <StackPanel Grid.Row="3">
 
                 <!--Output header-->
-                <TextBlock Text="{x:Static localProperties:Resources.Output}"
+                <TextBlock Text="{x:Static local:Resources.Output}"
                            FontWeight="Bold" />
 
                 <!-- Status text -->
@@ -224,13 +221,13 @@
                 <!-- Open file? -->
                 <CheckBox Grid.Column="0"
                           VerticalAlignment="Center"
-                          Content="{x:Static localProperties:Resources.OpenFileCheckbox}"
+                          Content="{x:Static local:Resources.OpenFileCheckbox}"
                           IsChecked="{Binding OpenFileAfterGeneration}" />
 
                 <!-- OK -->
                 <Button Grid.Column="2"
                         Padding="8,4"
-                        Content="{x:Static localProperties:Resources.OkButton}"
+                        Content="{x:Static local:Resources.OkButton}"
                         IsEnabled="{Binding CanGenerateHtml}"
                         IsDefault="True"
                         Click="OkButton_Click" />
