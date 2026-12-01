@@ -129,6 +129,33 @@
   <data name="ConsoleUsageGedcomPathRequired" xml:space="preserve">
     <value>Bitte den Pfad zu einer GEDCOM-Datei als ersten Parameter angeben.</value>
   </data>
+  <data name="GedcomQualifierAbout" xml:space="preserve">
+    <value>um {0}</value>
+  </data>
+  <data name="GedcomQualifierCalculated" xml:space="preserve">
+    <value>errechnet {0}</value>
+  </data>
+  <data name="GedcomQualifierEstimated" xml:space="preserve">
+    <value>geschätzt {0}</value>
+  </data>
+  <data name="GedcomQualifierBefore" xml:space="preserve">
+    <value>vor {0}</value>
+  </data>
+  <data name="GedcomQualifierAfter" xml:space="preserve">
+    <value>nach {0}</value>
+  </data>
+  <data name="GedcomQualifierFrom" xml:space="preserve">
+    <value>ab {0}</value>
+  </data>
+  <data name="GedcomQualifierTo" xml:space="preserve">
+    <value>bis {0}</value>
+  </data>
+  <data name="GedcomQualifierFromTo" xml:space="preserve">
+    <value>von {0} bis {1}</value>
+  </data>
+  <data name="GedcomQualifierBetween" xml:space="preserve">
+    <value>zwischen {0} und {1}</value>
+  </data>
   <data name="GenerationExternalName" xml:space="preserve">
     <value>Generation {0}</value>
   </data>

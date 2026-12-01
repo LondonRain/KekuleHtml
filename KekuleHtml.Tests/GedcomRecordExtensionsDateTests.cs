@@ -11,16 +11,17 @@ namespace KekuleHtml.Tests;
 /// Tests for our own date/year logic in <see cref="GedcomRecordExtensions"/>.
 /// </para>
 /// <para>
-/// Tests <see cref="GedcomRecordExtensions.FormatDate(GedcomDate?)"/>, <see cref="GedcomRecordExtensions.TryGetYear1(GedcomDate, out int?)"/>
-/// and <see cref="GedcomRecordExtensions.TryGetYear2(GedcomDate, out int?)"/>.
+/// Tests <see cref="GedcomRecordExtensions.TryFormatExactDate(GedcomDate)"/> (the exact-date step on its own), <see cref="GedcomRecordExtensions.FormatDate(GedcomDate?)"/>
+/// (all steps together), <see cref="GedcomRecordExtensions.JoinBirthAndDeath(string?, string?)"/>, <see cref="GedcomRecordExtensions.TryGetYear1(GedcomDate, out int?)"/>
+/// and <see cref="GedcomRecordExtensions.TryGetYear2(GedcomDate, out int?)"/>. The text of the dates is tested in <see cref="GedcomDateLocalizerTests"/>.
 /// </para>
 /// <para>
 /// Dates are produced in-memory via <see cref="GedcomDate.ParseDateString(string)"/> – the same GeneGenie behaviour
 /// pinned by <see cref="GeneGenieDateParsingTests"/>.
 /// </para>
 /// <para>
-/// Expected years are derived by hand. Only well-formed full dates are localized, everything else is displayed as
-/// written. FormatDate's "d" branch is culture dependent, so the culture is pinned to de-DE.
+/// Expected years are derived by hand. Only well-formed full dates are formatted by the exact-date step, everything else is left to the
+/// following steps. The date format and the words depend on the culture, so both cultures are pinned to de-DE.
 /// </para>
 /// </summary>
 [TestClass]
@@ -29,8 +30,9 @@ public sealed class GedcomRecordExtensionsDateTests
     [TestInitialize]
     public void PinCulture()
     {
-        // FormatDate calls DateTime.ToString("d"); pin the culture so full-precision dates are deterministic.
+        // The "d" format and the qualifier words depend on the culture; pin both so the expected strings are deterministic.
         CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+        CultureInfo.CurrentUICulture = new CultureInfo("de-DE");
     }
 
     private static GedcomDate Parse(string input)
@@ -40,75 +42,104 @@ public sealed class GedcomRecordExtensionsDateTests
         return date;
     }
 
-    // ---- FormatDate: exact expectations ----
+    // ---- TryFormatExactDate: exact expectations ----
     // Rows use the same four groups and order as GeneGenieDateParsingTests (Group 4 / blind text lives in the
     // separate robustness test below, since those inputs have no stable display string worth pinning).
+    // The expectation null means "not an exact date": the step claims no precision, the following steps decide. That also holds
+    // for every form GeneGenie mis-parses, which would otherwise be shown with an invented day or month.
     [TestMethod]
     // ===== Group 1: standard GEDCOM forms (parsed as specified) =====
     // Full precision -> localized "d".
     [DataRow("15 JUN 1900", "15.06.1900")]
     // Month+year and year only: no day is invented.
-    [DataRow("JUN 1900", "JUN 1900")]
-    [DataRow("1900", "1900")]
-    [DataRow("ABT 1900", "ABT 1900")]
-    [DataRow("BEF 1900", "BEF 1900")]
-    [DataRow("AFT JUN 1900", "AFT JUN 1900")]
-    [DataRow("EST 1900", "EST 1900")]
-    [DataRow("CAL 1900", "CAL 1900")]
-    // Two-ended ranges are returned verbatim instead of collapsing to a single invented date.
-    [DataRow("BET 1900 AND 1920", "BET 1900 AND 1920")]
-    [DataRow("FROM 1900 TO 1920", "FROM 1900 TO 1920")]
-    [DataRow("FROM JUN 1900 TO 1920", "FROM JUN 1900 TO 1920")]
+    [DataRow("JUN 1900", null)]
+    [DataRow("1900", null)]
+    [DataRow("ABT 1900", null)]
+    [DataRow("BEF 1900", null)]
+    [DataRow("AFT JUN 1900", null)]
+    [DataRow("EST 1900", null)]
+    [DataRow("CAL 1900", null)]
+    // Two-ended ranges are never collapsed to a single invented date.
+    [DataRow("BET 1900 AND 1920", null)]
+    [DataRow("FROM 1900 TO 1920", null)]
+    [DataRow("FROM JUN 1900 TO 1920", null)]
     // Open-ended ranges keep their qualifier.
-    [DataRow("FROM 1900", "FROM 1900")]
-    [DataRow("TO JUN 1920", "TO JUN 1920")]
-    [DataRow("TO 1920", "TO 1920")]
-    [DataRow("999", "999")]
-    [DataRow("1000", "1000")]
-    [DataRow("2199", "2199")]
-    [DataRow("2200", "2200")]
-    [DataRow("", "")]
-    // Qualified full-precision dates keep their qualifier instead of being localized.
-    [DataRow("ABT 15 JUN 1900", "ABT 15 JUN 1900")]
-    [DataRow("BEF 15 JUN 1900", "BEF 15 JUN 1900")]
-    [DataRow("AFT 15 JUN 1900", "AFT 15 JUN 1900")]
-    [DataRow("FROM 15 JUN 1900", "FROM 15 JUN 1900")]
-    [DataRow("TO 15 JUN 1920", "TO 15 JUN 1920")]
+    [DataRow("FROM 1900", null)]
+    [DataRow("TO JUN 1920", null)]
+    [DataRow("TO 1920", null)]
+    [DataRow("999", null)]
+    [DataRow("1000", null)]
+    [DataRow("2199", null)]
+    [DataRow("2200", null)]
+    [DataRow("", null)]
+    // Qualified full-precision dates are not exact, although GeneGenie reports a DateTime.
+    [DataRow("ABT 15 JUN 1900", null)]
+    [DataRow("BEF 15 JUN 1900", null)]
+    [DataRow("AFT 15 JUN 1900", null)]
+    [DataRow("FROM 15 JUN 1900", null)]
+    [DataRow("TO 15 JUN 1920", null)]
     // Ranges are never collapsed to their start date.
-    [DataRow("BET 15 JUN 1900 AND 1920", "BET 15 JUN 1900 AND 1920")]
-    [DataRow("BET JUN 1900 AND AUG 1920", "BET JUN 1900 AND AUG 1920")]
-    [DataRow("FROM JAN 1900 TO MAR 1900", "FROM JAN 1900 TO MAR 1900")]
-    // Interpreted dates are shown including their phrase.
-    [DataRow("INT 15 JUN 1900 (lorem)", "INT 15 JUN 1900 (lorem)")]
-    [DataRow("INT 1900 (lorem 1920)", "INT 1900 (lorem 1920)")]
+    [DataRow("BET 15 JUN 1900 AND 1920", null)]
+    [DataRow("BET JUN 1900 AND AUG 1920", null)]
+    [DataRow("FROM JAN 1900 TO MAR 1900", null)]
+    // Interpreted dates carry a phrase and are not exact.
+    [DataRow("INT 15 JUN 1900 (lorem)", null)]
+    [DataRow("INT 1900 (lorem 1920)", null)]
     // Full dates in other calendars: converted to Gregorian and localized.
     [DataRow("JULIAN 15 JUN 1900", "28.06.1900")]
     [DataRow("@#DHEBREW@ 15 TSH 5660", "19.09.1899")]
-    // Dual dating is shown as written, so the second year is not lost.
-    [DataRow("15 JUN 1900/01", "15 JUN 1900/01")]
+    // Dual dating is not an exact date, so the second year is not lost.
+    [DataRow("15 JUN 1900/01", null)]
     // ===== Group 2: non-standard forms, parsed correctly (display honest) =====
-    [DataRow("15.06.1900", "15.06.1900")]
-    [DataRow("06.1900", "06.1900")]
-    [DataRow("Juni 1900", "Juni 1900")]
-    [DataRow("(06/1900)", "(06/1900)")]
-    [DataRow("Vor 1900", "Vor 1900")]
-    [DataRow("Ca 1900", "Ca 1900")]
-    [DataRow("ABT 06.1900", "ABT 06.1900")]
-    [DataRow("BEF 06.1900", "BEF 06.1900")]
-    [DataRow("BET 10.1900 AND 1920", "BET 10.1900 AND 1920")]
-    [DataRow("ABOUT 1900", "ABOUT 1900")]
+    [DataRow("15.06.1900", null)]
+    [DataRow("06.1900", null)]
+    [DataRow("Juni 1900", null)]
+    [DataRow("(06/1900)", null)]
+    [DataRow("Vor 1900", null)]
+    [DataRow("Ca 1900", null)]
+    [DataRow("ABT 06.1900", null)]
+    [DataRow("BEF 06.1900", null)]
+    [DataRow("BET 10.1900 AND 1920", null)]
+    [DataRow("ABOUT 1900", null)]
     [DataRow("15 JUNE 1900", "15.06.1900")]
     [DataRow("15 SEPT 1900", "15.09.1900")]
-    // ===== Group 3: known GeneGenie bugs (mis-parsed internally, but the display stays as written) =====
-    [DataRow("BEFORE 1900", "BEFORE 1900")]
-    [DataRow("15 Juni 1900", "15 Juni 1900")]
-    [DataRow("15. JUN 1900", "15. JUN 1900")]
-    [DataRow("15/6/1900", "15/6/1900")]
+    // ===== Group 3: known GeneGenie bugs (mis-parsed internally, but never shown as an exact date) =====
+    [DataRow("BEFORE 1900", null)]
+    [DataRow("15 Juni 1900", null)]
+    [DataRow("15. JUN 1900", null)]
+    [DataRow("15/6/1900", null)]
+    [DataRow("1900-1920", null)]
+    [DataRow("1900 - 1920", null)]
+    [DataRow("BF JUN 1900", null)]
+    [DataRow("1900  OR 1920", null)]
+    [DataRow("NN NNN 1900", null)]
+    public void TryFormatExactDate_returns_expected_string(string input, string? expected)
+    {
+        Assert.AreEqual(expected, GedcomRecordExtensions.TryFormatExactDate(Parse(input)));
+    }
+
+    // ---- FormatDate: the steps together ----
+    // The exact-date step comes first (it also converts other calendars, which the text reading would not), then the text reading, then the text as written.
+    [TestMethod]
+    // Exact-date step.
+    [DataRow("15 JUN 1900", "15.06.1900")]
+    [DataRow("JULIAN 15 JUN 1900", "28.06.1900")]
+    [DataRow("@#DHEBREW@ 15 TSH 5660", "19.09.1899")]
+    // Text reading: qualifiers, partial dates, German spellings (GeneGenie reads "15 Juni 1900" as a day in January).
+    [DataRow("ABT 15 JUN 1900", "um 15.06.1900")]
+    [DataRow("JUN 1900", "Juni 1900")]
+    [DataRow("BET JUN 1900 AND AUG 1920", "zwischen Juni 1900 und August 1920")]
+    [DataRow("15 Juni 1900", "15.06.1900")]
+    [DataRow("15 Mai 1900", "15.05.1900")]
+    [DataRow("06.1900", "Juni 1900")]
+    [DataRow("1900", "1900")]
+    // Text as written: nothing understood, or only a part of it.
+    [DataRow("ABT 15 Juno 1900", "ABT 15 Juno 1900")]
+    [DataRow("INT 15 JUN 1900 (lorem)", "INT 15 JUN 1900 (lorem)")]
     [DataRow("1900-1920", "1900-1920")]
-    [DataRow("1900 - 1920", "1900 - 1920")]
-    [DataRow("BF JUN 1900", "BF JUN 1900")]
-    [DataRow("1900  OR 1920", "1900  OR 1920")]
     [DataRow("NN NNN 1900", "NN NNN 1900")]
+    [DataRow("(lorem)", "(lorem)")]
+    [DataRow("", "")]
     public void FormatDate_returns_expected_string(string input, string expected)
     {
         Assert.AreEqual(expected, GedcomRecordExtensions.FormatDate(Parse(input)));
@@ -129,6 +160,21 @@ public sealed class GedcomRecordExtensionsDateTests
     public void FormatDate_garbage_does_not_throw(string input)
     {
         Assert.IsNotNull(GedcomRecordExtensions.FormatDate(Parse(input)));
+    }
+
+    // ---- JoinBirthAndDeath ----
+    // A no-break space (U+00A0) follows each symbol, in every combination, so a symbol never stands alone at the end of a line.
+    [TestMethod]
+    [DataRow("15.06.1900", "20.07.1950", "*\u00A015.06.1900 – †\u00A020.07.1950")]
+    [DataRow("vor 1900", "um 1950", "*\u00A0vor 1900 – †\u00A0um 1950")]
+    [DataRow("15.06.1900", null, "*\u00A015.06.1900")]
+    [DataRow(null, "20.07.1950", "†\u00A020.07.1950")]
+    [DataRow("15.06.1900", "  ", "*\u00A015.06.1900")]
+    [DataRow(null, null, "")]
+    [DataRow("", "  ", "")]
+    public void JoinBirthAndDeath_returns_expected_string(string? birth, string? death, string expected)
+    {
+        Assert.AreEqual(expected, GedcomRecordExtensions.JoinBirthAndDeath(birth, death));
     }
 
     // ---- TryGetYear1 / TryGetYear2 ----

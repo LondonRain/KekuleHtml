@@ -97,6 +97,87 @@ namespace KekuleHtml.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to about {0}.
+        /// </summary>
+        internal static string GedcomQualifierAbout {
+            get {
+                return ResourceManager.GetString("GedcomQualifierAbout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to calculated {0}.
+        /// </summary>
+        internal static string GedcomQualifierCalculated {
+            get {
+                return ResourceManager.GetString("GedcomQualifierCalculated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to estimated {0}.
+        /// </summary>
+        internal static string GedcomQualifierEstimated {
+            get {
+                return ResourceManager.GetString("GedcomQualifierEstimated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to before {0}.
+        /// </summary>
+        internal static string GedcomQualifierBefore {
+            get {
+                return ResourceManager.GetString("GedcomQualifierBefore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to after {0}.
+        /// </summary>
+        internal static string GedcomQualifierAfter {
+            get {
+                return ResourceManager.GetString("GedcomQualifierAfter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to from {0}.
+        /// </summary>
+        internal static string GedcomQualifierFrom {
+            get {
+                return ResourceManager.GetString("GedcomQualifierFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to until {0}.
+        /// </summary>
+        internal static string GedcomQualifierTo {
+            get {
+                return ResourceManager.GetString("GedcomQualifierTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to from {0} to {1}.
+        /// </summary>
+        internal static string GedcomQualifierFromTo {
+            get {
+                return ResourceManager.GetString("GedcomQualifierFromTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to between {0} and {1}.
+        /// </summary>
+        internal static string GedcomQualifierBetween {
+            get {
+                return ResourceManager.GetString("GedcomQualifierBetween", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Generation {0}.
         /// </summary>
         internal static string GenerationExternalName {

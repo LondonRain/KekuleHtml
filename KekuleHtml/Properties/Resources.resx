@@ -131,6 +131,42 @@
   <data name="ConsoleUsageGedcomPathRequired" xml:space="preserve">
     <value>Please pass the path to a GEDCOM file as the first parameter.</value>
   </data>
+  <data name="GedcomQualifierAbout" xml:space="preserve">
+    <value>about {0}</value>
+    <comment>Qualifier ABT (approximately) in front of a date. {0} = the date.</comment>
+  </data>
+  <data name="GedcomQualifierCalculated" xml:space="preserve">
+    <value>calculated {0}</value>
+    <comment>Qualifier CAL (calculated from other data) in front of a date. {0} = the date.</comment>
+  </data>
+  <data name="GedcomQualifierEstimated" xml:space="preserve">
+    <value>estimated {0}</value>
+    <comment>Qualifier EST (estimated) in front of a date. {0} = the date.</comment>
+  </data>
+  <data name="GedcomQualifierBefore" xml:space="preserve">
+    <value>before {0}</value>
+    <comment>Qualifier BEF (no later than) in front of a date. {0} = the date.</comment>
+  </data>
+  <data name="GedcomQualifierAfter" xml:space="preserve">
+    <value>after {0}</value>
+    <comment>Qualifier AFT (no earlier than) in front of a date. {0} = the date.</comment>
+  </data>
+  <data name="GedcomQualifierFrom" xml:space="preserve">
+    <value>from {0}</value>
+    <comment>Qualifier FROM (period beginning on a date). {0} = the date.</comment>
+  </data>
+  <data name="GedcomQualifierTo" xml:space="preserve">
+    <value>until {0}</value>
+    <comment>Qualifier TO (period ending on a date). {0} = the date.</comment>
+  </data>
+  <data name="GedcomQualifierFromTo" xml:space="preserve">
+    <value>from {0} to {1}</value>
+    <comment>Qualifiers FROM and TO around two dates. {0} = start date, {1} = end date. The dates always stay in this order, {0} before {1}.</comment>
+  </data>
+  <data name="GedcomQualifierBetween" xml:space="preserve">
+    <value>between {0} and {1}</value>
+    <comment>Qualifiers BET and AND around two dates. {0} = first date, {1} = second date. The dates always stay in this order, {0} before {1}.</comment>
+  </data>
   <data name="GenerationExternalName" xml:space="preserve">
     <value>Generation {0}</value>
     <comment>{0} = generation number. Used as heading and in the table of contents.</comment>

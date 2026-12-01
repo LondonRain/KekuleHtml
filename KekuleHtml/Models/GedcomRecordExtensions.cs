@@ -35,47 +35,75 @@ namespace KekuleHtml.Models
             return raw.Replace("/", string.Empty).Trim();
         }
 
-        public static string GetFormattedDates(this GedcomIndividualRecord person)
+        public static string GetFormattedDates(this GedcomIndividualRecord person) => JoinBirthAndDeath(FormatDate(person.Birth?.Date), FormatDate(person.Death?.Date));
+
+        /// <summary>
+        /// A no-break space, so a symbol never ends up alone at the end of a line, away from its date.
+        /// </summary>
+        private const char NO_BREAK_SPACE = '\u00A0';
+
+        /// <summary>
+        /// Puts the formatted birth and death date together as "* birth – † death". Either one may be missing.
+        /// </summary>
+        internal static string JoinBirthAndDeath(string? birth, string? death)
         {
-            var birth = FormatDate(person.Birth?.Date);
+            var hasBirth = !string.IsNullOrWhiteSpace(birth);
+            var hasDeath = !string.IsNullOrWhiteSpace(death);
 
-            var death = FormatDate(person.Death?.Date);
-
-            if (string.IsNullOrWhiteSpace(birth) && string.IsNullOrWhiteSpace(death))
-                return string.Empty;
-            else if (!string.IsNullOrWhiteSpace(birth) && string.IsNullOrWhiteSpace(death))
-                return $"* {birth}";
-            else if (string.IsNullOrWhiteSpace(birth) && !string.IsNullOrWhiteSpace(death))
-                return $"† {death}";
+            if (hasBirth && hasDeath)
+                return $"*{NO_BREAK_SPACE}{birth} – †{NO_BREAK_SPACE}{death}";
+            else if (hasBirth)
+                return $"*{NO_BREAK_SPACE}{birth}";
+            else if (hasDeath)
+                return $"†{NO_BREAK_SPACE}{death}";
             else
-                return $"*{birth} – †{death}";
+                return string.Empty;
         }
 
         public static string GetFormattedNameWithDates(this GedcomIndividualRecord person) => $"{GetFormattedName(person)} ({GetFormattedDates(person)})";
 
         /// <summary>
+        /// The GEDCOM tags of the Hebrew months: Tishrei, Cheshvan, Kislev, Tevet, Shevat, Adar I, Adar II, Nisan, Iyar, Sivan, Tammuz, Av, Elul.
+        /// </summary>
+        private const string HEBREW_MONTH_PATTERN = "TSH|CSH|KSL|TVT|SHV|ADR|ADS|NSN|IYR|SVN|TMZ|AAV|ELL";
+
+        /// <summary>
         /// A well-formed day-month-year date: English (short or long) or Hebrew month names as GeneGenie understands them.
         /// </summary>
         private static readonly Regex _ExactDateRegex = new(
-            @"^\s*\d{1,2}\s+" +
-            @"(JAN(UARY)?|FEB(RUARY)?|MAR(CH)?|APR(IL)?|MAY|JUNE?|JULY?|AUG(UST)?|SEP(T|TEMBER)?|OCT(OBER)?|NOV(EMBER)?|DEC(EMBER)?|" +
-            @"TSH|CSH|KSL|TVT|SHV|ADR|ADS|NSN|IYR|SVN|TMZ|AAV|ELL)" +
-            @"\.?\s+\d{3,4}\s*$",
+            @"^\s*\d{1,2}\s+(" + DateMonthVocabulary.English.Pattern + "|" + HEBREW_MONTH_PATTERN + @")\.?\s+\d{3,4}\s*$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
+        /// <summary>
+        /// Formats a date for display, using the first of these that applies:
+        /// <list type="number">
+        /// <item><see cref="TryFormatExactDate"/>: a full date in the localized short format.</item>
+        /// <item><see cref="GedcomDateLocalizer.TryLocalize"/>: qualifiers, partial dates and further spellings, translated.</item>
+        /// <item>The text as written in the source (without a calendar escape or name).</item>
+        /// </list>
+        /// </summary>
         internal static string? FormatDate(GedcomDate? date)
         {
             if (date == null)
                 return null;
 
-            /* Only an unqualified, well-formed full date is shown in the localized "d" format. GeneGenie fills missing or unrecognized components
-             * with 1 and still reports a DateTime for many qualified dates and ranges, so the DateTime alone would claim a precision or certainty
-             * the record never had (e.g. "ABT 15 JUN 1900" or "BET JUN 1900 AND AUG 1920"). Dates in other calendars are converted to Gregorian. */
+            return TryFormatExactDate(date)
+                ?? GedcomDateLocalizer.TryLocalize(date.DateString)
+                ?? date.DateString?.Trim();
+        }
+
+        /// <summary>
+        /// Formats an unqualified, well-formed full date in the localized "d" format, or returns <see langword="null"/> for any other date.
+        /// </summary>
+        internal static string? TryFormatExactDate(GedcomDate date)
+        {
+            /* GeneGenie fills missing or unrecognized components with 1 and still reports a DateTime for many qualified dates and ranges, so the
+             * DateTime alone would claim a precision or certainty the record never had (e.g. "ABT 15 JUN 1900" or "BET JUN 1900 AND AUG 1920").
+             * Dates in other calendars are converted to Gregorian. */
             if (date.DatePeriod == GedcomDatePeriod.Exact && date.DateTime1.HasValue && _ExactDateRegex.IsMatch(date.Date1))
                 return date.DateTime1.Value.ToString("d");
 
-            // Everything else is shown as written in the source (without a calendar escape or name).
-            return date.DateString?.Trim();
+            return null;
         }
 
         #endregion
