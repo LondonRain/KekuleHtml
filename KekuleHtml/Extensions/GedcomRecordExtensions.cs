@@ -2,10 +2,11 @@
 // Copyright (C) 2026 Tim
 using GeneGenie.Gedcom;
 using GeneGenie.Gedcom.Enums;
+using KekuleHtml.Helpers;
 using KekuleHtml.Properties;
 using System.Text.RegularExpressions;
 
-namespace KekuleHtml.Models
+namespace KekuleHtml.Extensions
 {
     /// <summary>
     /// Extension methods on different <see cref="GedcomRecord"/> objects.

@@ -1,4 +1,5 @@
 ﻿using GeneGenie.Gedcom;
+using KekuleHtml.Extensions;
 using KekuleHtml.Helpers;
 using KekuleHtml.Models;
 using KekuleHtml.Properties;

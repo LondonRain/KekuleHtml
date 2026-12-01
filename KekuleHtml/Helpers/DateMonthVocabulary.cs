@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Tim
 using System.Text.RegularExpressions;
 
-namespace KekuleHtml.Models;
+namespace KekuleHtml.Helpers;
 
 /// <summary>
 /// The month names of one input language, as they may be written in a GEDCOM date.

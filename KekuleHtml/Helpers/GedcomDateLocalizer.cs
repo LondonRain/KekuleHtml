@@ -4,7 +4,7 @@ using KekuleHtml.Properties;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace KekuleHtml.Models;
+namespace KekuleHtml.Helpers;
 
 /// <summary>
 /// Turns the text of a GEDCOM date value into a readable form in the current culture, e.g. <c>BEF 15 JUN 1900</c> into "vor 15.06.1900".
