@@ -24,26 +24,26 @@
    - [Parameters](#parameters)
    - [Ahnenblatt](#ahnenblatt)
 4. [Features](#features)
-   - [Table of Contents & Chronological Order of Generations](#table-of-contents--chronological-order-of-generations)
-   - [Geographic Distribution of Ancestral Lines](#geographic-distribution-of-ancestral-lines)
+   - [Contents & Generations over Time](#contents--generations-over-time)
+   - [Geographic Distribution of the Ancestral Lines](#geographic-distribution-of-the-ancestral-lines)
    - [Most Common Places and Family Names of the Ancestral Lines](#most-common-places-and-family-names-of-the-ancestral-lines)
    - [Kekule List](#kekule-list)
    - [Printing](#printing)
 5. [Dependencies](#dependencies)
-   - [License](#license)
+   - [Licence](#licence)
 
 ## Description
 
-**KekuleHtml** was created to analyze personal genealogy data.
+**KekuleHtml** was created to analyse personal genealogy data.
 
 Based on a [GEDCOM](https://en.wikipedia.org/wiki/GEDCOM) file, it generates a compact HTML family tree according to [Kekule](https://en.wikipedia.org/wiki/Ahnentafel), which can help, for example, with navigating your own data and the directory structures of your sources.
 
-In addition, it generates generational statistics and - provided geodata is available - a map that allows you to visualize migration patterns across different generations and family branches. A further section summarizes the most common places and family names per family branch, showing at a glance where the bulk of your research data lies.
+In addition, it generates generational statistics and - provided geodata is available - a map that allows you to visualise migration patterns across different generations and family branches. A further section summarises the most common places and family names per family branch, showing at a glance where the bulk of your research data lies.
 
 ## Requirements
 
 - > ℹ️ The application requires the [.NET 10 runtime environment](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). For Windows, the version **".NET Desktop Runtime for Windows x64"** is usually required from the .NET download page. For use on macOS, see the ["macOS and Linux"](#macos-and-linux) section.
-- For the map functionality, locations must have been georeferenced. The program does not perform its own georeferencing based on place names. See the section ["Geographic Distribution of Ancestral Lines"](#geographic-distribution-of-ancestral-lines).
+- For the map functionality, locations must have been georeferenced. The program does not perform its own georeferencing based on place names. See the section ["Geographic Distribution of the Ancestral Lines"](#geographic-distribution-of-the-ancestral-lines).
 
 ## Usage
 
@@ -62,7 +62,7 @@ There is also a user interface. To use it, run `KekuleHtmlUi.exe`.
 
 ![User Interface](img/ui.png)
 
-You can select a GEDCOM file using "Browse...". Alternatively, you can drag and drop the file (e.g., from Windows Explorer) onto the window to open it. Under "Select Starting Person...", you can open a drop-down list to specify the starting person. Typing in the text field filters the drop-down list accordingly. Under "Generations" you can limit the output to a specified number of generations. You can use the checkbox to specify whether the file generated after clicking "Create HTML File" should open directly.
+You can select a GEDCOM file using "Browse ...". Alternatively, you can drag and drop the file (e.g., from Windows Explorer) onto the window to open it. Under "Select start person ...", you can open a drop-down list to specify the starting person. Typing in the text field filters the drop-down list accordingly. Under "Generations" you can limit the output to a specified number of generations. You can use the checkbox to specify whether the file generated after clicking "Create HTML file" should open directly.
 
 ### macOS and Linux
 
@@ -76,7 +76,7 @@ It is started from the terminal through `dotnet`:
 
 `dotnet KekuleHtml.dll kennedy.ged`
 
-The archive deliberately does not contain a directly executable file. Such a file would not be signed by Apple and, depending on the system settings, would first need to be manually authorised on macOS. Running the programme via `dotnet` eliminates this step. Apart from that, the programme behaves just as it does on Windows.
+The archive deliberately does not contain a directly executable file. Such a file would not be signed by Apple and, depending on the system settings, would first need to be manually authorised on macOS. Running the program via `dotnet` eliminates this step. Apart from that, the program behaves just as it does on Windows.
 
 ### Parameters
 
@@ -95,19 +95,19 @@ For integration with the [Ahnenblatt](https://www.ahnenblatt.de/) software, see 
 
 ## Features
 
-### Table of Contents & Chronological Order of Generations
+### Contents & Generations over Time
 
 A table of contents with links to each generation is displayed.
 
-![Table of Contents & Chronological Order of Generations](img/toc.png)
+![Contents & Generations over Time](img/toc.png)
 
-In addition, a timeline chart is generated that displays the lifespan of each generation. The gray bars extend from the earliest birth date to the latest death date. If not every person in the generation has a death date recorded and at least one of the birth years occurred 110 years ago or less, it is assumed that the generation is still alive, and the bar extends into the current year. The blue bars represent the respective time span between the median birth and death years. The bars are also clickable and will take you to the list for the respective generation.
+In addition, a timeline chart is generated that displays the lifespan of each generation. The grey bars extend from the earliest birth date to the latest death date. If not every person in the generation has a death date recorded and at least one of the birth years occurred 110 years ago or less, it is assumed that the generation is still alive, and the bar extends into the current year. The blue bars represent the respective time span between the median birth and death years. The bars are also clickable and will take you to the list for the respective generation.
 
-### Geographic Distribution of Ancestral Lines
+### Geographic Distribution of the Ancestral Lines
 
 If geolocated places are available for individuals ([LATI and LONG tags](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude) in GEDCOM), a map is displayed.
 
-![Map of the geographic distribution of ancestral lines](img/migration_map.png)
+![Map of the geographic distribution of the ancestral lines](img/migration_map.png)
 
 #### Data Basis
 
@@ -120,11 +120,11 @@ As the basis for the map, the following events are collected for each person, in
 
 #### Clusters
 
-These points are collected and grouped into clusters by location and family branch. The color coding of the respective family lines, based on [Mary Hill](http://www.genrootsorganizer.com/p/13-steps.html), is used starting from the four grandparents.
+These points are collected and grouped into clusters by location and family branch. The colour coding of the respective family lines, based on [Mary Hill](http://www.genrootsorganizer.com/p/13-steps.html), is used starting from the four grandparents.
 
-> ℹ️ The four colour values are chosen so that they remain distinguishable with red-green color vision deficiency (deuteranopia and protanopia). This is why the green has a teal cast. These deficiencies knock out the red-green axis while leaving the blue-yellow axis intact. So a green carrying a blue component stays tellable apart from red.
+> ℹ️ The four colour values are chosen so that they remain distinguishable with red-green colour vision deficiency (deuteranopia and protanopia). This is why the green has a teal cast. These deficiencies knock out the red-green axis while leaving the blue-yellow axis intact. So a green carrying a blue component stays tellable apart from red.
 
-Each colored point on the map represents one of these clusters. The larger the circle, the more events have taken place at that location. The diameter of a circle is no smaller than 14 and no larger than 100 pixels. The lighter the circle, the older the first event that occurred there; the darker the circle, the more recent the event. The shading based on event age is relative to each of the four family branches.
+Each coloured circle on the map represents one of these clusters. The larger the circle, the more events have taken place at that location. The diameter of a circle is no smaller than 14 and no larger than 100 pixels. The lighter the circle, the older the first event that occurred there; the darker the circle, the more recent the event. The shading based on event age is relative to each of the four family branches.
 
 If event clusters from multiple family branches exist at a single location, they do not overlap but are displayed slightly offset from one another, as shown in the following screenshot.
 
@@ -157,13 +157,15 @@ Unlike on the map, places **without** coordinates are also included in the count
 To the right of the heading, there is a Copy button. It copies the entire section (the summary bar and all four cards) as plain text to the clipboard. This allows you to share your own research focus areas in a forum, an email or a chat, for example, without having to send a screenshot.
 
 ### Kekule List
-In the actual ancestor list, all individuals for each generation are displayed in a compact format. Here, too, Mary Hill's color-coding system is used.
+
+In the actual ancestor list, all individuals for each generation are displayed in a compact format. Here, too, Mary Hill's colour-coding system is used.
 
 For each generation, the time period covering births and deaths is displayed, and the average and median lifespans for that generation are calculated.
 
 ![Ancestor List](img/kekule.png)
 
 ### Printing
+
 To the right of every section heading, there is a Print button. It prints only that one section, for example the map or a single generation. The heading "Ancestors by generation" lets you print all generations together.
 
 When printed on their own, the timeline and the map come out in landscape. The map then shows the area currently visible on screen.
@@ -179,6 +181,6 @@ The Print button at the top heading prints the whole document.
 
 Many thanks to everyone!
 
-### License
+### Licence
 
 Like [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom), **KekuleHtml** is licensed under the [AGPL 3.0](licence.txt).
