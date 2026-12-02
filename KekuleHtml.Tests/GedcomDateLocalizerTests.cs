@@ -17,14 +17,7 @@ namespace KekuleHtml.Tests;
 [TestClass]
 public sealed class GedcomDateLocalizerTests
 {
-    private static void PinCulture(string name)
-    {
-        CultureInfo.CurrentCulture = new CultureInfo(name);
-        CultureInfo.CurrentUICulture = new CultureInfo(name);
-    }
-
-    [TestInitialize]
-    public void PinGerman() => PinCulture("de-DE");
+    #region Localizing
 
     // Rows follow the groups and the order of the other date test classes (groups 1 to 4), then groups for what only this class covers.
     [TestMethod]
@@ -162,6 +155,10 @@ public sealed class GedcomDateLocalizerTests
         Assert.IsNull(GedcomDateLocalizer.TryLocalize(null));
     }
 
+    #endregion
+
+    #region Resources
+
     private static readonly string[] _QualifierKeys =
     [
         nameof(Resources.GedcomQualifierAbout),
@@ -197,4 +194,19 @@ public sealed class GedcomDateLocalizerTests
             }
         }
     }
+
+    #endregion
+
+    #region Helpers
+
+    [TestInitialize]
+    public void PinGerman() => PinCulture("de-DE");
+
+    private static void PinCulture(string name)
+    {
+        CultureInfo.CurrentCulture = new CultureInfo(name);
+        CultureInfo.CurrentUICulture = new CultureInfo(name);
+    }
+
+    #endregion
 }

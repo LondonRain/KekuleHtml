@@ -37,11 +37,6 @@ namespace KekuleHtml
         public static string GetFormattedDates(this GedcomIndividualRecord person) => JoinBirthAndDeath(FormatDate(person.Birth?.Date), FormatDate(person.Death?.Date));
 
         /// <summary>
-        /// A no-break space, so a symbol never ends up alone at the end of a line, away from its date.
-        /// </summary>
-        private const char NO_BREAK_SPACE = '\u00A0';
-
-        /// <summary>
         /// Puts the formatted birth and death date together as "* birth – † death". Either one may be missing.
         /// </summary>
         internal static string JoinBirthAndDeath(string? birth, string? death)
@@ -50,11 +45,11 @@ namespace KekuleHtml
             var hasDeath = !string.IsNullOrWhiteSpace(death);
 
             if (hasBirth && hasDeath)
-                return $"*{NO_BREAK_SPACE}{birth} – †{NO_BREAK_SPACE}{death}";
+                return $"*{KekuleConsts.NoBreakSpace}{birth} – †{KekuleConsts.NoBreakSpace}{death}";
             else if (hasBirth)
-                return $"*{NO_BREAK_SPACE}{birth}";
+                return $"*{KekuleConsts.NoBreakSpace}{birth}";
             else if (hasDeath)
-                return $"†{NO_BREAK_SPACE}{death}";
+                return $"†{KekuleConsts.NoBreakSpace}{death}";
             else
                 return string.Empty;
         }
@@ -62,15 +57,10 @@ namespace KekuleHtml
         public static string GetFormattedNameWithDates(this GedcomIndividualRecord person) => $"{GetFormattedName(person)} ({GetFormattedDates(person)})";
 
         /// <summary>
-        /// The GEDCOM tags of the Hebrew months: Tishrei, Cheshvan, Kislev, Tevet, Shevat, Adar I, Adar II, Nisan, Iyar, Sivan, Tammuz, Av, Elul.
-        /// </summary>
-        private const string HEBREW_MONTH_PATTERN = "TSH|CSH|KSL|TVT|SHV|ADR|ADS|NSN|IYR|SVN|TMZ|AAV|ELL";
-
-        /// <summary>
         /// A well-formed day-month-year date: English (short or long) or Hebrew month names as GeneGenie understands them.
         /// </summary>
         private static readonly Regex _ExactDateRegex = new(
-            @"^\s*\d{1,2}\s+(" + DateMonthVocabulary.English.Pattern + "|" + HEBREW_MONTH_PATTERN + @")\.?\s+\d{3,4}\s*$",
+            @"^\s*\d{1,2}\s+(" + DateMonthVocabulary.English.Pattern + "|" + DateMonthVocabulary.HebrewMonthPattern + @")\.?\s+\d{3,4}\s*$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         /// <summary>

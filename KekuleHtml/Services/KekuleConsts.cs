@@ -46,6 +46,15 @@ public static class KekuleConsts
 
     #endregion
 
+    #region Symbols
+
+    /// <summary>
+    /// A no-break space (U+00A0), so a symbol never ends up alone at the end of a line, away from its date.
+    /// </summary>
+    public const char NoBreakSpace = '\u00A0';
+
+    #endregion
+
     #region Mary Hill colours
 
     /* Hex colours of the four Mary Hill grandparent lines. Reached through MaryHillColourExtensions.ToHex().

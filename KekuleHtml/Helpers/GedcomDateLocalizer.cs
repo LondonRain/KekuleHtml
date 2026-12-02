@@ -26,6 +26,8 @@ namespace KekuleHtml;
 /// </remarks>
 internal static class GedcomDateLocalizer
 {
+    #region Variables
+
     private const RegexOptions REGEX_OPTIONS = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
 
     /// <summary>
@@ -65,10 +67,14 @@ internal static class GedcomDateLocalizer
         @")\z",
         REGEX_OPTIONS);
 
+    #endregion
+
+    #region Methods
+
     /// <summary>
-    /// Translates <paramref name="dateString"/>, or returns <see langword="null"/> when any part of it is not understood.
+    /// Translates <paramref name="dateString"/>, the text of a date value as written in the source and without a calendar,
+    /// or returns <see langword="null"/> when any part of it is not understood.
     /// </summary>
-    /// <param name="dateString">The text of the date value as written in the source, without a calendar.</param>
     public static string? TryLocalize(string? dateString)
     {
         if (string.IsNullOrWhiteSpace(dateString))
@@ -96,8 +102,12 @@ internal static class GedcomDateLocalizer
         return TryFormatDate(text);
     }
 
+    #endregion
+
+    #region Helpers
+
     /// <summary>
-    /// Formats a single date in the precision it was written in: a full date in the short date format of the culture,
+    /// Formats the single date <paramref name="text"/> in the precision it was written in: a full date in the short date format of the culture,
     /// a month with year as "Juni 1900", a year as it is. Returns <see langword="null"/> for anything that is not a valid date.
     /// </summary>
     private static string? TryFormatDate(string text)
@@ -131,5 +141,11 @@ internal static class GedcomDateLocalizer
         return new DateTime(year, month, day).ToString("d", CultureInfo.CurrentCulture);
     }
 
+    /// <summary>
+    /// Creates a rule for a text that matches <paramref name="pattern"/> from start to end. <paramref name="template"/> supplies the translated words
+    /// and is read on every use, so a changed culture is respected.
+    /// </summary>
     private static QualifierRule Rule(string pattern, Func<string> template) => new(new Regex("^" + pattern + @"\z", REGEX_OPTIONS), template);
+
+    #endregion
 }

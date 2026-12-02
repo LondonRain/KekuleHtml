@@ -14,6 +14,8 @@ namespace KekuleHtml;
 /// </remarks>
 internal sealed class DateMonthVocabulary
 {
+    #region Vocabularies
+
     /// <summary>
     /// The English month tags of the GEDCOM standard plus the long names, as GeneGenie understands them.
     /// </summary>
@@ -53,6 +55,13 @@ internal sealed class DateMonthVocabulary
     ]);
 
     /// <summary>
+    /// The GEDCOM tags of the Hebrew months: Tishrei, Cheshvan, Kislev, Tevet, Shevat, Adar I, Adar II, Nisan, Iyar, Sivan, Tammuz, Av, Elul.
+    /// Deliberately no vocabulary and not part of <see cref="All"/>: these are not the 12 Gregorian months, and GeneGenie converts such dates itself.
+    /// Only the step that formats exact dates has to recognize the tags.
+    /// </summary>
+    public const string HebrewMonthPattern = "TSH|CSH|KSL|TVT|SHV|ADR|ADS|NSN|IYR|SVN|TMZ|AAV|ELL";
+
+    /// <summary>
     /// All input languages the date localizer understands.
     /// </summary>
     public static IReadOnlyList<DateMonthVocabulary> All { get; } = [English, German];
@@ -62,6 +71,13 @@ internal sealed class DateMonthVocabulary
     /// </summary>
     public static readonly string CombinedPattern = BuildPattern(All);
 
+    #endregion
+
+    #region Variables
+
+    /// <summary>
+    /// The month (1 = January) of every spelling of all vocabularies, ignoring case.
+    /// </summary>
     private static readonly Dictionary<string, int> _MonthBySpelling = BuildLookup();
 
     /// <summary>
@@ -69,6 +85,14 @@ internal sealed class DateMonthVocabulary
     /// </summary>
     private readonly string[][] _Spellings;
 
+    #endregion
+
+    #region Constructor
+
+    /// <summary>
+    /// Creates the vocabulary called <paramref name="name"/> from <paramref name="spellingsPerMonth"/>: the accepted spellings of each month, January first.
+    /// Every one of the 12 months needs at least one spelling.
+    /// </summary>
     private DateMonthVocabulary(string name, string[][] spellingsPerMonth)
     {
         if (spellingsPerMonth.Length != 12 || spellingsPerMonth.Any(spellings => spellings.Length == 0))
@@ -78,6 +102,13 @@ internal sealed class DateMonthVocabulary
         _Spellings = spellingsPerMonth;
     }
 
+    #endregion
+
+    #region Properties
+
+    /// <summary>
+    /// The name of the language, used in error messages.
+    /// </summary>
     public string Name { get; }
 
     /// <summary>
@@ -91,11 +122,22 @@ internal sealed class DateMonthVocabulary
     /// </summary>
     public string Pattern => BuildPattern([this]);
 
+    #endregion
+
+    #region Methods
+
     /// <summary>
-    /// Looks up the month (1 = January) a spelling stands for in any registered vocabulary, ignoring case.
+    /// Looks up the month (1 = January) <paramref name="spelling"/> stands for in any registered vocabulary, ignoring case.
     /// </summary>
     public static bool TryGetMonth(string spelling, out int month) => _MonthBySpelling.TryGetValue(spelling, out month);
 
+    #endregion
+
+    #region Helpers
+
+    /// <summary>
+    /// Joins every spelling of <paramref name="vocabularies"/> into a regular expression alternation, longest first, so a long name wins over its abbreviation.
+    /// </summary>
     private static string BuildPattern(IEnumerable<DateMonthVocabulary> vocabularies) =>
         string.Join("|", vocabularies.SelectMany(vocabulary => vocabulary.Entries)
                                      .Select(entry => entry.Spelling)
@@ -104,6 +146,9 @@ internal sealed class DateMonthVocabulary
                                      .ThenBy(spelling => spelling, StringComparer.Ordinal)
                                      .Select(Regex.Escape));
 
+    /// <summary>
+    /// Maps every spelling of all vocabularies to its month, ignoring case. Throws when a spelling means different months in two vocabularies.
+    /// </summary>
     private static Dictionary<string, int> BuildLookup()
     {
         var lookup = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -121,4 +166,6 @@ internal sealed class DateMonthVocabulary
 
         return lookup;
     }
+
+    #endregion
 }
