@@ -17,10 +17,20 @@
 </p>
 
 1. [Description](#description)
-2. [Prerequisites](#prerequisites)
-3. [Usage & Interface](#usage)
+2. [Requirements](#requirements)
+3. [Usage](#usage)
+   - [User Interface](#user-interface)
+   - [macOS and Linux](#macos-and-linux)
+   - [Parameters](#parameters)
+   - [Ahnenblatt](#ahnenblatt)
 4. [Features](#features)
-5. [Dependencies & License](#dependencies)
+   - [Table of Contents & Chronological Order of Generations](#table-of-contents--chronological-order-of-generations)
+   - [Geographic Distribution of Ancestral Lines](#geographic-distribution-of-ancestral-lines)
+   - [Most Common Places and Family Names of the Ancestral Lines](#most-common-places-and-family-names-of-the-ancestral-lines)
+   - [Kekule List](#kekule-list)
+   - [Printing](#printing)
+5. [Dependencies](#dependencies)
+   - [License](#license)
 
 ## Description
 

@@ -18,9 +18,19 @@
 
 1. [Beschreibung](#beschreibung)
 2. [Voraussetzungen](#voraussetzungen)
-3. [Aufruf & Oberfläche](#aufruf)
+3. [Aufruf](#aufruf)
+   - [Oberfläche](#oberfläche)
+   - [macOS und Linux](#macos-und-linux)
+   - [Parameter](#parameter)
+   - [Ahnenblatt](#ahnenblatt)
 4. [Funktionen](#funktionen)
-5. [Abhängigkeiten & Lizenz](#abhängigkeiten)
+   - [Inhalt & Zeitliche Einordnung der Generationen](#inhalt--zeitliche-einordnung-der-generationen)
+   - [Geographische Verteilung der Ahnenlinien](#geographische-verteilung-der-ahnenlinien)
+   - [Häufigste Orte und Familiennamen der Ahnenlinien](#häufigste-orte-und-familiennamen-der-ahnenlinien)
+   - [Kekule-Liste](#kekule-liste)
+   - [Drucken](#drucken)
+5. [Abhängigkeiten](#abhängigkeiten)
+   - [Lizenz](#lizenz)
 
 ## Beschreibung
 
