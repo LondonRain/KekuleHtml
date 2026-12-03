@@ -10,7 +10,7 @@ namespace KekuleHtml.Tests;
 /// <para>
 /// Guards the libraries which the generated HTML file loads from unpkg.com. Their versions are listed in
 /// KekuleHtml/Externals/package.json, which Dependabot keeps up to date. Dependabot cannot change the URLs and
-/// integrity hashes in <see cref="HtmlWriter"/>, so these tests fail until both have been adjusted by hand.
+/// integrity hashes in Assets/html/externals.html, so these tests fail until both have been adjusted by hand.
 /// </para>
 /// <para>
 /// A wrong integrity hash makes the browser reject the file, which breaks the map. Only the test in the category
@@ -36,7 +36,7 @@ public sealed partial class ExternalDependencyTests
         var referenced = References.Select(r => r.Package ?? r.Url).Distinct().ToList();
 
         CollectionAssert.AreEquivalent(ReadManifest().Keys.ToList(), referenced,
-            $"Referenced in HtmlWriter: {string.Join(", ", referenced)}");
+            $"Referenced in externals.html: {string.Join(", ", referenced)}");
     }
 
     [TestMethod]
@@ -50,7 +50,7 @@ public sealed partial class ExternalDependencyTests
             .ToList();
 
         Assert.IsEmpty(mismatches,
-            $"Adjust URL and integrity hash in HtmlWriter to match package.json:\n{string.Join("\n", mismatches)}");
+            $"Adjust URL and integrity hash in externals.html to match package.json:\n{string.Join("\n", mismatches)}");
     }
 
     [TestMethod]
@@ -100,7 +100,7 @@ public sealed partial class ExternalDependencyTests
     {
         var references = new List<ExternalReference>();
 
-        foreach (Match tag in TagRegex().Matches(HtmlWriter.CSS))
+        foreach (Match tag in TagRegex().Matches(AssetHelper.Read("externals.html")))
         {
             var url = UrlRegex().Match(tag.Value);
             if (!url.Success)

@@ -18,7 +18,7 @@ updates:
       interval: "weekly"
 
   # The libraries which the generated HTML file loads from unpkg.com. Dependabot only updates package.json.
-  # The URLs and integrity hashes in HtmlWriter.cs have to be adjusted by hand, and ExternalDependencyTests
+  # The URLs and integrity hashes in Assets/html/externals.html have to be adjusted by hand, and ExternalDependencyTests
   # fails until that is done.
   - package-ecosystem: "npm"
     directory: "/KekuleHtml/Externals"

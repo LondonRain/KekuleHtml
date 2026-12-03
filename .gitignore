@@ -79,6 +79,8 @@ x86/
 *.ged
 *.bak
 *.html
+# except the HTML fragments the report is put together from
+!KekuleHtml/Assets/**/*.html
 
 # Claude
 .claude

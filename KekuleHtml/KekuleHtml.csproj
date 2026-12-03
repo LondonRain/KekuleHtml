@@ -32,6 +32,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The stylesheet, scripts and icons which the generated report is put together from, see AssetHelper.
+         The subfolders only sort them by file type. The resource names are flat, so every file name has to be unique. -->
+    <EmbeddedResource Include="Assets\**" LogicalName="Assets.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
