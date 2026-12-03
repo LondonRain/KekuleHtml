@@ -1,218 +1,74 @@
-body {
+/* ==========================================================================
+   stylesheet of the report
+
+   the report is a single html file, so this stylesheet is written into it. the parts, in this order:
+     global                  variables and the plain elements of the page
+     shared building blocks  heading lines, icon buttons, colour dots
+     one part per section    in the order the sections appear in the report:
+                             table of contents, timeline, migration map, research focus, ancestor list
+     print                   everything that only applies on paper
+
+   the colours of the four Mary Hill lines are generated and inserted in the global part.
+   where the order of rules matters, a comment next to them says so.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   global
+   ========================================================================== */
+
+/* values which several sections share, so a look can be changed in one place */
+:root
+{
+    --text-muted: #555;          /* secondary text: dates, statistics, figures, flat buttons */
+    --border: #ddd;              /* outline of the panels: timeline, map, legend, research focus */
+    --panel-background: #fafafa; /* fill of the legend and of the research focus panels */
+    --radius: 6px;               /* corners of those panels */
+    --radius-small: 3px;         /* corners of small parts: icon labels, bars, legend buttons */
+    --text-size-small: 0.95rem;  /* legend, layer control, icon labels, summary strip */
+}
+
+body
+{
     /* the font of every system's own user interface (Segoe UI on windows, San Francisco on apple devices, Roboto on android),
        so nothing has to be loaded. the only place naming a font: everything else inherits it, see below. */
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     margin: 2rem auto;
     max-width: 1200px;
     line-height: 1.4;
+
     /* enable background printing. makes sure that Mary-Hill colour legend circles will always be printed. */
-    -webkit-print-color-adjust:exact !important;
-    print-color-adjust:exact !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
 }
-/* buttons do not take the page's font by default, and leaflet sets its own for the whole map (popups, attribution, layer control).
-   leaflet's zoom buttons and the popup's close button keep their own, they set it for those glyphs on purpose. */
-button,
-.leaflet-container
+
+/* buttons do not take the page's font by default. leaflet's map does the same, see the part about the map. */
+button
 {
     font-family: inherit;
 }
-/* general styling */
-h1 {
-    margin-bottom: 1rem;
-}
-h2 {
-    margin-top: 2rem;
-}
 
-/* table of contents */
-nav {
-    margin-bottom: 2rem;
-}
-nav ul {
-    columns: 3;
-    padding-left: 1rem;
-}
-nav li {
-    margin-bottom: 0.25rem;
-}
 /* make sure that links won't be ugly when printed and visited */
-a {
+a
+{
     text-decoration: none;
     color: blue;
 }
-a:hover {
+a:hover
+{
     text-decoration: underline;
 }
 
-/* generational information */
-.stats {
-    margin-bottom: 1rem;
-    color: #555;
-}
-.label {
-    display: inline-block;
-    width: 100px;
-}
-/* when printing avoid page breaks within the listing of one generation */
-section {
-    page-break-inside: avoid;
-}
-/* the wrapper around all generations is far longer than a page, so it has to be allowed to break */
-#ancestorList {
-    page-break-inside: auto;
-}
-
-/* single person entries */
-.person {
-    padding: 4px 8px;
-    margin: 2px 0;
-    border-left: 8px solid;
-}
-/* Mary-Hill line colours are generated from a single source, see BuildColourCss() */
+/* the colours of the four Mary Hill lines, generated from a single source (see BuildColourCss() in HtmlWriter): the left border
+   of a person entry and the background of a legend dot. the selectors name the element they colour, so the order does not matter. */
 /*__MARYHILL_COLOURS__*/
-.number {
-    display: inline-block;
-    /* room for as many digits as set on the enclosing <section> (see GetNumberColumnDigits), plus a gap before the name.
-       1ch is the width of a zero in the font actually used, and tabular figures make every digit just as wide,
-       so the column fits in whatever font the system provides. */
-    width: calc(var(--kekule-number-digits, 10) * 1ch + 0.5em);
-    font-weight: bold;
-    font-variant-numeric: tabular-nums;
-}
-.dates {
-    color: #555;
-}
-.duplicate-note {
-    color: #888;
-    font-style: italic;
-}
 
-/* styling of the timeline svg region */
-.timeline {
-    margin-bottom: 2rem;
-    border: 1px solid #ddd;
-    background: white;
-}
-.timeline text {
-    font-size: 11px;
-}
 
-/* styling of the map */
-#migrationMap
-{
-    width: 100%;
-    height: 700px;
-    margin-bottom: 2rem;
-    border: 1px solid #ddd;
-}
-/* while the map is prepared for printing on its own, the section takes the size of an A4 landscape page, so leaflet lays out
-   exactly what goes on paper. a css pixel is 1/96 inch when printed: A4 landscape is 1123 x 794 px, less 0.5in browser margins
-   (48px, firefox's default; chrome's are smaller) that leaves 1027 x 698 px, less the body margin (32px) and a little slack.
-   other paper sizes can be fitted via the scaling of the print dialog.
-   the map gets whatever height the legend leaves, so a legend wrapping onto two lines cannot push it onto a second page.
-   fixed pixels on purpose: leaflet measures the container on screen, and the print layout has to keep that very size. */
-#migration.mapPrint
-{
-    display: flex;
-    flex-direction: column;
-    height: 660px;
-}
-/* not printed anyway (see the print rules), and it must not take room from the map while leaflet measures it */
-#migration.mapPrint > .sectionHeading
-{
-    display: none;
-}
-#migration.mapPrint #migrationMap
-{
-    flex: 1;
-    min-height: 0;
+/* ==========================================================================
+   shared building blocks
+   ========================================================================== */
 
-    width: 1020px;
-    height: auto;
-    margin: 0 auto;
-}
-.migrationLegend
-{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 1rem;
-    padding: 0.75rem;
-
-    border: 1px solid #ddd;
-    border-radius: 6px;
-
-    background: #fafafa;
-}
-.legendItem
-{
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-
-    font-size: 0.95rem;
-}
-.legendColor
-{
-    width: 16px;
-    height: 16px;
-
-    border-radius: 50%;
-
-    border: 1px solid #666;
-
-    display: inline-block;
-}
-/* .legendColor.blue/.green/.red/.yellow backgrounds are generated, see BuildColourCss() */
-/* a branch with places on the map can be shown or hidden via its legend entry. the button looks just like the other entries,
-   the negative margin gives the hover background some room without moving anything. */
-button.legendItem
-{
-    margin: -0.15rem -0.4rem;
-    padding: 0.15rem 0.4rem;
-
-    border: none;
-    border-radius: 4px;
-
-    background: none;
-    color: inherit;
-    line-height: inherit;
-
-    cursor: pointer;
-}
-button.legendItem:hover
-{
-    background: #eee;
-}
-button.legendItem[aria-pressed="false"]
-{
-    opacity: 0.4;
-}
-/* the layer control lists the branches just like the legend */
-.leaflet-control-layers
-{
-    font-size: 0.95rem;
-}
-.leaflet-control-layers .legendColor
-{
-    vertical-align: middle;
-}
-/* leaflet draws the collapsed layer control larger than the zoom buttons. it gets their size here (leaflet-bar a),
-   with or without the touch layout. */
-.leaflet-control-layers-toggle
-{
-    width: 26px;
-    height: 26px;
-    background-size: 18px 18px;
-}
-.leaflet-touch .leaflet-control-layers-toggle
-{
-    width: 30px;
-    height: 30px;
-    background-size: 20px 20px;
-}
-
-/* research focus dashboard */
+/* ---- heading lines ---- */
 
 /* every section heading shares its line with the section's buttons, so the buttons need no line of their own */
 .sectionHeading
@@ -222,7 +78,7 @@ button.legendItem[aria-pressed="false"]
     gap: 0.25rem;
 
     /* the bottom margin an h2 would contribute itself (browser default 0.83em at 1.5rem font size).
-       it lives here because the heading inside this flex row has none - flex items do not collapse margins,
+       it lives here because the heading inside this flex row has none: flex items do not collapse margins,
        so leaving it on the heading would make this row taller and push the buttons below the heading's centre. */
     margin: 2rem 0 calc(0.83 * 1.5rem);
 }
@@ -242,11 +98,13 @@ button.legendItem[aria-pressed="false"]
     font-size: 1.5em;
 }
 /* the line of the main heading, the only one directly in the body: the margins of the h1 itself
-   (browser default 0.67em at 2rem font size on top, 1rem below as set for h1 above) */
+   (browser default 0.67em at 2rem font size on top, 1rem below) */
 body > .sectionHeading
 {
     margin: calc(0.67 * 2rem) 0 1rem;
 }
+
+/* ---- icon buttons ---- */
 
 /* the interactive controls of the document: flat icons, no frame, no background of their own */
 .iconButton
@@ -269,7 +127,7 @@ body > .sectionHeading
 
     background: none;
 
-    color: #555;
+    color: var(--text-muted);
 
     cursor: pointer;
 
@@ -296,7 +154,7 @@ body > .sectionHeading
     /* the label of the rightmost button slides over its neighbour, so it brings its own background */
     z-index: 1;
     padding: 0 0.25rem;
-    border-radius: 3px;
+    border-radius: var(--radius-small);
     background: white;
 
     opacity: 0;
@@ -306,7 +164,7 @@ body > .sectionHeading
     pointer-events: none;
 
     color: inherit;
-    font-size: 0.95rem;
+    font-size: var(--text-size-small);
 
     transition: opacity 0.15s ease, transform 0.15s ease;
 }
@@ -316,14 +174,15 @@ body > .sectionHeading
     opacity: 1;
     transform: translateX(0);
 }
-/* copy success: the icon becomes a check mark and turns green for a second */
+/* copy success: the icon becomes a check mark and turns green for a second.
+   .iconButton.copied and .iconButton:hover are equally specific: the green only survives the hover because this comes after it. */
 .copyIconDone
 {
     display: none;
 }
 .iconButton.copied
 {
-    color: #2E7D32;
+    color: #2e7d32;
 }
 .iconButton.copied .copyIconCopy
 {
@@ -342,6 +201,212 @@ body > .sectionHeading
         transform: none;
     }
 }
+
+/* ---- colour dots ---- */
+
+/* the round dots of the map legend and of the research focus cards, each section sets size and colour of its own */
+.legendColor,
+.focusDot
+{
+    display: inline-block;
+
+    border: 1px solid #666;
+    border-radius: 50%;
+}
+
+
+/* ==========================================================================
+   table of contents
+   ========================================================================== */
+
+nav
+{
+    margin-bottom: 2rem;
+}
+/* its heading is a plain h2, not one of the section heading lines */
+nav h2
+{
+    margin-top: 2rem;
+}
+nav ul
+{
+    columns: 3;
+    padding-left: 1rem;
+}
+nav li
+{
+    margin-bottom: 0.25rem;
+}
+
+
+/* ==========================================================================
+   timeline
+   ========================================================================== */
+
+.timeline
+{
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+    background: white;
+}
+/* the size of every text in the chart. it wins over a font-size attribute in the svg, hence the svg has none. */
+.timeline text
+{
+    font-size: 11px;
+}
+
+
+/* ==========================================================================
+   migration map
+   ========================================================================== */
+
+/* ---- legend ---- */
+
+.migrationLegend
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    background: var(--panel-background);
+}
+.legendItem
+{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    font-size: var(--text-size-small);
+}
+/* the background of .legendColor.blue/.green/.red/.yellow is generated, see the global part */
+.legendColor
+{
+    width: 16px;
+    height: 16px;
+}
+/* a branch with places on the map can be shown or hidden via its legend entry. the button looks just like the other entries,
+   the negative margin gives the hover background some room without moving anything. */
+button.legendItem
+{
+    margin: -0.15rem -0.4rem;
+    padding: 0.15rem 0.4rem;
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    background: none;
+    color: inherit;
+    line-height: inherit;
+
+    cursor: pointer;
+}
+button.legendItem:hover
+{
+    background: #f0f0f0;
+}
+button.legendItem[aria-pressed="false"]
+{
+    opacity: 0.4;
+}
+
+/* ---- map ---- */
+
+#migrationMap
+{
+    width: 100%;
+    height: 700px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+}
+
+/* ---- map prepared for printing on its own ---- */
+
+/* while the map is prepared for printing on its own, the section takes the size of an A4 landscape page, so leaflet lays out
+   exactly what goes on paper. a css pixel is 1/96 inch when printed: A4 landscape is 1123 x 794 px, less 0.5in browser margins
+   (48px, firefox's default; chrome's are smaller) that leaves 1027 x 698 px, less the body margin (32px) and a little slack.
+   other paper sizes can be fitted via the scaling of the print dialog.
+   the map gets whatever height the legend leaves, so a legend wrapping onto two lines cannot push it onto a second page.
+   fixed pixels on purpose: leaflet measures the container on screen, and the print layout has to keep that very size. */
+#migration.mapPrint
+{
+    display: flex;
+    flex-direction: column;
+    height: 660px;
+}
+/* not printed anyway (see the print part), and it must not take room from the map while leaflet measures it */
+#migration.mapPrint > .sectionHeading
+{
+    display: none;
+}
+#migration.mapPrint #migrationMap
+{
+    flex: 1;
+    min-height: 0;
+
+    width: 1020px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* ---- leaflet's own markup ---- */
+
+/* leaflet sets its own font for the whole map (popups, attribution, layer control). leaflet's zoom buttons and the popup's
+   close button keep their own, they set it for those glyphs on purpose. */
+.leaflet-container
+{
+    font-family: inherit;
+}
+/* the layer control lists the branches just like the legend */
+.leaflet-control-layers
+{
+    font-size: var(--text-size-small);
+}
+.leaflet-control-layers .legendColor
+{
+    vertical-align: middle;
+}
+/* leaflet draws the collapsed layer control larger than the zoom buttons. it gets their size here (leaflet-bar a),
+   with or without the touch layout. */
+.leaflet-control-layers-toggle
+{
+    width: 26px;
+    height: 26px;
+    background-size: 18px 18px;
+}
+.leaflet-touch .leaflet-control-layers-toggle
+{
+    width: 30px;
+    height: 30px;
+    background-size: 20px 20px;
+}
+/* the popup width follows its content up to maxWidth. beyond that lines wrap,
+   so a single overlong name or place must not be able to spill out of the popup sideways. */
+.leaflet-popup-content
+{
+    overflow-wrap: anywhere;
+}
+/* the collapsible details with text about its persons, only used in the popups. make sure that list with persons is condensed.
+   the line-height must not go below 1, otherwise a person entry that is long enough to wrap overlaps its own next line. */
+details
+{
+    font-size: smaller;
+    line-height: 1.2;
+}
+details ul
+{
+    margin-block-start: 0;
+    padding-left: 1rem;
+}
+
+
+/* ==========================================================================
+   research focus
+   ========================================================================== */
 
 /* holds the plain-text version of the whole section. it must stay selectable for the
    execCommand fallback, so it is moved off-screen rather than hidden with display:none. */
@@ -365,13 +430,13 @@ body > .sectionHeading
     margin-bottom: 1rem;
     padding: 0.6rem 0.75rem;
 
-    border: 1px solid #ddd;
-    border-radius: 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 
-    background: #fafafa;
+    background: var(--panel-background);
 
-    color: #555;
-    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-size: var(--text-size-small);
 }
 .focusTotalLabel
 {
@@ -389,13 +454,10 @@ body > .sectionHeading
 {
     padding: 0.6rem;
 
-    border: 1px solid #ddd;
-    border-radius: 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 
-    background: #fafafa;
-
-    /* keep a card together when printing */
-    page-break-inside: avoid;
+    background: var(--panel-background);
 }
 .focusHeader
 {
@@ -408,17 +470,13 @@ body > .sectionHeading
     font-weight: bold;
     font-size: 1rem;
 }
+/* the colour is set in the markup, as it is the colour of the ancestor's line */
 .focusDot
 {
     flex: none;
 
     width: 14px;
     height: 14px;
-
-    border-radius: 50%;
-    border: 1px solid #666;
-
-    display: inline-block;
 }
 .totalsRow
 {
@@ -431,7 +489,7 @@ body > .sectionHeading
 
     border-bottom: 1px solid #e5e7eb;
 
-    color: #555;
+    color: var(--text-muted);
     font-size: 0.8rem;
 }
 .focusList h3
@@ -463,7 +521,7 @@ body > .sectionHeading
     overflow: hidden;
 
     background: #e5e7eb;
-    border-radius: 3px;
+    border-radius: var(--radius-small);
 }
 .barFill
 {
@@ -471,37 +529,74 @@ body > .sectionHeading
     height: 100%;
     min-width: 2px;
 
-    border-radius: 3px;
+    border-radius: var(--radius-small);
 }
 .barValue
 {
     text-align: right;
-    color: #555;
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
 
-/* the collapsible details with text about its persons. make sure that list with persons is condensed.
-   the line-height must not go below 1, otherwise a person entry that is long enough to wrap overlaps its own next line. */
-details
+
+/* ==========================================================================
+   ancestor list
+   ========================================================================== */
+
+/* the statistics of one generation */
+.stats
 {
-font-size: smaller;
-line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
 }
-details ul
+.label
 {
-margin-block-start: 0rem;
-padding-left: 1rem;
-}
-/* the popup width follows its content up to maxWidth. beyond that lines wrap,
-   so a single overlong name or place must not be able to spill out of the popup sideways. */
-.leaflet-popup-content
-{
-overflow-wrap: anywhere;
+    display: inline-block;
+    width: 100px;
 }
 
-/* controls are meaningless on paper */
+/* single person entries. the left border carries the colour of the Mary Hill line, see the global part. */
+.person
+{
+    padding: 4px 8px;
+    margin: 2px 0;
+    border-left: 8px solid;
+}
+.number
+{
+    display: inline-block;
+    /* room for as many digits as set on the enclosing <section> (see GetNumberColumnDigits), plus a gap before the name.
+       1ch is the width of a zero in the font actually used, and tabular figures make every digit just as wide,
+       so the column fits in whatever font the system provides. */
+    width: calc(var(--kekule-number-digits, 10) * 1ch + 0.5em);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+.dates
+{
+    color: var(--text-muted);
+}
+.duplicateNote
+{
+    color: #888;
+    font-style: italic;
+}
+
+
+/* ==========================================================================
+   print
+   ========================================================================== */
+
 @media print
 {
+    @page landscape
+    {
+        size: landscape;
+    }
+
+    /* ---- controls ---- */
+
+    /* controls are meaningless on paper */
     .iconButton,
     .copySource,
     .leaflet-control-zoom,
@@ -516,16 +611,31 @@ overflow-wrap: anywhere;
     {
         display: none;
     }
-}
 
-/* printing a single section via its print button. the button's script marks the body, the section and - for a generation -
-   the ancestor list around it. ctrl+p marks nothing, so it keeps printing the whole document as before. */
-@media print
-{
-    @page landscape
+    /* ---- page breaks ---- */
+
+    /* avoid page breaks within the listing of one generation */
+    section
     {
-        size: landscape;
+        break-inside: avoid;
     }
+
+    /* the wrapper around all generations is far longer than a page, so it has to be allowed to break */
+    #ancestorList
+    {
+        break-inside: auto;
+    }
+
+    /* keep a card of the research focus together */
+    .focusCard
+    {
+        break-inside: avoid;
+    }
+
+    /* ---- printing a single section ---- */
+
+    /* printing a single section via its print button. the button's script marks the body, the section and - for a generation -
+       the ancestor list around it. ctrl+p marks nothing, so it keeps printing the whole document as before. */
 
     /* everything but the section. the main heading names the starting person and stays for the generations only (printTitle).
        it is the only heading line directly in the body, all others are inside their sections.

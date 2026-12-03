@@ -34,7 +34,7 @@ public static class HtmlWriter
         {
             var hex = colour.ToHex();
 
-            sb.AppendLine($".{name} {{ border-color: {hex}; }}");
+            sb.AppendLine($".person.{name} {{ border-color: {hex}; }}");
             sb.AppendLine($".legendColor.{name} {{ background: {hex}; }}");
         }
 
@@ -221,7 +221,6 @@ public static class HtmlWriter
             <text
                 x="{x:F0}"
                 y="{chartHeight - 5}"
-                font-size="11"
                 text-anchor="middle">
                 {year}
             </text>
@@ -239,8 +238,7 @@ public static class HtmlWriter
             html.AppendLine($"""
             <text
                 x="5"
-                y="{y + 10}"
-                font-size="12">
+                y="{y + 10}">
                 {generation.ShortName}: {generation.Description}
             </text>
             """);
@@ -738,7 +736,7 @@ public static class HtmlWriter
                 entry.Occurrences.Where(number => number != entry.KekuleNumber)
                                  .Select(number => $"<a href=\"#p_{number}\">{number}</a>"));
 
-            html.Append($" <span class=\"duplicate-note\">{string.Format(Resources.HtmlDuplicateSeeNumber, links)}</span>");
+            html.Append($" <span class=\"duplicateNote\">{string.Format(Resources.HtmlDuplicateSeeNumber, links)}</span>");
         }
 
         html.AppendLine();
