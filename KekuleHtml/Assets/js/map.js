@@ -3,6 +3,9 @@
 // second map on top. so always start from the container exactly as written above.
 document.getElementById('migrationMap').outerHTML = '<div id="migrationMap"></div>';
 
+// everything the map shows comes from the report as json, see the element with this id. a saved copy of the page keeps it.
+const migrationData = JSON.parse(document.getElementById('migrationData').textContent);
+
 const migrationMap = L.map('migrationMap');
 
 migrationMap.addControl(new L.Control.FullScreen());
@@ -69,20 +72,40 @@ function addMigrationCluster(colour, latLng, style, html)
     migrationMarkers.push(marker);
     bounds.push(latLng);
 }
-/*__MAP_LAYERS__*/
 
-const migrationLayersControl = L.control.layers(
-    null,
-    {
-/*__MAP_OVERLAYS__*/
-    })
-    .addTo(migrationMap);
+// the layers in the order of the legend, each listed in the layer control with the legend's dot and surname
+const migrationOverlays = {};
+
+migrationData.branches.forEach(function(branch)
+{
+    migrationLayers[branch.colour] = L.layerGroup().addTo(migrationMap);
+
+    // leaflet inserts the label as html, so it arrives escaped for html
+    migrationOverlays[branch.label] = migrationLayers[branch.colour];
+});
+
+const migrationLayersControl = L.control.layers(null, migrationOverlays).addTo(migrationMap);
 
 // the icon of the collapsed control is a link without text, so its title is the name screen readers announce. leaflet's
 // own is english only and cannot be set via an option. as a tooltip it never shows: hover and focus expand the control at once.
-migrationLayersControl.getContainer().querySelector('.leaflet-control-layers-toggle').title = "/*__MAP_TOGGLE_TITLE__*/";
+migrationLayersControl.getContainer().querySelector('.leaflet-control-layers-toggle').title = migrationData.toggleTitle;
 
-/*__MAP_CLUSTERS__*/
+// the data comes with the biggest circles first, see migrationMarkers
+migrationData.clusters.forEach(function(cluster)
+{
+    addMigrationCluster(
+        cluster.colour,
+        [cluster.latitude, cluster.longitude],
+        {
+            radius: cluster.radius,
+            color: cluster.hex,
+            fillColor: cluster.hex,
+            fillOpacity: cluster.opacity,
+            weight: 1
+        },
+        cluster.popup);
+});
+
 if (bounds.length > 0)
 {
     migrationMap.fitBounds(

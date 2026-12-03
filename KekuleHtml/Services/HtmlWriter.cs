@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Net;
 using System.Reflection;
 using System.Text;
+using System.Text.Json;
 
 namespace KekuleHtml;
 
@@ -364,36 +365,34 @@ public static class HtmlWriter
 <div id="migrationMap"></div>
 """);
 
-        // the layers in the order of the legend, each listed in the layer control with the legend's dot and surname
-        var layers = new List<string>();
-        var overlays = new List<string>();
+        // the layers in the order of the legend, each listed in the layer control with the legend's dot and surname.
+        // leaflet inserts the label as html, hence the surname is escaped for html.
+        var branchData = branches
+            .Where(b => shownColours.Contains(b.Colour))
+            .Select(b =>
+            {
+                var name = GetColourName(b.Colour);
 
-        foreach (var branch in branches.Where(b => shownColours.Contains(b.Colour)))
-        {
-            var name = GetColourName(branch.Colour);
+                return new
+                {
+                    colour = name,
+                    label = $"<span class=\"legendColor {name}\"></span> {EscapeHtml(b.Surname)}"
+                };
+            })
+            .ToList();
 
-            layers.Add($"migrationLayers.{name} = L.layerGroup().addTo(migrationMap);");
-
-            // leaflet inserts the name as html, hence escaped for html first and then for the string literal
-            overlays.Add($"    \"<span class=\\\"legendColor {name}\\\"></span> {EscapeJs(EscapeHtml(branch.Surname))}\": migrationLayers.{name}");
-        }
-
-        var clusterCalls = new List<string>();
+        var clusterData = new List<object>();
 
         // draw the small circles on top
         foreach (var cluster in migrationClusters.OrderByDescending(c => c.Count))
         {
-            var colour = cluster.MaryHillColour.ToHex();
-
             var opacity = GetOpacity(cluster);
-            var opacityText = opacity.ToString("F2", CultureInfo.InvariantCulture);
 
             // for circleMarkers this are pixels. so the circle size stays the same, independent of the current zoom level.
             // the formula is somehow arbitrary to get a balance between small and big sized circles while retaining visibility of the
             // tiniest ones and not drawing the largest ones too big, still preserving distinguishability between different sizes.
             // diameter is capped at 100 pixels, smallest possible circles are 14 pixels.
             var radius = Math.Round(Math.Min(3.0 + 4.2 * Math.Sqrt(cluster.Count), 50.0));
-            var radiusText = radius.ToString("F1", CultureInfo.InvariantCulture);
 
             var latitude = cluster.Latitude;
             var longitude = cluster.Longitude;
@@ -423,44 +422,42 @@ public static class HtmlWriter
                 }
             }
 
-            var latitudeText = latitude.ToString(CultureInfo.InvariantCulture);
-            var longitudeText = longitude.ToString(CultureInfo.InvariantCulture);
+            // person names come straight from the gedcom file and may contain quotes or line breaks, which the json takes care of.
+            var popup = string.Concat(
+                $"{cluster.PlaceName}<br/>",
+                $"{string.Format(Resources.HtmlPopupEvents, cluster.Count)}<br/>",
+                $"{string.Format(Resources.HtmlPopupPeriod, cluster.MinYear, cluster.MaxYear)}<br/><br/>",
+                "<details>",
+                $"<summary>{Resources.HtmlPopupDetails}</summary>",
+                cluster.DescriptionHtml,
+                "</details>");
 
-            // the markup is emitted as a single javascript string literal, so it is escaped as a whole:
-            // person names come straight from the gedcom file and may contain quotes or line breaks.
-            var popup = EscapeJs(
-                string.Concat(
-                    $"{cluster.PlaceName}<br/>",
-                    $"{string.Format(Resources.HtmlPopupEvents, cluster.Count)}<br/>",
-                    $"{string.Format(Resources.HtmlPopupPeriod, cluster.MinYear, cluster.MaxYear)}<br/><br/>",
-                    "<details>",
-                    $"<summary>{Resources.HtmlPopupDetails}</summary>",
-                    cluster.DescriptionHtml,
-                    "</details>"));
-
-            clusterCalls.Add($$"""
-addMigrationCluster(
-    "{{GetColourName(cluster.MaryHillColour)}}",
-    [{{latitudeText}}, {{longitudeText}}],
-    {
-        radius: {{radiusText}},
-        color: "{{colour}}",
-        fillColor: "{{colour}}",
-        fillOpacity: {{opacityText}},
-        weight: 1
-    },
-    "{{popup}}");
-""");
+            clusterData.Add(new
+            {
+                colour = GetColourName(cluster.MaryHillColour),
+                hex = cluster.MaryHillColour.ToHex(),
+                latitude,
+                longitude,
+                radius,
+                opacity,
+                popup
+            });
         }
 
-        // the script is the same for every report, only these four places are filled in
-        WriteScript(html, AssetHelper.Read("map.js", new Dictionary<string, string>
+        // everything the map shows, read by map.js. the browser does not run this element, and the serializer escapes
+        // every character which could end it early, so no name from the gedcom file can break out of it.
+        var data = new
         {
-            ["MAP_LAYERS"] = string.Join(Environment.NewLine, layers),
-            ["MAP_OVERLAYS"] = string.Join(",\n", overlays),
-            ["MAP_TOGGLE_TITLE"] = EscapeJs(Resources.HtmlMapToggleBranches),
-            ["MAP_CLUSTERS"] = string.Join(Environment.NewLine, clusterCalls)
-        }));
+            toggleTitle = Resources.HtmlMapToggleBranches,
+            branches = branchData,
+            clusters = clusterData
+        };
+
+        html.AppendLine("<script type=\"application/json\" id=\"migrationData\">");
+        html.AppendLine(JsonSerializer.Serialize(data, _JsonOptions));
+        html.AppendLine("</script>");
+
+        WriteScript(html, AssetHelper.Read("map.js"));
         html.AppendLine("</section>");
 
         double GetOpacity(MigrationCluster cluster)
@@ -753,6 +750,11 @@ addMigrationCluster(
     #region Helpers
 
     /// <summary>
+    /// The data block of the map is indented, so it stays readable in the page source.
+    /// </summary>
+    private static readonly JsonSerializerOptions _JsonOptions = new() { WriteIndented = true };
+
+    /// <summary>
     /// Writes <paramref name="script"/> into a script element of its own.
     /// </summary>
     private static void WriteScript(StringBuilder html, string script)
@@ -779,19 +781,6 @@ addMigrationCluster(
             return string.Empty;
 
         return WebUtility.HtmlEncode(value);
-    }
-
-    private static string EscapeJs(string? value)
-    {
-        if (string.IsNullOrEmpty(value))
-            return string.Empty;
-
-        return value
-            .Replace("\\", "\\\\")
-            .Replace("\"", "\\\"")
-            .Replace("'", "\\'")
-            .Replace("\r", "")
-            .Replace("\n", "");
     }
 
     #endregion

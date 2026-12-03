@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Tim
 using System.Globalization;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace KekuleHtml.Tests;
@@ -20,13 +21,29 @@ namespace KekuleHtml.Tests;
 public sealed partial class ReportReferenceTests
 {
     /// <summary>
-    /// The place of every birth in <see cref="_Gedcom"/>. It has coordinates, so the migration map is rendered.
+    /// The place of every birth in <see cref="_Gedcom"/> except Anna's. It has coordinates, so the migration map is rendered.
     /// </summary>
     private const string PLACE = """
 2 PLAC Alpha
 3 MAP
 4 LATI N10.0
 4 LONG E10.0
+""";
+
+    /// <summary>
+    /// A place name full of characters which break a script that is put together by hand: both kinds of quotes, a backslash,
+    /// an ampersand and the end of a script element.
+    /// </summary>
+    private const string AWKWARD_NAME = "O'Brien \"Quoted\" & Back\\Slash </script><b>";
+
+    /// <summary>
+    /// The place of Anna's birth, named <see cref="AWKWARD_NAME"/>.
+    /// </summary>
+    private const string AWKWARD_PLACE = $"""
+2 PLAC {AWKWARD_NAME}
+3 MAP
+4 LATI N20.0
+4 LONG E20.0
 """;
 
     /// <summary>
@@ -43,7 +60,7 @@ public sealed partial class ReportReferenceTests
 1 NAME Anna /Test/
 1 BIRT
 2 DATE 1 JAN 1950
-{{PLACE}}
+{{AWKWARD_PLACE}}
 1 FAMC @F1@
 0 @I2@ INDI
 1 NAME Bert /Test/
@@ -191,15 +208,34 @@ public sealed partial class ReportReferenceTests
         Assert.IsEmpty(missing, $"Linked via href=\"#...\", but no element has this id:\n{string.Join("\n", missing)}");
     }
 
+    [TestMethod]
+    public void The_map_data_is_json_which_no_place_name_can_break()
+    {
+        var match = MapDataRegex().Match(_Html);
+
+        Assert.IsTrue(match.Success, "The report has no data block for the map.");
+
+        // a name which ended the element early would cut the json off, and a quote would make it invalid.
+        using var document = JsonDocument.Parse(match.Groups["json"].Value);
+
+        var popups = document.RootElement.GetProperty("clusters").EnumerateArray()
+            .Select(cluster => cluster.GetProperty("popup").GetString())
+            .ToList();
+
+        Assert.IsTrue(
+            popups.Any(popup => popup!.StartsWith(AWKWARD_NAME + "<br/>", StringComparison.Ordinal)),
+            "The popup of the awkward place is missing or changed.");
+    }
+
     #endregion
 
     #region Helpers
 
     /// <summary>
-    /// The report without the contents of its scripts and stylesheets: only what the browser shows. A script may contain
-    /// markup in a string, which does not count as an element.
+    /// The report without the contents of its scripts and stylesheets, only their opening tags stay (the data block of the map
+    /// carries an id): what the browser shows. A script may contain markup in a string, which does not count as an element.
     /// </summary>
-    private static string ReadMarkup() => ScriptOrStyleRegex().Replace(_Html, string.Empty);
+    private static string ReadMarkup() => ScriptOrStyleRegex().Replace(_Html, "${open}");
 
     /// <summary>
     /// All ids which elements of the report carry.
@@ -223,8 +259,11 @@ public sealed partial class ReportReferenceTests
             .ToList();
     }
 
-    [GeneratedRegex(@"<script\b.*?</script>|<style\b.*?</style>", RegexOptions.Singleline)]
+    [GeneratedRegex(@"(?<open><(?:script|style)\b[^>]*>).*?</(?:script|style)>", RegexOptions.Singleline)]
     private static partial Regex ScriptOrStyleRegex();
+
+    [GeneratedRegex(@"<script type=""application/json"" id=""migrationData"">(?<json>.*?)</script>", RegexOptions.Singleline)]
+    private static partial Regex MapDataRegex();
 
     [GeneratedRegex(@"\bid=""(?<id>[^""]+)""")]
     private static partial Regex IdRegex();
