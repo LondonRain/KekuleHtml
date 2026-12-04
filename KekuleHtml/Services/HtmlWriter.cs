@@ -268,6 +268,9 @@ public static class HtmlWriter
                 logicalMaxYear = generation.BirthMaxYear;
             }
 
+            // the link around the bars exists only if there is an outer bar: a generation without a birth year has none
+            var hasLink = false;
+
             if (generation.BirthMinYear.HasValue && logicalMaxYear.HasValue)
             {
                 var x1 = Scale(generation.BirthMinYear.Value);
@@ -275,6 +278,7 @@ public static class HtmlWriter
                 var x2 = Scale(logicalMaxYear.Value);
 
                 html.AppendLine($"<a href=\"#gen{generation.GenerationNumber}\">");
+                hasLink = true;
 
                 html.AppendLine($"""
                 <rect
@@ -307,7 +311,8 @@ public static class HtmlWriter
                 """);
             }
 
-            html.AppendLine("</a>");
+            if (hasLink)
+                html.AppendLine("</a>");
         }
 
         html.AppendLine("</svg>");
