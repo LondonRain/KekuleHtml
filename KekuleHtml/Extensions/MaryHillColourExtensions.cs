@@ -10,7 +10,7 @@ namespace KekuleHtml;
 public static class MaryHillColourExtensions
 {
     /// <summary>
-    /// Gets the hex colour (e.g. <c>#005D8F</c>) for a <paramref name="colour"/>.
+    /// Gets the hex colour (e.g. <c>#133fb9</c>) for a <paramref name="colour"/>.
     /// </summary>
     public static string ToHex(this MaryHillColour colour) => colour switch
     {

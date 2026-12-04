@@ -32,9 +32,9 @@ public sealed partial class ReportReferenceTests
 
     /// <summary>
     /// A place name full of characters which break a script that is put together by hand: both kinds of quotes, a backslash,
-    /// an ampersand and the end of a script element.
+    /// an ampersand and the end of a script element. The umlaut has to arrive as it is, without an entity or an escape sequence.
     /// </summary>
-    private const string AWKWARD_NAME = "O'Brien \"Quoted\" & Back\\Slash </script><b>";
+    private const string AWKWARD_NAME = "O'Brien \"Quoted\" & Back\\Slash Zürich </script><b>";
 
     /// <summary>
     /// The place of Anna's birth, named <see cref="AWKWARD_NAME"/>.
@@ -227,6 +227,25 @@ public sealed partial class ReportReferenceTests
             "The popup of the awkward place is missing or changed.");
     }
 
+    [TestMethod]
+    public void Characters_are_written_as_they_are_unless_html_needs_an_entity()
+    {
+        // the report is utf-8, so an umlaut needs no entity: neither in the markup nor in the data of the map.
+        Assert.Contains("Zürich", ReadMarkup(), "The place name is missing in the markup.");
+        Assert.Contains("Zürich", MapDataRegex().Match(_Html).Groups["json"].Value, "The place name is missing in the map data.");
+
+        // what is still written as an entity either has a meaning in html or cannot be told from a plain character in the source.
+        var allowed = new[] { "&amp;", "&lt;", "&gt;", "&quot;", "&#39;", "&nbsp;", "&#10;" };
+
+        var others = EntityRegex().Matches(ReadMarkup())
+            .Select(m => m.Value)
+            .Distinct()
+            .Where(entity => !allowed.Contains(entity))
+            .ToList();
+
+        Assert.IsEmpty(others, $"Written as an entity, though the character could stand as it is:\n{string.Join("\n", others)}");
+    }
+
     #endregion
 
     #region Helpers
@@ -264,6 +283,9 @@ public sealed partial class ReportReferenceTests
 
     [GeneratedRegex(@"<script type=""application/json"" id=""migrationData"">(?<json>.*?)</script>", RegexOptions.Singleline)]
     private static partial Regex MapDataRegex();
+
+    [GeneratedRegex(@"&#?\w+;")]
+    private static partial Regex EntityRegex();
 
     [GeneratedRegex(@"\bid=""(?<id>[^""]+)""")]
     private static partial Regex IdRegex();

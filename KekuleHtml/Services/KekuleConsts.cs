@@ -69,10 +69,10 @@ public static class KekuleConsts
      * Green value from Paul Tol, "Colour Schemes" (SRON/EPS/TN/09-002), scheme "Vibrant", colour "teal",
      * https://sronpersonalpages.nl/~pault/
      */
-    public const string BlueHex = "#133FB9";
+    public const string BlueHex = "#133fb9";
     public const string GreenHex = "#009988";
-    public const string RedHex = "#BE2323";
-    public const string YellowHex = "#F5AF00";
+    public const string RedHex = "#be2323";
+    public const string YellowHex = "#f5af00";
 
     #endregion
 }

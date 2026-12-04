@@ -2,10 +2,11 @@
 // Copyright (C) 2026 Tim
 using GeneGenie.Gedcom;
 using System.Globalization;
-using System.Net;
 using System.Reflection;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Unicode;
 
 namespace KekuleHtml;
 
@@ -34,8 +35,16 @@ public static class HtmlWriter
         {
             var hex = colour.ToHex();
 
-            sb.AppendLine($".person.{name} {{ border-color: {hex}; }}");
-            sb.AppendLine($".legendColor.{name} {{ background: {hex}; }}");
+            sb.AppendLine($$"""
+            .person.{{name}}
+            {
+                border-color: {{hex}};
+            }
+            .legendColor.{{name}}
+            {
+                background: {{hex}};
+            }
+            """);
         }
 
         return sb.ToString();
@@ -57,16 +66,16 @@ public static class HtmlWriter
         var version = Assembly.GetEntryAssembly()!.GetName().Version!;
 
         html.AppendLine($"""
-<!DOCTYPE html>
-<html lang="{Resources.HtmlLangCode}">
-<head>
-<meta charset="utf-8"/>
-<meta name="generator" content="KekuleHtml {AppOptions.Version}"/>
-<meta name="kekulehtml:url" content="https://github.com/LondonRain/KekuleHtml"/>
-<meta name="kekulehtml:version" content="{AppOptions.Version}"/>
-<meta name="kekulehtml:generated" content="{DateTime.Now.ToString("s")}"/>
-<title>{Resources.HtmlTitle}</title>
-""");
+        <!DOCTYPE html>
+        <html lang="{Resources.HtmlLangCode}">
+        <head>
+        <meta charset="utf-8"/>
+        <meta name="generator" content="KekuleHtml {AppOptions.Version}"/>
+        <meta name="kekulehtml:url" content="https://github.com/LondonRain/KekuleHtml"/>
+        <meta name="kekulehtml:version" content="{AppOptions.Version}"/>
+        <meta name="kekulehtml:generated" content="{DateTime.Now.ToString("s")}"/>
+        <title>{Resources.HtmlTitle}</title>
+        """);
 
         // the external libraries come first, as the scripts below need them
         html.AppendLine(AssetHelper.Read("externals.html"));
@@ -116,9 +125,9 @@ public static class HtmlWriter
         html.AppendLine("</section>");
 
         html.AppendLine("""
-</body>
-</html>
-""");
+        </body>
+        </html>
+        """);
 
         File.WriteAllText(fileName, html.ToString(), Encoding.UTF8);
     }
@@ -268,7 +277,7 @@ public static class HtmlWriter
                 html.AppendLine($"<a href=\"#gen{generation.GenerationNumber}\">");
 
                 html.AppendLine($"""
-                <rect   
+                <rect
                     x="{x1:F0}"
                     y="{y}"
                     width="{Math.Max(1, x2 - x1):F0}"
@@ -333,25 +342,28 @@ public static class HtmlWriter
         foreach (var branch in branches)
         {
             var name = GetColourName(branch.Colour);
-            var label = $"<span class=\"legendColor {name}\"></span>\n        {EscapeHtml(branch.Surname)}";
+            var dot = $"<span class=\"legendColor {name}\"></span>";
+            var surname = EscapeHtml(branch.Surname);
 
             // a branch that can be switched becomes a button. the title also names a button whose grandparent is unknown,
             // which shows nothing but its colour dot.
             if (shownColours.Contains(branch.Colour))
             {
                 html.AppendLine($"""
-    <button type="button" class="legendItem" data-colour="{name}" aria-pressed="true" title="{EscapeHtml(Resources.HtmlMapToggleBranches)}">
-        {label}
-    </button>
-""");
+                    <button type="button" class="legendItem" data-colour="{name}" aria-pressed="true" title="{EscapeHtml(Resources.HtmlMapToggleBranches)}">
+                        {dot}
+                        {surname}
+                    </button>
+                """);
             }
             else
             {
                 html.AppendLine($"""
-    <div class="legendItem">
-        {label}
-    </div>
-""");
+                    <div class="legendItem">
+                        {dot}
+                        {surname}
+                    </div>
+                """);
             }
         }
 
@@ -360,8 +372,8 @@ public static class HtmlWriter
         // --- Map
 
         html.AppendLine("""
-<div id="migrationMap"></div>
-""");
+        <div id="migrationMap"></div>
+        """);
 
         // the layers in the order of the legend, each listed in the layer control with the legend's dot and surname.
         // leaflet inserts the label as html, hence the surname is escaped for html.
@@ -506,11 +518,11 @@ public static class HtmlWriter
         // The rear sheet is an open path rather than a second filled rectangle: nothing has to be covered up,
         // which keeps the icon correct on any background. currentColor lets hover and success colour it.
         WriteSectionHeading(html, "h2", Resources.HtmlHeadingResearchFocus, $"""
-<button type="button" id="focusCopyButton" class="iconButton"><span class="iconLabel">{Resources.HtmlFocusCopy}</span>
-{AssetHelper.Read("copy-icon.svg")}
-{AssetHelper.Read("copy-done-icon.svg")}
-</button>
-""");
+        <button type="button" id="focusCopyButton" class="iconButton"><span class="iconLabel">{Resources.HtmlFocusCopy}</span>
+        {AssetHelper.Read("copy-icon.svg")}
+        {AssetHelper.Read("copy-done-icon.svg")}
+        </button>
+        """);
 
         // the plain-text twin of this section, kept off-screen and handed to the clipboard on click
         html.AppendLine(
@@ -687,7 +699,7 @@ public static class HtmlWriter
 
         html.AppendLine("<div class=\"stats\">");
 
-        html.Append($"<div class=\"label\">{Resources.HtmlStatsPeople}</div>{generation.Count}");
+        html.Append($"<span class=\"label\">{Resources.HtmlStatsPeople}</span>{generation.Count}");
 
         if (missing > 0)
             html.Append($" {string.Format(Resources.HtmlStatsMissing, missing)}");
@@ -695,16 +707,16 @@ public static class HtmlWriter
         html.AppendLine("<br/>");
 
         if (generation.BirthMinYear.HasValue && generation.BirthMaxYear.HasValue)
-            html.AppendLine($"<div class=\"label\">{Resources.HtmlStatsBirths}</div>{generation.BirthMinYear} - {generation.BirthMaxYear} <br/>");
+            html.AppendLine($"<span class=\"label\">{Resources.HtmlStatsBirths}</span>{generation.BirthMinYear} - {generation.BirthMaxYear}<br/>");
 
         if (generation.DeathMinYear.HasValue && generation.DeathMaxYear.HasValue)
-            html.AppendLine($"<div class=\"label\">{Resources.HtmlStatsDeaths}</div>{generation.DeathMinYear} - {generation.DeathMaxYear} <br/>");
+            html.AppendLine($"<span class=\"label\">{Resources.HtmlStatsDeaths}</span>{generation.DeathMinYear} - {generation.DeathMaxYear}<br/>");
 
         if (generation.BirthAverageYear.HasValue && generation.DeathAverageYear.HasValue)
-            html.AppendLine($"<div class=\"label\">{Resources.HtmlStatsAverage}</div>{generation.BirthAverageYear} - {generation.DeathAverageYear} <br/>");
+            html.AppendLine($"<span class=\"label\">{Resources.HtmlStatsAverage}</span>{generation.BirthAverageYear} - {generation.DeathAverageYear}<br/>");
 
         if (generation.BirthMedianYear.HasValue && generation.DeathMedianYear.HasValue)
-            html.AppendLine($"<div class=\"label\">{Resources.HtmlStatsMedian}</div>{generation.BirthMedianYear} - {generation.DeathMedianYear} <br/>");
+            html.AppendLine($"<span class=\"label\">{Resources.HtmlStatsMedian}</span>{generation.BirthMedianYear} - {generation.DeathMedianYear}<br/>");
 
         html.AppendLine("</div>");
     }
@@ -748,9 +760,15 @@ public static class HtmlWriter
     #region Helpers
 
     /// <summary>
-    /// The data block of the map is indented, so it stays readable in the page source.
+    /// The data block of the map is indented, so it stays readable in the page source. Characters are written as they are, the report is utf-8.
+    /// Still escaped are those which could end the script element or break markup (less-than, greater-than, ampersand and quotes),
+    /// and what this encoder cannot write as it is, like characters beyond the basic multilingual plane.
     /// </summary>
-    private static readonly JsonSerializerOptions _JsonOptions = new() { WriteIndented = true };
+    private static readonly JsonSerializerOptions _JsonOptions = new()
+    {
+        WriteIndented = true,
+        Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
+    };
 
     /// <summary>
     /// Writes <paramref name="script"/> into a script element of its own.
@@ -773,12 +791,46 @@ public static class HtmlWriter
     /// </summary>
     private static string GetColourName(MaryHillColour colour) => colour.ToString().ToLowerInvariant();
 
+    /// <summary>
+    /// Escapes <paramref name="value"/> for text and for quoted attributes. Only the characters with a meaning in html become entities,
+    /// all others are written as they are, the report is utf-8. The no-break space is an entity as well: in the source it cannot be told from a plain space.
+    /// </summary>
     private static string EscapeHtml(string? value)
     {
         if (string.IsNullOrEmpty(value))
             return string.Empty;
 
-        return WebUtility.HtmlEncode(value);
+        var escaped = new StringBuilder(value.Length);
+
+        foreach (var c in value)
+        {
+            switch (c)
+            {
+                case '&':
+                    escaped.Append("&amp;");
+                    break;
+                case '<':
+                    escaped.Append("&lt;");
+                    break;
+                case '>':
+                    escaped.Append("&gt;");
+                    break;
+                case '"':
+                    escaped.Append("&quot;");
+                    break;
+                case '\'':
+                    escaped.Append("&#39;");
+                    break;
+                case KekuleConsts.NoBreakSpace:
+                    escaped.Append("&nbsp;");
+                    break;
+                default:
+                    escaped.Append(c);
+                    break;
+            }
+        }
+
+        return escaped.ToString();
     }
 
     #endregion
