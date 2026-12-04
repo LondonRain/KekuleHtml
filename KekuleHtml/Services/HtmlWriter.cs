@@ -129,7 +129,8 @@ public static class HtmlWriter
         </html>
         """);
 
-        File.WriteAllText(fileName, html.ToString(), Encoding.UTF8);
+        // the indentation of the lines above does not count, the indenter sets it by the nesting of the elements
+        File.WriteAllText(fileName, HtmlIndenter.Format(html.ToString()), Encoding.UTF8);
     }
 
     /// <summary>
