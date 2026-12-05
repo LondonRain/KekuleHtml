@@ -227,12 +227,11 @@ public static class HtmlWriter
 
             html.AppendLine($"""
             <line
+                class="yearLine"
                 x1="{x:F0}"
                 y1="0"
                 x2="{x:F0}"
-                y2="{chartHeight - 25}"
-                stroke="#e5e7eb"
-                stroke-width="1"/>
+                y2="{chartHeight - 25}"/>
             """);
 
             html.AppendLine($"""
@@ -291,11 +290,11 @@ public static class HtmlWriter
 
                 html.AppendLine($"""
                 <rect
+                    class="generationBar"
                     x="{x1:F0}"
                     y="{y}"
                     width="{Math.Max(1, x2 - x1):F0}"
-                    height="12"
-                    fill="#d1d5db">
+                    height="12">
                     <title>{generation.Description}&#10;{string.Format(Resources.HtmlTimelinePeriod, generation.BirthMinYear, logicalMaxYear)}</title>
                 </rect>
                 """);
@@ -310,11 +309,11 @@ public static class HtmlWriter
 
                 html.AppendLine($"""
                 <rect
+                    class="medianBar"
                     x="{medianX1:F0}"
                     y="{y}"
                     width="{Math.Max(1, medianX2 - medianX1):F0}"
-                    height="12"
-                    fill="#2563eb">
+                    height="12">
                     <title>{generation.Description}&#10;{Resources.HtmlTimelineMedianLifespan}&#10;{generation.BirthMedianYear}-{generation.DeathMedianYear}</title>
                 </rect>
                 """);

@@ -254,6 +254,22 @@ nav li
 {
     font-size: 11px;
 }
+/* the vertical line every 50 years */
+.yearLine
+{
+    stroke: #e5e7eb;
+    stroke-width: 1px;
+}
+/* a generation from the first birth to the last death */
+.generationBar
+{
+    fill: #d1d5db;
+}
+/* the median lifespan of a generation, drawn on top of its whole span */
+.medianBar
+{
+    fill: #2563eb;
+}
 
 
 /* ==========================================================================
