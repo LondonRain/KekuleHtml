@@ -28,6 +28,9 @@ internal static class GedcomDateLocalizer
 {
     #region Variables
 
+    /// <summary>
+    /// The options of all patterns: GEDCOM keywords and month names may come in any case.
+    /// </summary>
     private const RegexOptions REGEX_OPTIONS = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
 
     /// <summary>

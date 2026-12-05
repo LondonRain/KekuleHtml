@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -10,6 +10,9 @@ namespace KekuleHtmlUi;
 /// </summary>
 public abstract class BindableBase : INotifyPropertyChanged
 {
+    /// <summary>
+    /// Raised when a property has changed, so the bindings update.
+    /// </summary>
     public event PropertyChangedEventHandler? PropertyChanged;
 
     /// <summary>

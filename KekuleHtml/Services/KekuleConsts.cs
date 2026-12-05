@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 namespace KekuleHtml;
 
@@ -69,9 +69,25 @@ public static class KekuleConsts
      * Green value from Paul Tol, "Colour Schemes" (SRON/EPS/TN/09-002), scheme "Vibrant", colour "teal",
      * https://sronpersonalpages.nl/~pault/
      */
+
+    /// <summary>
+    /// The colour of <see cref="MaryHillColour.Blue"/>.
+    /// </summary>
     public const string BlueHex = "#133fb9";
+
+    /// <summary>
+    /// The colour of <see cref="MaryHillColour.Green"/>, a teal, see above.
+    /// </summary>
     public const string GreenHex = "#009988";
+
+    /// <summary>
+    /// The colour of <see cref="MaryHillColour.Red"/>.
+    /// </summary>
     public const string RedHex = "#be2323";
+
+    /// <summary>
+    /// The colour of <see cref="MaryHillColour.Yellow"/>.
+    /// </summary>
     public const string YellowHex = "#f5af00";
 
     #endregion

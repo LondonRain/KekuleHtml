@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using GeneGenie.Gedcom;
 using System.Globalization;
@@ -26,6 +26,11 @@ namespace KekuleHtml.Tests;
 [TestClass]
 public sealed class GedcomRecordExtensionsDateTests
 {
+    #region Setup
+
+    /// <summary>
+    /// Pins culture and UI culture to German before each test.
+    /// </summary>
     [TestInitialize]
     public void PinCulture()
     {
@@ -34,12 +39,9 @@ public sealed class GedcomRecordExtensionsDateTests
         CultureInfo.CurrentUICulture = new CultureInfo("de-DE");
     }
 
-    private static GedcomDate Parse(string input)
-    {
-        var date = new GedcomDate();
-        date.ParseDateString(input);
-        return date;
-    }
+    #endregion
+
+    #region Tests
 
     // ---- TryFormatExactDate: exact expectations ----
     // Rows use the same four groups and order as GeneGenieDateParsingTests (Group 4 / blind text lives in the
@@ -270,4 +272,20 @@ public sealed class GedcomRecordExtensionsDateTests
         Assert.IsFalse(date!.TryGetYear2(out var y2));
         Assert.IsNull(y2);
     }
+
+    #endregion
+
+    #region Helpers
+
+    /// <summary>
+    /// Parses <paramref name="input"/> the way GeneGenie does when it reads a GEDCOM file.
+    /// </summary>
+    private static GedcomDate Parse(string input)
+    {
+        var date = new GedcomDate();
+        date.ParseDateString(input);
+        return date;
+    }
+
+    #endregion
 }

@@ -13,16 +13,28 @@ public sealed class GedcomAdapter
 {
     #region Variables
 
+    /// <summary>
+    /// The parsed GEDCOM file.
+    /// </summary>
     private readonly GedcomDatabase _Database;
 
+    /// <summary>
+    /// All families of the file, by their XRef id.
+    /// </summary>
     private readonly Dictionary<string, GedcomFamilyRecord> _Families;
 
+    /// <summary>
+    /// All individuals of the file, by their XRef id.
+    /// </summary>
     private readonly Dictionary<string, GedcomIndividualRecord> _Individuals;
 
     #endregion
 
     #region Constructor
 
+    /// <summary>
+    /// Reads and parses the GEDCOM file <paramref name="fileName"/>.
+    /// </summary>
     public GedcomAdapter(string fileName)
     {
         var reader = GedcomRecordReader.CreateReader(fileName);
@@ -61,8 +73,14 @@ public sealed class GedcomAdapter
     /// </summary>
     public static bool IsValidPath([NotNullWhen(true)] string? path) => HasGedcomExtension(path) && Path.Exists(path);
 
+    /// <summary>
+    /// All individuals of the file, in no particular order.
+    /// </summary>
     public IReadOnlyCollection<GedcomIndividualRecord> Individuals => _Individuals.Values;
 
+    /// <summary>
+    /// The individuals which have a name, sorted by surname and then by full name, as offered for choosing the start person.
+    /// </summary>
     public IReadOnlyList<GedcomIndividualRecord> IndividualsSorted
     {
         get
@@ -80,6 +98,9 @@ public sealed class GedcomAdapter
     /// </summary>
     public Dictionary<string, GedcomLocationRecord> Locations { get; }
 
+    /// <summary>
+    /// Gets the father of <paramref name="person"/>, the husband of the first family the person is a child in, or <see langword="null"/> if unknown.
+    /// </summary>
     public GedcomIndividualRecord? GetFather(GedcomIndividualRecord person)
     {
         var family = GetParentFamily(person);
@@ -90,6 +111,9 @@ public sealed class GedcomAdapter
         return _Individuals.GetValueOrDefault(family.Husband);
     }
 
+    /// <summary>
+    /// Gets the mother of <paramref name="person"/>, the wife of the first family the person is a child in, or <see langword="null"/> if unknown.
+    /// </summary>
     public GedcomIndividualRecord? GetMother(GedcomIndividualRecord person)
     {
         var family = GetParentFamily(person);
@@ -100,6 +124,9 @@ public sealed class GedcomAdapter
         return _Individuals.GetValueOrDefault(family.Wife);
     }
 
+    /// <summary>
+    /// Gets the first family <paramref name="person"/> is a child in, or <see langword="null"/> if there is none.
+    /// </summary>
     private GedcomFamilyRecord? GetParentFamily(GedcomIndividualRecord person)
     {
         var link = person.ChildIn.FirstOrDefault();
@@ -110,6 +137,9 @@ public sealed class GedcomAdapter
         return _Families.GetValueOrDefault(link.Family);
     }
 
+    /// <summary>
+    /// Gets the family with the XRef id <paramref name="family"/>, or <see langword="null"/> if the file has none.
+    /// </summary>
     internal GedcomFamilyRecord? GetFamily(string family)
     {
         return _Families.GetValueOrDefault(family);

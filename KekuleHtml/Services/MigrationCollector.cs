@@ -6,12 +6,22 @@ using System.Globalization;
 
 namespace KekuleHtml;
 
+/// <summary>
+/// Collects the events with a place and a year of the persons in a <see cref="FamilyTree"/> and groups those with coordinates into <see cref="MigrationCluster"/>s for the map.
+/// </summary>
 public class MigrationCollector(GedcomAdapter adapter)
 {
+    /// <summary>
+    /// Finds the families of the persons and the location entries for places without coordinates.
+    /// </summary>
     private readonly GedcomAdapter _Adapter = adapter;
 
     #region Points
 
+    /// <summary>
+    /// Gets the births, deaths, residences and marriages of every person in <paramref name="familyTree"/>, each individual only once,
+    /// sorted by line, year and place. Only events with a year and a place name count, those with coordinates are <see cref="MigrationPointWithCoordinates"/>.
+    /// </summary>
     public IReadOnlyList<MigrationPoint> GetMigrationPoints(FamilyTree familyTree)
     {
         var points = new List<MigrationPoint>();
@@ -29,6 +39,9 @@ public class MigrationCollector(GedcomAdapter adapter)
         return points.OrderBy(p => p.Person.Colour).ThenBy(p => p.YearFrom).ThenBy(p => p.PlaceName).ToList();
     }
 
+    /// <summary>
+    /// Adds the birth of <paramref name="person"/> to <paramref name="points"/>, if it has a year.
+    /// </summary>
     private void CollectBirth(IList<MigrationPoint> points, Person person)
     {
         var birth = person.GedcomRecord.Birth;
@@ -44,6 +57,9 @@ public class MigrationCollector(GedcomAdapter adapter)
             year1!.Value);
     }
 
+    /// <summary>
+    /// Adds the death of <paramref name="person"/> to <paramref name="points"/>, if it has a year.
+    /// </summary>
     private void CollectDeath(IList<MigrationPoint> points, Person person)
     {
         var death = person.GedcomRecord.Death;
@@ -59,6 +75,9 @@ public class MigrationCollector(GedcomAdapter adapter)
             year1!.Value);
     }
 
+    /// <summary>
+    /// Adds the residences of <paramref name="person"/> to <paramref name="points"/>: those of the person and those of the families the person is a spouse in.
+    /// </summary>
     private void CollectResidence(IList<MigrationPoint> points, Person person)
     {
         // residence from a single person
@@ -113,6 +132,9 @@ public class MigrationCollector(GedcomAdapter adapter)
         }
     }
 
+    /// <summary>
+    /// Adds the marriages of the families <paramref name="person"/> is a spouse in to <paramref name="points"/>.
+    /// </summary>
     private void CollectMarriage(IList<MigrationPoint> points, Person person)
     {
         foreach (var familyLink in person.GedcomRecord.SpouseIn)
@@ -132,6 +154,10 @@ public class MigrationCollector(GedcomAdapter adapter)
         }
     }
 
+    /// <summary>
+    /// Adds an event at <paramref name="place"/> to <paramref name="points"/>, if the place has a name. The coordinates are taken from the place itself,
+    /// else from the location entry it references, else from the one location entry with the same name, see <see cref="GedcomAdapter.Locations"/>.
+    /// </summary>
     private void AddPoint(
         IList<MigrationPoint> points,
         Person person,
@@ -198,8 +224,14 @@ public class MigrationCollector(GedcomAdapter adapter)
         }
     }
 
+    /// <summary>
+    /// Whether both <paramref name="latitude"/> and <paramref name="longitude"/> are given. Whether they can be parsed is checked later.
+    /// </summary>
     public static bool HasCoordinate(string? latitude, string? longitude) => !string.IsNullOrWhiteSpace(latitude) && !string.IsNullOrWhiteSpace(longitude);
 
+    /// <summary>
+    /// Parses a GEDCOM <paramref name="coordinate"/> like <c>N50.12</c> or <c>W8,5</c> into decimal degrees, negative for south and west.
+    /// </summary>
     private static bool TryParseCoordinate(string coordinate, out double coordinateValue)
     {
         coordinate = coordinate.Trim();
@@ -231,6 +263,9 @@ public class MigrationCollector(GedcomAdapter adapter)
 
     #region Cluster
 
+    /// <summary>
+    /// Groups the <paramref name="points"/> with coordinates by place and line into clusters, sorted by place name and then by size.
+    /// </summary>
     public static IReadOnlyList<MigrationCluster> BuildMigrationClusters(IEnumerable<MigrationPoint> points)
     {
         var migrationClusters = points

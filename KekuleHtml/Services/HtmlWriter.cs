@@ -2,7 +2,6 @@
 // Copyright (C) 2026 Tim
 using GeneGenie.Gedcom;
 using System.Globalization;
-using System.Reflection;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
@@ -54,6 +53,10 @@ public static class HtmlWriter
 
     #region Write
 
+    /// <summary>
+    /// Writes the whole report for <paramref name="rootPerson"/> into the html file <paramref name="fileName"/>.
+    /// Sections without data, the timeline, the map or the research focus, are left out together with their entries in the table of contents.
+    /// </summary>
     public static void Write(
         string fileName,
         GedcomIndividualRecord rootPerson,
@@ -62,8 +65,6 @@ public static class HtmlWriter
         IEnumerable<ResearchFocusCard> researchFocusCards)
     {
         var html = new StringBuilder();
-
-        var version = Assembly.GetEntryAssembly()!.GetName().Version!;
 
         html.AppendLine($"""
         <!DOCTYPE html>
@@ -161,6 +162,9 @@ public static class HtmlWriter
         html.AppendLine("</div>");
     }
 
+    /// <summary>
+    /// Writes the table of contents: the sections that are rendered, then one entry per generation.
+    /// </summary>
     private static void WriteTableOfContents(StringBuilder html, FamilyTree familyTree, bool hasTimeline, bool hasMigrationMap, bool hasResearchFocus)
     {
         html.AppendLine("<nav>");
@@ -184,6 +188,10 @@ public static class HtmlWriter
         html.AppendLine("</nav>");
     }
 
+    /// <summary>
+    /// Writes the timeline as an svg: one row per generation, with a grey bar from the first birth to the last death
+    /// and a blue bar for the median lifespan, each linked to its generation. Skipped if <see cref="HasTimeline"/> fails.
+    /// </summary>
     private static void WriteTimelineSvg(StringBuilder html, FamilyTree familyTree)
     {
         if (!HasTimeline(familyTree))
@@ -320,6 +328,10 @@ public static class HtmlWriter
         html.AppendLine("</section>");
     }
 
+    /// <summary>
+    /// Writes the migration map: the legend with a button per line, the container of the Leaflet map and its data as json for <c>map.js</c>.
+    /// Skipped if there are no <paramref name="migrationClusters"/>.
+    /// </summary>
     private static void WriteMigrationMap(StringBuilder html, FamilyTree familyTree, IEnumerable<MigrationCluster> migrationClusters)
     {
         if (!migrationClusters.Any())
@@ -485,7 +497,7 @@ public static class HtmlWriter
             const double minOpacity = 0.1;
             const double scalableOpacity = maxOpacity - minOpacity;
 
-            // calculate colour fade per MarryHill colour
+            // calculate colour fade per Mary-Hill colour
             var minYear = migrationClusters.Where(c => c.MaryHillColour == cluster.MaryHillColour).Min(c => c.MinYear);
             var maxYear = migrationClusters.Where(c => c.MaryHillColour == cluster.MaryHillColour).Max(c => c.MinYear);
             int yearRange = maxYear - minYear;
@@ -503,6 +515,10 @@ public static class HtmlWriter
         }
     }
 
+    /// <summary>
+    /// Writes the research focus: the totals, a card per line with its top places and surnames, and the plain-text copy for the clipboard.
+    /// Skipped if there are no <paramref name="cards"/>.
+    /// </summary>
     private static void WriteResearchFocus(StringBuilder html, IEnumerable<ResearchFocusCard> cards)
     {
         if (!cards.Any())
@@ -623,7 +639,6 @@ public static class HtmlWriter
     /// <summary>
     /// Builds the plain-text twin of the research-focus section, ready to be put on the clipboard.
     /// </summary>
-    /// <remarks>
     private static string BuildResearchFocusText(IEnumerable<ResearchFocusCard> cards)
     {
         var text = new StringBuilder();
@@ -699,6 +714,9 @@ public static class HtmlWriter
         };
     }
 
+    /// <summary>
+    /// Writes the statistics of a <paramref name="generation"/>: the number of persons and how many are missing, and the ranges, averages and medians of the years.
+    /// </summary>
     private static void WriteStatistics(StringBuilder html, Generation generation)
     {
         var theoreticalCount = (int)Math.Pow(2, generation.GenerationNumber);
@@ -729,6 +747,9 @@ public static class HtmlWriter
         html.AppendLine("</div>");
     }
 
+    /// <summary>
+    /// Writes one line of the ancestor list: the Kekule number, the name, the dates of the first occurrence and the links to the other occurrences.
+    /// </summary>
     private static void WritePerson(StringBuilder html, Person entry)
     {
         var cssClass = entry.Colour.ToString().ToLowerInvariant();

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using System.Collections.Frozen;
 
@@ -45,6 +45,10 @@ public static class ResearchFocusBuilder
         return cards;
     }
 
+    /// <summary>
+    /// Builds the card of one line from its <paramref name="persons"/> and <paramref name="points"/>, with the <paramref name="topListLength"/> most frequent places and surnames.
+    /// The card over all lines (<paramref name="isTotalCard"/>) gets the key figures only.
+    /// </summary>
     private static ResearchFocusCard BuildCard(
         MaryHillColour? colour,
         string? surnameForMaryHillLine,
@@ -90,6 +94,9 @@ public static class ResearchFocusBuilder
 
     #region Helpers
 
+    /// <summary>
+    /// Gets the surname of the grandparent the line of <paramref name="colour"/> starts at, or <see langword="null"/> if that grandparent is unknown.
+    /// </summary>
     private static string? GetSurnameForMaryHillLine(FamilyTree familyTree, MaryHillColour colour)
     {
         ulong kekuleNumber = colour switch

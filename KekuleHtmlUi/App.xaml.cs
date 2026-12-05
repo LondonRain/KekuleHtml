@@ -1,10 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using KekuleHtml;
 using System.Windows;
 
 namespace KekuleHtmlUi;
 
+/// <summary>
+/// The WPF application, which only opens the <see cref="MainWindow"/>.
+/// </summary>
 public partial class App : Application
 {
     /// <summary>

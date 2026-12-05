@@ -1,9 +1,20 @@
-﻿using GeneGenie.Gedcom;
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Tim
+using GeneGenie.Gedcom;
 
 namespace KekuleHtml;
 
+/// <summary>
+/// The console program, and the creation of the report it shares with the UI.
+/// </summary>
 public static class Program
 {
+    #region Console
+
+    /// <summary>
+    /// Lists the persons of the GEDCOM file given in <paramref name="args"/>, lets the user choose the start person by number
+    /// and writes the report next to the GEDCOM file.
+    /// </summary>
     private static void Main(string[] args)
     {
         // check params
@@ -72,6 +83,15 @@ public static class Program
         Console.WriteLine(string.Format(Resources.ConsoleReportCreated, rootPerson.GetFormattedNameWithDates(), outputPath));
     }
 
+    #endregion
+
+    #region Report
+
+    /// <summary>
+    /// Creates the report for the ancestors of <paramref name="rootPerson"/> up to <paramref name="maxGenerations"/> generations
+    /// and writes it as <c>kekule.html</c> into the folder of <paramref name="gedcomPath"/>. Runs on a background thread.
+    /// </summary>
+    /// <returns>The path of the written report.</returns>
     public static Task<string> CreateKekuleHtmlAsync(GedcomIndividualRecord rootPerson, int maxGenerations, string gedcomPath, GedcomAdapter adapter)
     {
         return Task.Run(() =>
@@ -101,4 +121,6 @@ public static class Program
             return outputPath;
         });
     }
+
+    #endregion
 }

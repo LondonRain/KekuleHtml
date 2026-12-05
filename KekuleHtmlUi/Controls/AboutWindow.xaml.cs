@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using KekuleHtml;
 using System.Diagnostics;
@@ -18,16 +18,28 @@ public partial class AboutWindow : Window
     /// <summary>Base URL of the project on GitHub; every link below is derived from it.</summary>
     private const string RepoBaseUrl = "https://github.com/LondonRain/KekuleHtml";
 
+    /// <summary>The licence of the project.</summary>
     private const string LicenseUrl = RepoBaseUrl + "/blob/main/licence.txt";
+
+    /// <summary>The licences of the libraries the project uses.</summary>
     private const string ThirdPartyUrl = RepoBaseUrl + "/blob/main/KekuleHtml/Externals/THIRD-PARTY-NOTICES.md";
+
+    /// <summary>The downloads of all versions.</summary>
     private const string ReleasesUrl = RepoBaseUrl + "/releases";
+
+    /// <summary>The German documentation.</summary>
     private const string DocumentationUrlDe = RepoBaseUrl + "/blob/main/README.md";
+
+    /// <summary>The English documentation.</summary>
     private const string DocumentationUrlEn = RepoBaseUrl + "/blob/main/README.en.md";
 
     #endregion
 
     #region Constructor
 
+    /// <summary>
+    /// Creates the window and sets the version and the links, the documentation in the language of the UI.
+    /// </summary>
     public AboutWindow()
     {
         InitializeComponent();
@@ -64,6 +76,9 @@ public partial class AboutWindow : Window
         e.Handled = true;
     }
 
+    /// <summary>
+    /// Closes the window.
+    /// </summary>
     private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
 
     #endregion

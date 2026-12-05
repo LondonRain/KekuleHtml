@@ -40,6 +40,9 @@ internal static partial class AssetHelper
 
     #region Helpers
 
+    /// <summary>
+    /// A placeholder in an asset, a comment like <c>/*__NAME__*/</c>.
+    /// </summary>
     [GeneratedRegex(@"/\*__(?<name>[A-Z0-9_]+)__\*/")]
     private static partial Regex PlaceholderRegex();
 

@@ -12,25 +12,56 @@ namespace KekuleHtml;
 /// </summary>
 public enum MaryHillColour
 {
+    /// <summary>
+    /// The line of the father's father (Kekule number 4). The proband and the father are blue as well.
+    /// </summary>
     Blue,
+
+    /// <summary>
+    /// The line of the father's mother (Kekule number 5).
+    /// </summary>
     Green,
+
+    /// <summary>
+    /// The line of the mother's father (Kekule number 6). The mother is red as well.
+    /// </summary>
     Red,
+
+    /// <summary>
+    /// The line of the mother's mother (Kekule number 7).
+    /// </summary>
     Yellow
 }
 
+/// <summary>
+/// One entry of the Kekule list: an individual from the GEDCOM file at one Kekule number.
+/// An individual reached on several paths ("Ahnenschwund") has one entry per Kekule number.
+/// </summary>
 [DebuggerDisplay("KekuleNumber: {KekuleNumber}, Name: {FormattedName}")]
 public sealed class Person
 {
+    /// <summary>
+    /// The Kekule number of this entry: 1 for the proband, 2n for the father and 2n + 1 for the mother of n.
+    /// </summary>
     public required ulong KekuleNumber { get; init; }
 
+    /// <summary>
+    /// The individual from the GEDCOM file.
+    /// </summary>
     public required GedcomIndividualRecord GedcomRecord { get; init; }
 
+    /// <inheritdoc cref="GedcomRecordExtensions.GetFormattedName(GedcomIndividualRecord)"/>
     public string FormattedName => GedcomRecord.GetFormattedName();
 
+    /// <inheritdoc cref="GedcomRecordExtensions.GetFormattedDates(GedcomIndividualRecord)"/>
     public string FormattedDates => GedcomRecord.GetFormattedDates();
 
+    /// <inheritdoc cref="GedcomRecordExtensions.GetFormattedNameWithDates(GedcomIndividualRecord)"/>
     public string FormattedNameWithDates => GedcomRecord.GetFormattedNameWithDates();
 
+    /// <summary>
+    /// The surname as written in the GEDCOM file, or the localised "unknown" if the individual has no name.
+    /// </summary>
     public string Surname => GedcomRecord.GetName()?.Surname ?? Resources.NameUnknown;
 
     /// <inheritdoc cref="MaryHillColour"/>

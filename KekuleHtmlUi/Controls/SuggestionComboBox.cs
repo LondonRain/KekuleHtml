@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using KekuleHtml;
 using System.Collections;
@@ -30,12 +30,29 @@ public class SuggestionComboBox : ComboBox
 {
     #region Variables
 
+    /// <summary>
+    /// The name of the text box in the template of the <see cref="ComboBox"/>.
+    /// </summary>
     private const string EditableTextBoxPartName = "PART_EditableTextBox";
+
+    /// <summary>
+    /// The text box the user types the filter into, taken from the template.
+    /// </summary>
     private TextBox? _EditableTextBox;
 
+    /// <summary>
+    /// The view on the items that applies the filter.
+    /// </summary>
     private ListCollectionView? _CollectionView;
 
+    /// <summary>
+    /// Set while this control replaces the items source by its own view, so that change is not handled again.
+    /// </summary>
     private bool _IsInternalItemsSourceUpdate;
+
+    /// <summary>
+    /// Set while the selection changes, so the text written into the text box is not taken as a new filter.
+    /// </summary>
     private bool _IsSelectionChanging;
 
     #endregion
@@ -51,6 +68,9 @@ public class SuggestionComboBox : ComboBox
             new FrameworkPropertyMetadata(typeof(ComboBox)));
     }
 
+    /// <summary>
+    /// Creates an editable combobox which filters its items while typing and watches for a new items source.
+    /// </summary>
     public SuggestionComboBox()
     {
         IsEditable = true;
@@ -127,7 +147,7 @@ public class SuggestionComboBox : ComboBox
     }
 
     /// <summary>
-    /// Handle changing <see cref="ItemsSource"/>. Set up <see cref="_CollectionView"/> for filtering.
+    /// Handle changing <see cref="ItemsControl.ItemsSource"/>. Set up <see cref="_CollectionView"/> for filtering.
     /// </summary>
     private void OnItemsSourceChanged(object? sender, EventArgs e)
     {

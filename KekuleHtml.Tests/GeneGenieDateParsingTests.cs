@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using GeneGenie.Gedcom;
 using GeneGenie.Gedcom.Parser;
@@ -24,6 +24,8 @@ namespace KekuleHtml.Tests;
 [TestClass]
 public sealed class GeneGenieDateParsingTests
 {
+    #region Tests
+
     // Columns: input, Date1, Date2, DateTime1 ("yyyy-MM-dd HH:mm:ss" or null), DateTime2, DateString, DatePeriod.
     // Rows are split into four groups (identical order across all three test classes) so a value can be traced
     // from parse -> format -> year side by side. A value counts as a "known bug" when GeneGenie mis-parses it here;
@@ -132,6 +134,13 @@ public sealed class GeneGenieDateParsingTests
         Assert.AreEqual(datePeriod, date.DatePeriod.ToString(), "DatePeriod");
     }
 
+    #endregion
+
+    #region Helpers
+
+    /// <summary>
+    /// Parses the expected <paramref name="value"/> of a data row, written as "yyyy-MM-dd HH:mm:ss", or <see langword="null"/> if empty.
+    /// </summary>
     private static DateTime? ToDateTime(string? value)
     {
         if (string.IsNullOrEmpty(value))
@@ -139,4 +148,6 @@ public sealed class GeneGenieDateParsingTests
         else
             return DateTime.ParseExact(value, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
     }
+
+    #endregion
 }

@@ -9,12 +9,31 @@ namespace KekuleHtml;
 /// </summary>
 public sealed class KekuleListBuilder(GedcomAdapter adapter)
 {
+    #region Variables
+
+    /// <summary>
+    /// Finds the parents of each individual.
+    /// </summary>
     private readonly GedcomAdapter _Adapter = adapter;
 
+    /// <summary>
+    /// The Kekule number of the first occurrence of each individual, by its XRef id.
+    /// </summary>
     private readonly Dictionary<string, ulong> _Seen = [];
 
+    /// <summary>
+    /// All entries found so far, in the order of the traversal.
+    /// </summary>
     private readonly List<Person> _Entries = [];
 
+    #endregion
+
+    #region Methods
+
+    /// <summary>
+    /// Gets all ancestors of <paramref name="root"/> up to <paramref name="maxGenerations"/> generations, <paramref name="root"/> included,
+    /// sorted by Kekule number. An individual reached on several paths ("Ahnenschwund") is listed at each of its Kekule numbers.
+    /// </summary>
     public IReadOnlyList<Person> GetPersons(GedcomIndividualRecord root, int maxGenerations)
     {
         Traverse(root, 1, maxGenerations);
@@ -31,8 +50,19 @@ public sealed class KekuleListBuilder(GedcomAdapter adapter)
         return _Entries.OrderBy(e => e.KekuleNumber).ToList();
     }
 
+    #endregion
+
+    #region Helpers
+
+    /// <summary>
+    /// Adds <paramref name="person"/> at <paramref name="kekuleNumber"/> and all its ancestors up to <paramref name="maxGenerations"/>, starting a new ancestry path.
+    /// </summary>
     private void Traverse(GedcomIndividualRecord? person, ulong kekuleNumber, int maxGenerations) => Traverse(person, kekuleNumber, maxGenerations, []);
 
+    /// <summary>
+    /// Adds <paramref name="person"/> at <paramref name="kekuleNumber"/> and then its father and mother, depth first.
+    /// <paramref name="ancestryPath"/> holds the XRef ids of the descendants on the current path, to stop at cyclic data.
+    /// </summary>
     private void Traverse(GedcomIndividualRecord? person, ulong kekuleNumber, int maxGenerations, HashSet<string> ancestryPath)
     {
         if (person == null)
@@ -109,7 +139,7 @@ public sealed class KekuleListBuilder(GedcomAdapter adapter)
             5 => MaryHillColour.Green,
             6 => MaryHillColour.Red,
             7 => MaryHillColour.Yellow,
-            _ => throw new InvalidOperationException("Could not resolve Marry Hill colour.")
+            _ => throw new InvalidOperationException("Could not resolve Mary Hill colour.")
         };
     }
 
@@ -142,4 +172,6 @@ public sealed class KekuleListBuilder(GedcomAdapter adapter)
             return false;
         }
     }
+
+    #endregion
 }

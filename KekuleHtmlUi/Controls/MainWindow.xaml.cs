@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using KekuleHtml;
 using Microsoft.Win32;
@@ -6,10 +6,16 @@ using System.Windows;
 
 namespace KekuleHtmlUi;
 
+/// <summary>
+/// The main window: choose the GEDCOM file, the start person and the number of generations, then create the report.
+/// </summary>
 public partial class MainWindow : Window
 {
     #region Variables
 
+    /// <summary>
+    /// Holds the state of the window and does the work, bound as the data context.
+    /// </summary>
     private readonly MainPresenter _Presenter;
 
     #endregion

@@ -10,12 +10,26 @@ namespace KekuleHtml;
 [DebuggerDisplay("{Description}, GenerationNumber: {GenerationNumber}, Count: {Count}")]
 public sealed class Generation
 {
+    #region Properties
+
+    /// <summary>
+    /// The number of the generation, counted from the proband (G0).
+    /// </summary>
     public required int GenerationNumber { get; init; }
 
+    /// <summary>
+    /// The short label of the generation, e.g. <c>G3</c>, as shown in the timeline.
+    /// </summary>
     public string ShortName => $"G{GenerationNumber}";
 
+    /// <summary>
+    /// The localised name of the generation, e.g. "Generation 3", as shown in the headings and the table of contents.
+    /// </summary>
     public string ExternalName => string.Format(Resources.GenerationExternalName, GenerationNumber);
 
+    /// <summary>
+    /// The localised relationship to the proband, e.g. "Grandparents".
+    /// </summary>
     public string Description
     {
         get
@@ -33,6 +47,9 @@ public sealed class Generation
         }
     }
 
+    /// <summary>
+    /// The persons of the generation, in the order of their Kekule numbers.
+    /// </summary>
     public required IReadOnlyList<Person> Persons { get; init; }
 
     /// <summary>
@@ -40,14 +57,48 @@ public sealed class Generation
     /// </summary>
     public int Count => Persons.Count;
 
+    #endregion
+
+    #region Statistics
+
+    /// <summary>
+    /// The earliest year of birth in the generation, <see langword="null"/> if nobody has one.
+    /// </summary>
     public int? BirthMinYear { get; init; }
+
+    /// <summary>
+    /// The latest year of birth in the generation, <see langword="null"/> if nobody has one.
+    /// </summary>
     public int? BirthMaxYear { get; init; }
+
+    /// <summary>
+    /// The rounded average year of birth in the generation, <see langword="null"/> if nobody has one.
+    /// </summary>
     public int? BirthAverageYear { get; init; }
+
+    /// <summary>
+    /// The median year of birth in the generation, <see langword="null"/> if nobody has one.
+    /// </summary>
     public int? BirthMedianYear { get; init; }
 
+    /// <summary>
+    /// The earliest year of death in the generation, <see langword="null"/> if nobody has one.
+    /// </summary>
     public int? DeathMinYear { get; init; }
+
+    /// <summary>
+    /// The latest year of death in the generation, <see langword="null"/> if nobody has one.
+    /// </summary>
     public int? DeathMaxYear { get; init; }
+
+    /// <summary>
+    /// The rounded average year of death in the generation, <see langword="null"/> if nobody has one.
+    /// </summary>
     public int? DeathAverageYear { get; init; }
+
+    /// <summary>
+    /// The median year of death in the generation, <see langword="null"/> if nobody has one.
+    /// </summary>
     public int? DeathMedianYear { get; init; }
 
     /// <summary>
@@ -57,4 +108,6 @@ public sealed class Generation
     /// If there is at least one of those persons assume that generation could still be alive.
     /// </remarks>
     public bool MightStillBeLiving { get; init; }
+
+    #endregion
 }

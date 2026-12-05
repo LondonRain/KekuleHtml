@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using KekuleHtml;
 using System.Collections.ObjectModel;
@@ -15,6 +15,9 @@ public class MainPresenter : BindableBase
 {
     #region Variables
 
+    /// <summary>
+    /// The most recently loaded GEDCOM file, <see langword="null"/> until one is loaded.
+    /// </summary>
     private GedcomAdapter? _GedcomAdapter;
 
     #endregion
@@ -209,7 +212,7 @@ public class MainPresenter : BindableBase
     }
 
     /// <summary>
-    /// Generates the HTML file for the currently <see cref="SelectedPerson"> and optionally opens it in the default application. Called by the OK button in the code-behind.
+    /// Generates the HTML file for the currently <see cref="SelectedPerson"/> and optionally opens it in the default application. Called by the OK button in the code-behind.
     /// </summary>
     public async Task GenerateHtmlAsync()
     {
@@ -241,12 +244,18 @@ public class MainPresenter : BindableBase
         }
     }
 
+    /// <summary>
+    /// Shows <paramref name="message"/> in the status line, in the error colour if <paramref name="isError"/>.
+    /// </summary>
     private void SetStatus(string message, bool isError = false)
     {
         StatusText = message;
         HasError = isError;
     }
 
+    /// <summary>
+    /// Shows <paramref name="message"/> as an error in the status line, with the messages and stack traces of <paramref name="ex"/> filled into its placeholder.
+    /// </summary>
     private void SetErrorStatus(Exception ex, string message)
     {
         StatusText = string.Format(message, KekuleHtml.ExceptionHelper.GetMessageText(ex));
