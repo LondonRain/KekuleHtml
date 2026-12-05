@@ -296,7 +296,7 @@ public static class HtmlWriter
                     width="{Math.Max(1, x2 - x1):F0}"
                     height="12"
                     fill="#d1d5db">
-                    <title>{generation.Description}&#10;{string.Format(Resources.HtmlTimelinePeriod, generation.BirthMinYear, generation.DeathMaxYear)}</title>
+                    <title>{generation.Description}&#10;{string.Format(Resources.HtmlTimelinePeriod, generation.BirthMinYear, logicalMaxYear)}</title>
                 </rect>
                 """);
             }
@@ -719,9 +719,10 @@ public static class HtmlWriter
     /// </summary>
     private static void WriteStatistics(StringBuilder html, Generation generation)
     {
-        var theoreticalCount = (int)Math.Pow(2, generation.GenerationNumber);
+        // ulong, as an int overflows from generation 31 on
+        var theoreticalCount = (ulong)Math.Pow(2, generation.GenerationNumber);
 
-        var missing = Math.Max(0, theoreticalCount - generation.Count);
+        var missing = theoreticalCount - (ulong)generation.Count;
 
         html.AppendLine("<div class=\"stats\">");
 

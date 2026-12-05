@@ -195,8 +195,8 @@ public class MigrationCollector(GedcomAdapter adapter)
         }
 
         if (HasCoordinate(latitudeString, longitudeString) &&
-            TryParseCoordinate(latitudeString!, out var latitude) &&
-            TryParseCoordinate(longitudeString!, out var longitude))
+            TryParseCoordinate(latitudeString!, maxDegrees: 90.0, out var latitude) &&
+            TryParseCoordinate(longitudeString!, maxDegrees: 180.0, out var longitude))
         {
             points.Add(
                 new MigrationPointWithCoordinates
@@ -231,23 +231,27 @@ public class MigrationCollector(GedcomAdapter adapter)
 
     /// <summary>
     /// Parses a GEDCOM <paramref name="coordinate"/> like <c>N50.12</c> or <c>W8,5</c> into decimal degrees, negative for south and west.
+    /// Fails if the value lies beyond <paramref name="maxDegrees"/>: 90 for a latitude, 180 for a longitude.
     /// </summary>
-    private static bool TryParseCoordinate(string coordinate, out double coordinateValue)
+    private static bool TryParseCoordinate(string coordinate, double maxDegrees, out double coordinateValue)
     {
         coordinate = coordinate.Trim();
 
-        var sign = coordinate.StartsWith('S') || coordinate.StartsWith('W') ? -1 : 1;
+        // GEDCOM puts the hemisphere in front of the number. it is skipped and turned into the sign.
+        // invalid coordinates without it, a plain signed number like -8.5, are parsed as they are.
+        var hasHemisphere = char.ToUpperInvariant(coordinate[0]) is 'N' or 'S' or 'E' or 'W';
+        var sign = char.ToUpperInvariant(coordinate[0]) is 'S' or 'W' ? -1 : 1;
 
-        // skip hemisphere indicator
-        coordinate = coordinate[1..];
+        if (hasHemisphere)
+            coordinate = coordinate[1..];
 
         // handle GEDCOM invalid coordinates that contain a comma as decimal separator. we can heal that.
         coordinate = coordinate.Replace(',', '.');
 
         if (double.TryParse(coordinate, CultureInfo.InvariantCulture, out coordinateValue))
         {
-            // simple guard against coordinates that would be out of range
-            if (coordinateValue >= 0.0 && coordinateValue <= 180.0)
+            // after a hemisphere the number carries no sign of its own. either way it has to stay within the range of its axis.
+            if ((!hasHemisphere || coordinateValue >= 0.0) && Math.Abs(coordinateValue) <= maxDegrees)
             {
                 coordinateValue *= sign;
                 return true;
