@@ -33,6 +33,7 @@ function addMigrationCluster(colour, latLng, style, html)
     // leaflet rewrites string popup contents on every update(), which would collapse the details again.
     // on the other hand an element is only detached and re-attached, so the open state survives.
     const content = document.createElement('div');
+    // the names in it arrive escaped for html, see HtmlWriter
     content.innerHTML = html;
 
     const details = content.querySelector('details');

@@ -28,7 +28,7 @@ namespace KekuleHtml
         public required string PlaceName { get; init; }
 
         /// <summary>
-        /// Detailed HTML about events in this cluster to display in tooltip.
+        /// Detailed HTML about events in this cluster to display in tooltip. The person names in it are escaped, the markup is not.
         /// </summary>
         public string DescriptionHtml
         {
@@ -46,7 +46,8 @@ namespace KekuleHtml
 
                         // --- Name
 
-                        sbInner.Append($"{pointsOfPerson.Key.FormattedName}: ");
+                        // the name comes from the gedcom file, the markup around it is ours
+                        sbInner.Append($"{HtmlHelper.Escape(pointsOfPerson.Key.FormattedName)}: ");
 
                         // --- Birth
 

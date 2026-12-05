@@ -141,7 +141,7 @@ public static class HtmlWriter
     private static void WriteSectionHeading(StringBuilder html, string tag, string heading, string? buttons = null)
     {
         html.AppendLine("<div class=\"sectionHeading\">");
-        html.AppendLine($"<{tag}>{EscapeHtml(heading)}</{tag}>");
+        html.AppendLine($"<{tag}>{HtmlHelper.Escape(heading)}</{tag}>");
 
         if (buttons != null)
             html.AppendLine(buttons);
@@ -149,7 +149,7 @@ public static class HtmlWriter
         // the print button is the rightmost one in every section.
         // its visible label is the same everywhere, so a screen reader listing all buttons could not tell them apart:
         // the aria-label adds the heading. it starts with the visible label, so voice control ("click print") still finds the button.
-        var ariaLabel = EscapeHtml($"{Resources.HtmlSectionPrint}: {heading}");
+        var ariaLabel = HtmlHelper.Escape($"{Resources.HtmlSectionPrint}: {heading}");
 
         html.AppendLine($"<button type=\"button\" class=\"iconButton printButton\" aria-label=\"{ariaLabel}\"><span class=\"iconLabel\">{Resources.HtmlSectionPrint}</span>");
         // the printer icon is drawn like the copy icon: strokes only, coloured via currentColor so hover can change it.
@@ -349,14 +349,14 @@ public static class HtmlWriter
         {
             var name = GetColourName(branch.Colour);
             var dot = $"<span class=\"legendColor {name}\"></span>";
-            var surname = EscapeHtml(branch.Surname);
+            var surname = HtmlHelper.Escape(branch.Surname);
 
             // a branch that can be switched becomes a button. the title also names a button whose grandparent is unknown,
             // which shows nothing but its colour dot.
             if (shownColours.Contains(branch.Colour))
             {
                 html.AppendLine($"""
-                    <button type="button" class="legendItem" data-colour="{name}" aria-pressed="true" title="{EscapeHtml(Resources.HtmlMapToggleBranches)}">
+                    <button type="button" class="legendItem" data-colour="{name}" aria-pressed="true" title="{HtmlHelper.Escape(Resources.HtmlMapToggleBranches)}">
                         {dot}
                         {surname}
                     </button>
@@ -392,7 +392,7 @@ public static class HtmlWriter
                 return new
                 {
                     colour = name,
-                    label = $"<span class=\"legendColor {name}\"></span> {EscapeHtml(b.Surname)}"
+                    label = $"<span class=\"legendColor {name}\"></span> {HtmlHelper.Escape(b.Surname)}"
                 };
             })
             .ToList();
@@ -438,9 +438,11 @@ public static class HtmlWriter
                 }
             }
 
-            // person names come straight from the gedcom file and may contain quotes or line breaks, which the json takes care of.
+            // the popup is read twice: the json below carries it into the script, then map.js inserts it as html.
+            // place and person names come straight from the gedcom file, so they are escaped for that second step here,
+            // and in DescriptionHtml. quotes or line breaks in them are left to the json.
             var popup = string.Concat(
-                $"{cluster.PlaceName}<br/>",
+                $"{HtmlHelper.Escape(cluster.PlaceName)}<br/>",
                 $"{string.Format(Resources.HtmlPopupEvents, cluster.Count)}<br/>",
                 $"{string.Format(Resources.HtmlPopupPeriod, cluster.MinYear, cluster.MaxYear)}<br/><br/>",
                 "<details>",
@@ -533,7 +535,7 @@ public static class HtmlWriter
         // the plain-text twin of this section, kept off-screen and handed to the clipboard on click
         html.AppendLine(
             "<textarea id=\"focusCopySource\" class=\"copySource\" readonly tabindex=\"-1\" aria-hidden=\"true\">" +
-            EscapeHtml(BuildResearchFocusText(cards)) +
+            HtmlHelper.Escape(BuildResearchFocusText(cards)) +
             "</textarea>");
 
         // --- Totals
@@ -559,7 +561,7 @@ public static class HtmlWriter
 
             // header like the map legend: coloured dot + the line's ancestor surname (just the dot if that grandparent is unknown)
             html.AppendLine("<div class=\"focusCard\">");
-            html.AppendLine($"<div class=\"focusHeader\"><span class=\"focusDot\" style=\"background:{colour}\"></span>{EscapeHtml(card.AncestorName)}</div>");
+            html.AppendLine($"<div class=\"focusHeader\"><span class=\"focusDot\" style=\"background:{colour}\"></span>{HtmlHelper.Escape(card.AncestorName)}</div>");
 
             // totals header (per card)
             html.AppendLine("<div class=\"totalsRow\">");
@@ -606,7 +608,7 @@ public static class HtmlWriter
                 var percent = max == 0 ? 0 : Math.Max(4, (int)Math.Round(item.Count / (double)max * 100));
 
                 // truncated in a narrow column; the full name is kept in the tooltip
-                var label = EscapeHtml(item.Label);
+                var label = HtmlHelper.Escape(item.Label);
 
                 html.AppendLine(
                     "<div class=\"barRow\">" +
@@ -735,7 +737,7 @@ public static class HtmlWriter
 
         html.AppendLine($"<span class=\"number\">{entry.KekuleNumber}</span>");
 
-        html.Append(EscapeHtml(entry.FormattedName));
+        html.Append(HtmlHelper.Escape(entry.FormattedName));
 
         // only the first occurrence carries the dates; later occurrences ("Ahnenschwund") just cross-link.
         if (!entry.IsDuplicate)
@@ -743,7 +745,7 @@ public static class HtmlWriter
             var dates = entry.FormattedDates;
 
             if (!string.IsNullOrWhiteSpace(dates))
-                html.Append($" <span class=\"dates\">({EscapeHtml(dates)})</span>");
+                html.Append($" <span class=\"dates\">({HtmlHelper.Escape(dates)})</span>");
         }
 
         // cross-link every occurrence of the same individual to all the others ("Ahnenschwund").
@@ -797,47 +799,5 @@ public static class HtmlWriter
     /// </summary>
     private static string GetColourName(MaryHillColour colour) => colour.ToString().ToLowerInvariant();
 
-    /// <summary>
-    /// Escapes <paramref name="value"/> for text and for quoted attributes. Only the characters with a meaning in html become entities,
-    /// all others are written as they are, the report is utf-8. The no-break space is an entity as well: in the source it cannot be told from a plain space.
-    /// </summary>
-    private static string EscapeHtml(string? value)
-    {
-        if (string.IsNullOrEmpty(value))
-            return string.Empty;
-
-        var escaped = new StringBuilder(value.Length);
-
-        foreach (var c in value)
-        {
-            switch (c)
-            {
-                case '&':
-                    escaped.Append("&amp;");
-                    break;
-                case '<':
-                    escaped.Append("&lt;");
-                    break;
-                case '>':
-                    escaped.Append("&gt;");
-                    break;
-                case '"':
-                    escaped.Append("&quot;");
-                    break;
-                case '\'':
-                    escaped.Append("&#39;");
-                    break;
-                case KekuleConsts.NoBreakSpace:
-                    escaped.Append("&nbsp;");
-                    break;
-                default:
-                    escaped.Append(c);
-                    break;
-            }
-        }
-
-        return escaped.ToString();
-    }
-
     #endregion
-}
+}
