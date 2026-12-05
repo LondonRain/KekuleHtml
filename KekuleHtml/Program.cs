@@ -32,7 +32,7 @@ public static class Program
 
         var adapter = new GedcomAdapter(path);
 
-        var people = adapter.IndividualsSorted;
+        var people = adapter.GetSortedIndividuals();
         if (!string.IsNullOrWhiteSpace(options.FilterNames))
         {
             // apply command line filter to people list.

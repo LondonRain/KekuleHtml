@@ -35,8 +35,7 @@ public sealed partial class ExternalDependencyTests
         // a URL without a version has no package name here and shows up with its full URL.
         var referenced = References.Select(r => r.Package ?? r.Url).Distinct().ToList();
 
-        CollectionAssert.AreEquivalent(ReadManifest().Keys.ToList(), referenced,
-            $"Referenced in externals.html: {string.Join(", ", referenced)}");
+        Assert.AreSequenceEqual(ReadManifest().Keys.ToList(), referenced, Microsoft.VisualStudio.TestTools.UnitTesting.SequenceOrder.InAnyOrder, $"Referenced in externals.html: {string.Join(", ", referenced)}");
     }
 
     [TestMethod]

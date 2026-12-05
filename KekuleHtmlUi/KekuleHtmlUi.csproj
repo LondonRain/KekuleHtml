@@ -6,6 +6,7 @@
     <Configurations>Debug;Release;DebugEnglish</Configurations>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <NeutralLanguage>en</NeutralLanguage>
     <UseWPF>true</UseWPF>
     <ApplicationIcon>Resources\KekuleHtmlIcon.ico</ApplicationIcon>
   </PropertyGroup>

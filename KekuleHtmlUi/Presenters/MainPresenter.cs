@@ -44,7 +44,7 @@ public class MainPresenter : BindableBase
     /// <summary>
     /// Persons from the most recently loaded GEDCOM file, bound to the SuggestionComboBox.
     /// </summary>
-    public ObservableCollection<PersonPresenter> Persons { get; } = new();
+    public ObservableCollection<PersonPresenter> Persons { get; } = [];
 
     private PersonPresenter? _SelectedPerson;
     /// <summary>
@@ -174,7 +174,7 @@ public class MainPresenter : BindableBase
             {
                 _GedcomAdapter = new GedcomAdapter(_GedcomFilePath);
 
-                return _GedcomAdapter.IndividualsSorted
+                return _GedcomAdapter.GetSortedIndividuals()
                     .Select(person => new PersonPresenter(person))
                     .ToList();
             });

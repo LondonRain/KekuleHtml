@@ -33,6 +33,26 @@
     </PropertyGroup>
 
     <!--
+      Analyzer rules switched off for the whole solution. Sonar and Roslynator are not
+      part of the repository but used locally, Sonar via SonarAnalyzer.CSharp in
+      Directory.Build.local.props and Roslynator as a Visual Studio extension. The CA and
+      IDE rules come with the .NET SDK.
+        CA1826  use indexing instead of LINQ methods like Last()
+        CA1859  use concrete types, wrong for WPF callbacks that must return object
+        IDE0037 use inferred member names
+        S1066   merge nested if statements
+        S1075   no hardcoded absolute paths or URIs
+        S6444   pass a timeout to regular expressions
+        S6562   provide the DateTimeKind
+        S6608   index at Count-1 instead of Last()
+        RCS1123 add parentheses according to operator precedence
+        RCS1246 use element access instead of LINQ methods like Last()
+    -->
+    <PropertyGroup>
+        <NoWarn>$(NoWarn);CA1826;CA1859;IDE0037;S1066;S1075;S6444;S6562;S6608;RCS1123;RCS1246</NoWarn>
+    </PropertyGroup>
+
+    <!--
       Prevents local paths being written into the .pdb files.
     -->
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">

@@ -9,7 +9,7 @@ namespace KekuleHtml;
 /// <summary>
 /// Extension methods on different <see cref="GedcomRecord"/> objects.
 /// </summary>
-public static class GedcomRecordExtensions
+public static partial class GedcomRecordExtensions
 {
     #region GedcomIndividualRecord
 
@@ -110,11 +110,6 @@ public static class GedcomRecordExtensions
     #region GedcomDate
 
     /// <summary>
-    /// Year between 1000 and 2199.
-    /// </summary>
-    private static readonly Regex _YearRegex = new(@"\b(1\d{3}|20\d{2}|21\d{2})\b");
-
-    /// <summary>
     /// Extracts the start year from <paramref name="date"/>.
     /// </summary>
     public static bool TryGetYear1(this GedcomDate date, out int? year1)
@@ -155,7 +150,7 @@ public static class GedcomRecordExtensions
 
         if (!string.IsNullOrEmpty(text))
         {
-            MatchCollection matches = _YearRegex.Matches(text);
+            MatchCollection matches = YearRegex().Matches(text);
             if (matches.Count > 0)
             {
                 year = int.Parse(takeFirst ? matches[0].Value : matches[^1].Value);
@@ -171,6 +166,12 @@ public static class GedcomRecordExtensions
 
         return false;
     }
+
+    /// <summary>
+    /// Year between 1000 and 2199.
+    /// </summary>
+    [GeneratedRegex(@"\b(1\d{3}|20\d{2}|21\d{2})\b")]
+    private static partial Regex YearRegex();
 
     #endregion
 }

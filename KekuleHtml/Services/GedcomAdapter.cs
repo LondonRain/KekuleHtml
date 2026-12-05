@@ -14,11 +14,6 @@ public sealed class GedcomAdapter
     #region Variables
 
     /// <summary>
-    /// The parsed GEDCOM file.
-    /// </summary>
-    private readonly GedcomDatabase _Database;
-
-    /// <summary>
     /// All families of the file, by their XRef id.
     /// </summary>
     private readonly Dictionary<string, GedcomFamilyRecord> _Families;
@@ -39,12 +34,12 @@ public sealed class GedcomAdapter
     {
         var reader = GedcomRecordReader.CreateReader(fileName);
 
-        _Database = reader.Database;
-        _Families = _Database.Families.ToDictionary(f => f.XRefID);
-        _Individuals = _Database.Individuals.ToDictionary(i => i.XRefID);
+        var database = reader.Database;
+        _Families = database.Families.ToDictionary(f => f.XRefID);
+        _Individuals = database.Individuals.ToDictionary(i => i.XRefID);
 
         // skip locations with no name or no coordinates and those where the name is not unique.
-        Locations = _Database.Locations
+        Locations = database.Locations
             .Where(l => !string.IsNullOrWhiteSpace(l.Name) && MigrationCollector.HasCoordinate(l.Latitude, l.Longitude))
             .GroupBy(l => l.Name)
             .Where(g => g.Count() == 1)
@@ -79,18 +74,15 @@ public sealed class GedcomAdapter
     public IReadOnlyCollection<GedcomIndividualRecord> Individuals => _Individuals.Values;
 
     /// <summary>
-    /// The individuals which have a name, sorted by surname and then by full name, as offered for choosing the start person.
+    /// Returns the individuals which have a name, sorted by surname and then by full name, as offered for choosing the start person.
     /// </summary>
-    public IReadOnlyList<GedcomIndividualRecord> IndividualsSorted
+    public IReadOnlyList<GedcomIndividualRecord> GetSortedIndividuals()
     {
-        get
-        {
-            return Individuals
-                .Where(i => i.Names.Any())
-                .OrderBy(i => i.GetName().Surname)
-                .ThenBy(i => i.GetName().Name)
-                .ToList();
-        }
+        return Individuals
+            .Where(i => i.Names.Any())
+            .OrderBy(i => i.GetName().Surname)
+            .ThenBy(i => i.GetName().Name)
+            .ToList();
     }
 
     /// <summary>

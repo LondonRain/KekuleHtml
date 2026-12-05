@@ -90,16 +90,16 @@ public sealed class FamilyTree
     /// </summary>
     private static Generation CreateStatistics(IGrouping<int, Person> generationGroup)
     {
-        List<int>? birthYears = new();
-        List<int>? deathYears = new();
+        List<int>? birthYears = [];
+        List<int>? deathYears = [];
 
         int currentYear = DateTime.Today.Year;
         bool mightStillBeLiving = false;
 
-        foreach (var person in generationGroup)
+        foreach (var person in generationGroup.Select(p => p.GedcomRecord))
         {
-            if (person.GedcomRecord.Birth != null &&
-                person.GedcomRecord.Birth.Date.TryGetYear1(out var birthYear))
+            if (person.Birth != null &&
+                person.Birth.Date.TryGetYear1(out var birthYear))
             {
                 int birthYearValue = birthYear!.Value;
 
@@ -112,8 +112,8 @@ public sealed class FamilyTree
                 }
             }
 
-            if (person.GedcomRecord.Death != null &&
-                person.GedcomRecord.Death.Date.TryGetYear1(out var deathYear))
+            if (person.Death != null &&
+                person.Death.Date.TryGetYear1(out var deathYear))
             {
                 deathYears.Add(deathYear!.Value);
             }

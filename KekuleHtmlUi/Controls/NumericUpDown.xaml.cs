@@ -146,7 +146,13 @@ public partial class NumericUpDown : UserControl
     /// <summary>
     /// Whether <paramref name="text"/> consists of digits only, so no minus sign can be typed.
     /// </summary>
-    private static bool IsDigitsOnly(string text) => Regex.IsMatch(text, "^[0-9]+$");
+    private static bool IsDigitsOnly(string text) => DigitsOnlyRegex().IsMatch(text);
+
+    /// <summary>
+    /// One or more digits and nothing else.
+    /// </summary>
+    [GeneratedRegex("^[0-9]+$")]
+    private static partial Regex DigitsOnlyRegex();
 
     #endregion
 }

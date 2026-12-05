@@ -6,7 +6,7 @@
     <Configurations>Debug;Release;DebugEnglish</Configurations>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <NeutralResourcesLanguage>en</NeutralResourcesLanguage>
+    <NeutralLanguage>en</NeutralLanguage>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

@@ -16,7 +16,7 @@ public sealed class DateMonthVocabularyTests
         {
             var months = vocabulary.Entries.Select(entry => entry.Month).Distinct().Order().ToList();
 
-            CollectionAssert.AreEqual(Enumerable.Range(1, 12).ToList(), months, vocabulary.Name);
+            Assert.AreSequenceEqual(Enumerable.Range(1, 12).ToList(), months, vocabulary.Name);
         }
     }
 
@@ -30,7 +30,7 @@ public sealed class DateMonthVocabularyTests
             .Select(group => group.Key)
             .ToList();
 
-        Assert.AreEqual(0, conflicts.Count, string.Join(", ", conflicts));
+        Assert.IsEmpty(conflicts, string.Join(", ", conflicts));
     }
 
     [TestMethod]

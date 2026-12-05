@@ -36,7 +36,7 @@ public static class ReportGenerator
             var researchFocusCards = ResearchFocusBuilder.Build(familyTree, migrationPoints, KekuleConsts.TopListLength);
 
             // create HTML report
-            string fileName = "kekule.html";
+            const string fileName = "kekule.html";
             var outputPath = Path.Combine(Path.GetDirectoryName(gedcomPath)!, fileName);
             HtmlWriter.Write(outputPath, rootPerson, familyTree, migrationClusters, researchFocusCards);
 

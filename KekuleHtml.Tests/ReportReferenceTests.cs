@@ -223,8 +223,8 @@ public sealed partial class ReportReferenceTests
             .ToList();
 
         // map.js inserts the popup as html, so the name arrives escaped for that
-        Assert.IsTrue(
-            popups.Any(popup => popup!.StartsWith(HtmlHelper.Escape(AWKWARD_NAME) + "<br/>", StringComparison.Ordinal)),
+        Assert.Contains(
+            popup => popup!.StartsWith(HtmlHelper.Escape(AWKWARD_NAME) + "<br/>", StringComparison.Ordinal), popups,
             "The popup of the awkward place is missing or changed.");
     }
 

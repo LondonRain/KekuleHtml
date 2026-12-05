@@ -61,9 +61,9 @@ internal static class GedcomDateLocalizer
     /// numeric day.month.year, numeric month.year, year.
     /// </summary>
     private static readonly Regex _DateRegex = new(
-        @"^(?:" +
+        "^(?:" +
         @"(?<day>\d{1,2})\.?\s+(?<month>" + DateMonthVocabulary.CombinedPattern + @")\.?\s+(?<year>\d{3,4})" +
-        @"|(?<month>" + DateMonthVocabulary.CombinedPattern + @")\.?\s+(?<year>\d{3,4})" +
+        "|(?<month>" + DateMonthVocabulary.CombinedPattern + @")\.?\s+(?<year>\d{3,4})" +
         @"|(?<day>\d{1,2})\.(?<monthNumber>\d{1,2})\.(?<year>\d{3,4})" +
         @"|(?<monthNumber>\d{1,2})\.(?<year>\d{3,4})" +
         @"|(?<year>\d{3,4})" +

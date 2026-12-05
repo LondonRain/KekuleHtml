@@ -356,15 +356,15 @@ public static class HtmlWriter
 
         html.AppendLine("<div class=\"migrationLegend\">");
 
-        foreach (var branch in branches)
+        foreach (var (Colour, Surname) in branches)
         {
-            var name = GetColourName(branch.Colour);
+            var name = GetColourName(Colour);
             var dot = $"<span class=\"legendColor {name}\"></span>";
-            var surname = HtmlHelper.Escape(branch.Surname);
+            var surname = HtmlHelper.Escape(Surname);
 
             // a branch that can be switched becomes a button. the title also names a button whose grandparent is unknown,
             // which shows nothing but its colour dot.
-            if (shownColours.Contains(branch.Colour))
+            if (shownColours.Contains(Colour))
             {
                 html.AppendLine($"""
                     <button type="button" class="legendItem" data-colour="{name}" aria-pressed="true" title="{HtmlHelper.Escape(Resources.HtmlMapToggleBranches)}">
@@ -821,4 +821,4 @@ public static class HtmlWriter
     private static string GetColourName(MaryHillColour colour) => colour.ToString().ToLowerInvariant();
 
     #endregion
-}
+}

@@ -187,7 +187,7 @@ public sealed class GedcomDateLocalizerTests
 
             foreach (var text in new[] { german, english })
             {
-                StringAssert.Contains(text, "{0}", $"{key}: {text}");
+                Assert.Contains("{0}", text, $"{key}: {text}");
 
                 if (key is nameof(Resources.GedcomQualifierFromTo) or nameof(Resources.GedcomQualifierBetween))
                     Assert.IsLessThan(text.IndexOf("{1}", StringComparison.Ordinal), text.IndexOf("{0}", StringComparison.Ordinal), $"{key}: {text}");
