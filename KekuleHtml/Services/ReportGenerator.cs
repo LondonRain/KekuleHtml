@@ -1,0 +1,46 @@
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Tim
+using GeneGenie.Gedcom;
+
+namespace KekuleHtml;
+
+/// <summary>
+/// Creates the report from a loaded GEDCOM file, for the console program as well as for the UI.
+/// </summary>
+public static class ReportGenerator
+{
+    /// <summary>
+    /// Creates the report for the ancestors of <paramref name="rootPerson"/> up to <paramref name="maxGenerations"/> generations
+    /// and writes it as <c>kekule.html</c> into the folder of <paramref name="gedcomPath"/>. Runs on a background thread.
+    /// </summary>
+    /// <returns>The path of the written report.</returns>
+    public static Task<string> CreateAsync(GedcomIndividualRecord rootPerson, int maxGenerations, string gedcomPath, GedcomAdapter adapter)
+    {
+        return Task.Run(() =>
+        {
+            // creating gedcom reader
+            var kekuleListBuilder = new KekuleListBuilder(adapter);
+
+            // getting persons
+            var persons = kekuleListBuilder.GetPersons(rootPerson, maxGenerations);
+
+            // getting family tree
+            var familyTree = FamilyTree.CreateFamilyTree(persons);
+
+            // creating migration clusters
+            var migrationCollector = new MigrationCollector(adapter);
+            var migrationPoints = migrationCollector.GetMigrationPoints(familyTree);
+            var migrationClusters = MigrationCollector.BuildMigrationClusters(migrationPoints);
+
+            // creating research focus cards
+            var researchFocusCards = ResearchFocusBuilder.Build(familyTree, migrationPoints, KekuleConsts.TopListLength);
+
+            // create HTML report
+            string fileName = "kekule.html";
+            var outputPath = Path.Combine(Path.GetDirectoryName(gedcomPath)!, fileName);
+            HtmlWriter.Write(outputPath, rootPerson, familyTree, migrationClusters, researchFocusCards);
+
+            return outputPath;
+        });
+    }
+}

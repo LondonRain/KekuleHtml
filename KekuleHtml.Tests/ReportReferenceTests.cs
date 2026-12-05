@@ -156,7 +156,7 @@ public sealed partial class ReportReferenceTests
             // Anna is the only one who is not a spouse in any family.
             var rootPerson = adapter.Individuals.Single(i => !i.SpouseIn.Any());
 
-            var outputPath = await Program.CreateKekuleHtmlAsync(rootPerson, 10, gedcomPath, adapter);
+            var outputPath = await ReportGenerator.CreateAsync(rootPerson, 10, gedcomPath, adapter);
 
             _Html = await File.ReadAllTextAsync(outputPath, context.CancellationToken);
         }

@@ -225,7 +225,7 @@ public class MainPresenter : BindableBase
             IsBusy = true;
             SetStatus(Resources.StatusGeneratingHtml);
 
-            var outputPath = await Program.CreateKekuleHtmlAsync(person.Person, MaxGenerations, GedcomFilePath, _GedcomAdapter);
+            var outputPath = await ReportGenerator.CreateAsync(person.Person, MaxGenerations, GedcomFilePath, _GedcomAdapter);
 
             SetStatus(Resources.StatusHtmlGenerated(outputPath));
 
