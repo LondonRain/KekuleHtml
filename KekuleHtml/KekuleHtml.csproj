@@ -51,6 +51,20 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The texts both programs, the console and the UI, show alike. Public, unlike Resources. -->
+    <EmbeddedResource Update="Properties\CommonResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CommonResources.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>KekuleHtml</CustomToolNamespace>
+    </EmbeddedResource>
+    <Compile Update="Properties\CommonResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CommonResources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="Externals\GeneGenie.Gedcom-Licence.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

@@ -64,9 +64,20 @@ public sealed class GedcomAdapter
     }
 
     /// <summary>
-    /// Checks whether <paramref name="path"/> <see cref="HasGedcomExtension(string?)"/> and whether file exists.
+    /// Returns the message to show if <paramref name="path"/> is no file or has no supported GEDCOM extension, or <see langword="null"/> if neither is the case.
+    /// The first stage of the error handling of the console and the UI: the causes which can be named are named,
+    /// only what fails after that, while reading the file, is left to the general message.
     /// </summary>
-    public static bool IsValidPath([NotNullWhen(true)] string? path) => HasGedcomExtension(path) && Path.Exists(path);
+    public static string? GetPathError(string path)
+    {
+        if (!File.Exists(path))
+            return string.Format(CommonResources.ErrorFileNotFound, path);
+
+        if (!HasGedcomExtension(path))
+            return CommonResources.ErrorInvalidExtension;
+
+        return null;
+    }
 
     /// <summary>
     /// All individuals of the file, in no particular order.

@@ -30,11 +30,8 @@ public partial class App : Application
         CultureHelper.Apply(options.Language);
 #endif
 
-        string? gedcomFilePath = options.GedcomPath;
-        if (!GedcomAdapter.IsValidPath(gedcomFilePath))
-            gedcomFilePath = null;
-
-        var window = new MainWindow(gedcomFilePath, options.FilterNames, options.MaxGenerations);
+        // a path which is no GEDCOM file is not dropped here, the window shows why it cannot be loaded
+        var window = new MainWindow(options.GedcomPath, options.FilterNames, options.MaxGenerations);
         window.Show();
     }
 }
