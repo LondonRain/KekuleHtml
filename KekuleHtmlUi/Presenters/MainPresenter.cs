@@ -16,7 +16,7 @@ public class MainPresenter : BindableBase
     #region Variables
 
     /// <summary>
-    /// The most recently loaded GEDCOM file, <see langword="null"/> until one is loaded.
+    /// The most recently loaded GEDCOM file, <see langword="null"/> until one is loaded and again as soon as the path changes to a file which cannot be loaded.
     /// </summary>
     private GedcomAdapter? _GedcomAdapter;
 
@@ -27,12 +27,16 @@ public class MainPresenter : BindableBase
     private string _GedcomFilePath = string.Empty;
     /// <summary>
     /// File path of the GEDCOM file to path. Setting it will trigger <see cref="LoadGedcomFileAsync"/>.
+    /// A new path is ignored while <see cref="IsBusy"/>, like all other input: the file must not change under a load or a report in progress.
     /// </summary>
     public string GedcomFilePath
     {
         get => _GedcomFilePath;
         set
         {
+            if (IsBusy)
+                return;
+
             if (SetProperty(ref _GedcomFilePath, value))
             {
                 _ = LoadGedcomFileAsync();
@@ -148,18 +152,28 @@ public class MainPresenter : BindableBase
     /// </summary>
     private async Task LoadGedcomFileAsync()
     {
+        // --- Reset
+
+        // the adapter and the persons belong to the file loaded before. none of them may outlive a change of the path,
+        // whether the new file can be loaded or not, or the report of the old file would be written next to the new one.
+        _GedcomAdapter = null;
+        SelectedPerson = null;
+        Persons.Clear();
+
         // --- Checks
 
-        if (string.IsNullOrWhiteSpace(_GedcomFilePath))
+        var path = _GedcomFilePath;
+
+        if (string.IsNullOrWhiteSpace(path))
             return;
 
-        if (!File.Exists(_GedcomFilePath))
+        if (!File.Exists(path))
         {
-            SetStatus(Resources.StatusFileNotFound(_GedcomFilePath), isError: true);
+            SetStatus(Resources.StatusFileNotFound(path), isError: true);
             return;
         }
 
-        if (!GedcomAdapter.HasGedcomExtension(_GedcomFilePath))
+        if (!GedcomAdapter.HasGedcomExtension(path))
         {
             SetStatus(Resources.StatusInvalidExtension, isError: true);
             return;
@@ -170,16 +184,19 @@ public class MainPresenter : BindableBase
             IsBusy = true;
             SetStatus(Resources.StatusReadingFile);
 
-            var presenters = await Task.Run(() =>
+            // the adapter is handed back instead of being assigned on the background thread, so all the state changes here, on the UI thread.
+            var (adapter, presenters) = await Task.Run(() =>
             {
-                _GedcomAdapter = new GedcomAdapter(_GedcomFilePath);
+                var loaded = new GedcomAdapter(path);
 
-                return _GedcomAdapter.GetSortedIndividuals()
+                var loadedPresenters = loaded.GetSortedIndividuals()
                     .Select(person => new PersonPresenter(person))
                     .ToList();
+
+                return (loaded, loadedPresenters);
             });
 
-            Persons.Clear();
+            _GedcomAdapter = adapter;
 
             foreach (var presenter in presenters)
             {
