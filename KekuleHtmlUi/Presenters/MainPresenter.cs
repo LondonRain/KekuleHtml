@@ -167,18 +167,15 @@ public class MainPresenter : BindableBase
         if (string.IsNullOrWhiteSpace(path))
             return;
 
-        if (!File.Exists(path))
+        // first stage of the error handling: a file which does not exist or is no GEDCOM file is named as such
+        var pathError = GedcomAdapter.GetPathError(path);
+        if (pathError is not null)
         {
-            SetStatus(Resources.StatusFileNotFound(path), isError: true);
+            SetStatus(pathError, isError: true);
             return;
         }
 
-        if (!GedcomAdapter.HasGedcomExtension(path))
-        {
-            SetStatus(Resources.StatusInvalidExtension, isError: true);
-            return;
-        }
-
+        // second stage: whatever fails while reading, see the catch
         try
         {
             IsBusy = true;
@@ -216,11 +213,11 @@ public class MainPresenter : BindableBase
                 Text = null;
             }
 
-            SetStatus(Resources.StatusPersonsFound(Persons.Count));
+            SetStatus(string.Format(Resources.StatusPersonsFound, Persons.Count));
         }
         catch (Exception ex)
         {
-            SetErrorStatus(ex, Resources.StatusReadError);
+            SetErrorStatus(ex, CommonResources.ErrorReadingGedcom);
         }
         finally
         {
@@ -244,7 +241,7 @@ public class MainPresenter : BindableBase
 
             var outputPath = await ReportGenerator.CreateAsync(person.Person, MaxGenerations, GedcomFilePath, _GedcomAdapter);
 
-            SetStatus(Resources.StatusHtmlGenerated(outputPath));
+            SetStatus(string.Format(Resources.StatusHtmlGenerated, outputPath));
 
             if (OpenFileAfterGeneration && File.Exists(outputPath))
             {
@@ -253,7 +250,7 @@ public class MainPresenter : BindableBase
         }
         catch (Exception ex)
         {
-            SetErrorStatus(ex, Resources.StatusGenerateError);
+            SetErrorStatus(ex, CommonResources.ErrorGeneratingReport);
         }
         finally
         {

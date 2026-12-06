@@ -44,7 +44,7 @@ public partial class AboutWindow : Window
     {
         InitializeComponent();
 
-        VersionText.Text = KekuleHtmlUi.Resources.AboutVersionLabel(AppOptions.Version);
+        VersionText.Text = string.Format(KekuleHtmlUi.Resources.AboutVersionLabel, AppOptions.Version);
 
         LicenseLink.NavigateUri = new Uri(LicenseUrl);
         ThirdPartyLink.NavigateUri = new Uri(ThirdPartyUrl);

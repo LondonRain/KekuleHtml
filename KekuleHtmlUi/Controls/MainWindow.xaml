@@ -44,7 +44,9 @@
 
             <MenuItem DockPanel.Dock="Right"
                       Header="{x:Static local:Resources.MenuHelpHeader}">
-                <MenuItem Header="{x:Static local:Resources.MenuAbout}"
+                <!-- Reuses the title of the window, the dots which mark an entry that opens a dialog are added here -->
+                <MenuItem Header="{x:Static local:Resources.AboutWindowTitle}"
+                          HeaderStringFormat="{}{0} ..."
                           Click="AboutMenuItem_Click">
                     <MenuItem.Icon>
                         <Image Source="pack://application:,,,/Resources/KekuleHtmlIcon.ico"

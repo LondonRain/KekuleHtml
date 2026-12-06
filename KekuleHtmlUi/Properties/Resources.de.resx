@@ -150,29 +150,17 @@
   <data name="OpenFileDialogFilter" xml:space="preserve">
     <value>GEDCOM-Dateien (*.ged;*.gedcom)|*.ged;*.gedcom|Alle Dateien (*.*)|*.*</value>
   </data>
-  <data name="StatusFileNotFound" xml:space="preserve">
-    <value>Datei nicht gefunden: {0}</value>
-  </data>
-  <data name="StatusInvalidExtension" xml:space="preserve">
-    <value>Bitte eine GEDCOM-Datei (.ged / .gedcom) auswählen.</value>
-  </data>
   <data name="StatusReadingFile" xml:space="preserve">
     <value>Lese GEDCOM-Datei ...</value>
   </data>
   <data name="StatusPersonsFound" xml:space="preserve">
     <value>{0} Personen gefunden.</value>
   </data>
-  <data name="StatusReadError" xml:space="preserve">
-    <value>Fehler beim Einlesen der GEDCOM-Datei: {0}</value>
-  </data>
   <data name="StatusGeneratingHtml" xml:space="preserve">
     <value>Erzeuge HTML-Datei ...</value>
   </data>
   <data name="StatusHtmlGenerated" xml:space="preserve">
     <value>HTML-Datei erzeugt: {0}</value>
-  </data>
-  <data name="StatusGenerateError" xml:space="preserve">
-    <value>Fehler beim Erzeugen der HTML-Datei: {0}</value>
   </data>
   <data name="Output" xml:space="preserve">
     <value>Ausgabe</value>
