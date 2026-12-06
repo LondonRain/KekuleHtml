@@ -39,7 +39,7 @@ public sealed class FamilyTree
     }
 
     /// <summary>
-    /// The earliest year of birth of all generations, 0 if nobody has one.
+    /// The year the timeline starts, the earliest year of birth of all generations, 0 if nobody has one.
     /// </summary>
     public int MinYear
     {
@@ -53,14 +53,15 @@ public sealed class FamilyTree
     }
 
     /// <summary>
-    /// The latest year of death of all generations, 0 if nobody has one.
+    /// The year the timeline ends, the latest <see cref="Generation.EndYear"/> of all generations, 0 if there is none.
+    /// Every bar of the timeline lies between <see cref="MinYear"/> and this year.
     /// </summary>
     public int MaxYear
     {
         get
         {
-            return Generations.Where(s => s.DeathMaxYear.HasValue)
-                .Select(s => s.DeathMaxYear!.Value)
+            return Generations.Where(s => s.EndYear.HasValue)
+                .Select(s => s.EndYear!.Value)
                 .DefaultIfEmpty()
                 .Max();
         }
@@ -130,6 +131,15 @@ public sealed class FamilyTree
         birthYears = birthYears.Count > 0 ? birthYears.Order().ToList() : null;
         deathYears = deathYears.Count > 0 ? deathYears.Order().ToList() : null;
 
+        // where the bar in the timeline ends. it starts with the first birth, so without one there is no bar and no end.
+        int? endYear = null;
+
+        if (birthYears != null)
+        {
+            // someone might still be alive: draw the bar up to today. older generations without a death year end with their last birth.
+            endYear = mightStillBeLiving ? currentYear : deathYears?.Max() ?? birthYears.Max();
+        }
+
         return new Generation
         {
             GenerationNumber = generationGroup.Key,
@@ -145,7 +155,8 @@ public sealed class FamilyTree
             DeathAverageYear = deathYears != null ? (int)Math.Round(deathYears.Average()) : null,
             DeathMedianYear = deathYears != null ? CalculateMedian(deathYears) : null,
 
-            MightStillBeLiving = mightStillBeLiving
+            MightStillBeLiving = mightStillBeLiving,
+            EndYear = endYear
         };
 
         static int CalculateMedian(List<int> years)

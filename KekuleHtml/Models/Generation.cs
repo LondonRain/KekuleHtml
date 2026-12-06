@@ -109,5 +109,12 @@ public sealed class Generation
     /// </remarks>
     public bool MightStillBeLiving { get; init; }
 
+    /// <summary>
+    /// The year the bar of the generation ends in the timeline: the current year if the generation <see cref="MightStillBeLiving"/>,
+    /// otherwise the latest year of death, or the latest year of birth if nobody has a year of death.
+    /// <see langword="null"/> if nobody has a year of birth, as the generation has no bar then.
+    /// </summary>
+    public int? EndYear { get; init; }
+
     #endregion
 }

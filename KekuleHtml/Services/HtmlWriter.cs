@@ -204,6 +204,9 @@ public static class HtmlWriter
         const int topMargin = 20;
         const int rowHeight = 26;
 
+        // the narrowest a bar is drawn, so a generation which starts and ends in the same year stays visible
+        const int minBarWidth = 4;
+
         const int chartWidth = 1200;
 
         var chartHeight = topMargin + ((maxGeneration + 1) * rowHeight) + 40;
@@ -260,30 +263,16 @@ public static class HtmlWriter
             </text>
             """);
 
-            // outer bar: whole generation
-
-            int? logicalMaxYear = generation.DeathMaxYear;
-            int currentYear = DateTime.Today.Year;
-
-            if (generation.MightStillBeLiving)
-            {
-                // draw bar up to today if someone might still be alive
-                logicalMaxYear = currentYear;
-            }
-            else if (!logicalMaxYear.HasValue)
-            {
-                // for older generations that miss a death year, use last birth year for it
-                logicalMaxYear = generation.BirthMaxYear;
-            }
+            // outer bar: whole generation, from the first birth to its end year, which the scale of the chart includes
 
             // the link around the bars exists only if there is an outer bar: a generation without a birth year has none
             var hasLink = false;
 
-            if (generation.BirthMinYear.HasValue && logicalMaxYear.HasValue)
+            if (generation.BirthMinYear.HasValue && generation.EndYear.HasValue)
             {
                 var x1 = Scale(generation.BirthMinYear.Value);
 
-                var x2 = Scale(logicalMaxYear.Value);
+                var x2 = Scale(generation.EndYear.Value);
 
                 html.AppendLine($"<a href=\"#gen{generation.GenerationNumber}\">");
                 hasLink = true;
@@ -293,9 +282,9 @@ public static class HtmlWriter
                     class="generationBar"
                     x="{x1:F0}"
                     y="{y}"
-                    width="{Math.Max(1, x2 - x1):F0}"
+                    width="{Math.Max(minBarWidth, x2 - x1):F0}"
                     height="12">
-                    <title>{generation.Description}&#10;{string.Format(Resources.HtmlTimelinePeriod, generation.BirthMinYear, logicalMaxYear)}</title>
+                    <title>{generation.Description}&#10;{string.Format(Resources.HtmlTimelinePeriod, generation.BirthMinYear, generation.EndYear)}</title>
                 </rect>
                 """);
             }
@@ -312,7 +301,7 @@ public static class HtmlWriter
                     class="medianBar"
                     x="{medianX1:F0}"
                     y="{y}"
-                    width="{Math.Max(1, medianX2 - medianX1):F0}"
+                    width="{Math.Max(minBarWidth, medianX2 - medianX1):F0}"
                     height="12">
                     <title>{generation.Description}&#10;{Resources.HtmlTimelineMedianLifespan}&#10;{generation.BirthMedianYear}-{generation.DeathMedianYear}</title>
                 </rect>
@@ -810,10 +799,10 @@ public static class HtmlWriter
     }
 
     /// <summary>
-    /// A timeline can only be drawn with at least one generation and a known year range.
+    /// A timeline needs a span of years to draw: with no year at all, or with only one, there is nothing to show.
     /// The table of contents uses the same check so it never links to a section that was skipped.
     /// </summary>
-    private static bool HasTimeline(FamilyTree familyTree) => familyTree.Generations.Count != 0 && familyTree.MinYear != 0 && familyTree.MaxYear != 0;
+    private static bool HasTimeline(FamilyTree familyTree) => familyTree.MaxYear > familyTree.MinYear;
 
     /// <summary>
     /// The lowercase name of a colour, as used for the CSS classes and the map layers (e.g. <c>blue</c>).
