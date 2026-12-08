@@ -27,4 +27,22 @@ public static class ExceptionHelper
 
         return sb.ToString();
     }
+
+    /// <summary>
+    /// Builds a single line from the messages of <paramref name="ex"/> and all its inner exceptions, without the stack traces.
+    /// A single line, so that a text block which is too small for it ends with an ellipsis instead of cutting off a whole line without a hint.
+    /// </summary>
+    public static string GetShortMessageText(Exception ex)
+    {
+        var messages = new List<string>();
+
+        Exception? current = ex;
+        while (current != null)
+        {
+            messages.Add(current.Message.ReplaceLineEndings(" "));
+            current = current.InnerException;
+        }
+
+        return string.Join(' ', messages);
+    }
 }

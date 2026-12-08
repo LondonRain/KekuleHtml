@@ -530,7 +530,7 @@ public static class HtmlWriter
         // The rear sheet is an open path rather than a second filled rectangle: nothing has to be covered up,
         // which keeps the icon correct on any background. currentColor lets hover and success colour it.
         WriteSectionHeading(html, "h2", Resources.HtmlHeadingResearchFocus, $"""
-        <button type="button" id="focusCopyButton" class="iconButton"><span class="iconLabel">{Resources.HtmlFocusCopy}</span>
+        <button type="button" id="focusCopyButton" class="iconButton"><span class="iconLabel">{CommonResources.CopyButton}</span>
         {AssetHelper.Read("copy-icon.svg")}
         {AssetHelper.Read("copy-done-icon.svg")}
         </button>

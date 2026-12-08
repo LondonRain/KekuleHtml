@@ -4,6 +4,7 @@ using KekuleHtml;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 
 namespace KekuleHtmlUi;
 
@@ -143,6 +144,17 @@ public class MainPresenter : BindableBase
         private set => SetProperty(ref _HasError, value);
     }
 
+    private string? _ErrorDetails;
+    /// <summary>
+    /// Everything about the exception behind <see cref="StatusText"/>, to be copied to the clipboard.
+    /// <see langword="null"/> if there is none, and the copy button is only shown while it is set.
+    /// </summary>
+    public string? ErrorDetails
+    {
+        get => _ErrorDetails;
+        private set => SetProperty(ref _ErrorDetails, value);
+    }
+
     #endregion
 
     #region Methods
@@ -265,15 +277,19 @@ public class MainPresenter : BindableBase
     {
         StatusText = message;
         HasError = isError;
+        ErrorDetails = null;
     }
 
     /// <summary>
-    /// Shows <paramref name="message"/> as an error in the status line, with the messages and stack traces of <paramref name="ex"/> filled into its placeholder.
+    /// Shows <paramref name="message"/> as an error in the status line, with the messages of <paramref name="ex"/> filled into its placeholder.
+    /// The stack traces go into <see cref="ErrorDetails"/> only, headed by the versions of this program and of Windows.
     /// </summary>
     private void SetErrorStatus(Exception ex, string message)
     {
-        StatusText = string.Format(message, KekuleHtml.ExceptionHelper.GetMessageText(ex));
+        StatusText = string.Format(message, KekuleHtml.ExceptionHelper.GetShortMessageText(ex));
         HasError = true;
+        ErrorDetails = $"KekuleHtml {AppOptions.Version}, {RuntimeInformation.OSDescription}{Environment.NewLine}"
+            + string.Format(message, KekuleHtml.ExceptionHelper.GetMessageText(ex));
     }
 
     #endregion

@@ -92,8 +92,8 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
@@ -180,16 +180,44 @@
                                              Value="{Binding MaxGenerations}" />
             </StackPanel>
 
-            <!-- Output -->
-            <StackPanel Grid.Row="3">
+            <!-- Output, at the bottom of the free row: the status text may use all the space which is left, but never more -->
+            <DockPanel Grid.Row="3"
+                       VerticalAlignment="Bottom">
 
-                <!--Output header-->
-                <TextBlock Text="{x:Static local:Resources.Output}"
-                           FontWeight="Bold" />
+                <!-- Output header and copy button -->
+                <DockPanel DockPanel.Dock="Top">
 
-                <!-- Status text -->
+                    <!-- Copies the details of an error, only there while there are any -->
+                    <Button x:Name="CopyErrorButton"
+                            DockPanel.Dock="Right"
+                            Padding="6,0"
+                            Content="{x:Static kekuleHtml:CommonResources.CopyButton}"
+                            Click="CopyErrorButton_Click">
+
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ErrorDetails}"
+                                                 Value="{x:Null}">
+                                        <Setter Property="Visibility"
+                                                Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+
+                    </Button>
+
+                    <!--Output header-->
+                    <TextBlock VerticalAlignment="Bottom"
+                               Text="{x:Static local:Resources.Output}"
+                               FontWeight="Bold" />
+                </DockPanel>
+
+                <!-- Status text, ends with an ellipsis if it does not fit. A larger window shows more of it. -->
                 <TextBlock Margin="0 6 0 0"
                            TextWrapping="Wrap"
+                           TextTrimming="CharacterEllipsis"
                            Text="{Binding StatusText}">
 
                     <!-- Error style -->
@@ -208,7 +236,7 @@
                     </TextBlock.Style>
 
                 </TextBlock>
-            </StackPanel>
+            </DockPanel>
 
             <!-- Options and action -->
             <Grid Grid.Row="4"

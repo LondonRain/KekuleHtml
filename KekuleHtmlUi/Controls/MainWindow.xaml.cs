@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Tim
 using KekuleHtml;
 using Microsoft.Win32;
+using System.Runtime.InteropServices;
 using System.Windows;
 
 namespace KekuleHtmlUi;
@@ -72,6 +73,30 @@ public partial class MainWindow : Window
     private async void OkButton_Click(object sender, RoutedEventArgs e)
     {
         await _Presenter.GenerateHtmlAsync();
+    }
+
+    /// <summary>
+    /// Copies the details of the error to the clipboard and shows a check mark on the button for a second.
+    /// </summary>
+    private async void CopyErrorButton_Click(object sender, RoutedEventArgs e)
+    {
+        var details = _Presenter.ErrorDetails;
+        if (details is null)
+            return;
+
+        try
+        {
+            Clipboard.SetText(details);
+        }
+        catch (ExternalException)
+        {
+            // another program holds the clipboard. a failure stays silent on purpose: nothing was copied, and nothing is reported
+            return;
+        }
+
+        CopyErrorButton.Content = $"{CommonResources.CopyButton} ✓";
+        await Task.Delay(TimeSpan.FromSeconds(1));
+        CopyErrorButton.Content = CommonResources.CopyButton;
     }
 
     #endregion

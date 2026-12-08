@@ -117,19 +117,23 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="CopyButton" xml:space="preserve">
+    <value>Copy</value>
+    <comment>Label of the buttons copying to the clipboard: the research focus of the report as plain text, and the details of an error in the window.</comment>
+  </data>
   <data name="ErrorFileNotFound" xml:space="preserve">
     <value>File not found: {0}</value>
     <comment>{0} = path of the file.</comment>
   </data>
   <data name="ErrorGeneratingReport" xml:space="preserve">
     <value>Error generating the HTML file: {0}</value>
-    <comment>{0} = the messages and stack traces of the exception, see ExceptionHelper.GetMessageText.</comment>
+    <comment>{0} = the messages of the exception, with or without the stack traces, see ExceptionHelper.</comment>
   </data>
   <data name="ErrorInvalidExtension" xml:space="preserve">
     <value>Please select a GEDCOM file (.ged / .gedcom).</value>
   </data>
   <data name="ErrorReadingGedcom" xml:space="preserve">
     <value>Error reading the GEDCOM file: {0}</value>
-    <comment>{0} = the messages and stack traces of the exception, see ExceptionHelper.GetMessageText.</comment>
+    <comment>{0} = the messages of the exception, with or without the stack traces, see ExceptionHelper.</comment>
   </data>
 </root>

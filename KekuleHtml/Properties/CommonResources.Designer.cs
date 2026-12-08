@@ -61,6 +61,15 @@ namespace KekuleHtml {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Copy.
+        /// </summary>
+        public static string CopyButton {
+            get {
+                return ResourceManager.GetString("CopyButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to File not found: {0}.
         /// </summary>
         public static string ErrorFileNotFound {
