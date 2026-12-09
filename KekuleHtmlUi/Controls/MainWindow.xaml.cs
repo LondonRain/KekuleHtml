@@ -116,12 +116,18 @@ public partial class MainWindow : Window
 
     #region Drag & drop
 
+    // Files are taken on the way down (preview events), before any control sees them. A TextBox, which is also inside
+    // the person filter and the generations field, marks every drag event as handled and refuses anything but text.
+
     /// <summary>
-    /// Enable overlay.
+    /// Enable overlay for files, leave everything else to the controls.
     /// </summary>
-    private void Window_DragEnter(object sender, DragEventArgs e)
+    private void Window_PreviewDragEnter(object sender, DragEventArgs e)
     {
-        if (!_Presenter.IsBusy && e.Data.GetDataPresent(DataFormats.FileDrop))
+        if (!e.Data.GetDataPresent(DataFormats.FileDrop))
+            return;
+
+        if (!_Presenter.IsBusy)
         {
             e.Effects = DragDropEffects.Copy;
             DropOverlay.Visibility = Visibility.Visible;
@@ -131,6 +137,16 @@ public partial class MainWindow : Window
             e.Effects = DragDropEffects.None;
         }
 
+        e.Handled = true;
+    }
+
+    /// <summary>
+    /// Refuse what is no file and was not taken by a control (e.g. a text box takes dropped text).
+    /// Without this, WPF would allow moving it, and the source would delete it on drop.
+    /// </summary>
+    private void Window_DragEnter(object sender, DragEventArgs e)
+    {
+        e.Effects = DragDropEffects.None;
         e.Handled = true;
     }
 
@@ -151,6 +167,9 @@ public partial class MainWindow : Window
 
         if (e.Data.GetDataPresent(DataFormats.FileDrop))
         {
+            // keeps a text box from getting the drop as well, it would try to paste it
+            e.Handled = true;
+
             var files = (string[])e.Data.GetData(DataFormats.FileDrop);
             var gedcomFile = files.FirstOrDefault(GedcomAdapter.HasGedcomExtension);
 

@@ -14,10 +14,12 @@
         MinWidth="550"
         WindowStartupLocation="CenterScreen"
         AllowDrop="True"
+        PreviewDragEnter="Window_PreviewDragEnter"
+        PreviewDragOver="Window_PreviewDragEnter"
+        PreviewDragLeave="Window_DragLeave"
+        PreviewDrop="Window_Drop"
         DragEnter="Window_DragEnter"
         DragOver="Window_DragEnter"
-        DragLeave="Window_DragLeave"
-        Drop="Window_Drop"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=local:MainPresenter, IsDesignTimeCreatable=False}">
 
