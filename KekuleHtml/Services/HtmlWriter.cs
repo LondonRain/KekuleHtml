@@ -56,13 +56,17 @@ public static class HtmlWriter
     /// <summary>
     /// Writes the whole report for <paramref name="rootPerson"/> into the html file <paramref name="fileName"/>.
     /// Sections without data, the timeline, the map or the research focus, are left out together with their entries in the table of contents.
+    /// Map and research focus are written a second time with the births only, <paramref name="birthClusters"/> and <paramref name="birthFocusCards"/>,
+    /// for the switch which restricts them to the birthplaces.
     /// </summary>
     public static void Write(
         string fileName,
         GedcomIndividualRecord rootPerson,
         FamilyTree familyTree,
         IEnumerable<MigrationCluster> migrationClusters,
-        IEnumerable<ResearchFocusCard> researchFocusCards)
+        IEnumerable<MigrationCluster> birthClusters,
+        IEnumerable<ResearchFocusCard> researchFocusCards,
+        IEnumerable<ResearchFocusCard> birthFocusCards)
     {
         var html = new StringBuilder();
 
@@ -99,9 +103,9 @@ public static class HtmlWriter
 
         WriteTimelineSvg(html, familyTree);
 
-        WriteMigrationMap(html, familyTree, migrationClusters);
+        WriteMigrationMap(html, familyTree, migrationClusters, birthClusters);
 
-        WriteResearchFocus(html, researchFocusCards);
+        WriteResearchFocus(html, researchFocusCards, birthFocusCards);
 
         // all generations in one wrapper, so the whole list can be printed at once. it has no entry in the table of contents.
         html.AppendLine("<section id=\"ancestorList\">");
@@ -161,6 +165,17 @@ public static class HtmlWriter
 
         html.AppendLine("</div>");
     }
+
+    /// <summary>
+    /// Gets the switch which restricts a section to the birthplaces: a checkbox which the stylesheet draws as a switch.
+    /// It is off whenever the page is opened, <c>autocomplete</c> keeps a browser from restoring it on reload.
+    /// </summary>
+    private static string BuildBirthplaceSwitch(string id) => $"""
+        <label class="birthSwitch">
+            <input type="checkbox" role="switch" id="{id}" autocomplete="off">
+            {HtmlHelper.Escape(Resources.HtmlBirthplacesOnly)}
+        </label>
+        """;
 
     /// <summary>
     /// Writes the table of contents: the sections that are rendered, then one entry per generation.
@@ -318,9 +333,9 @@ public static class HtmlWriter
 
     /// <summary>
     /// Writes the migration map: the legend with a button per line, the container of the Leaflet map and its data as json for <c>map.js</c>.
-    /// Skipped if there are no <paramref name="migrationClusters"/>.
+    /// Skipped if there are no <paramref name="migrationClusters"/>. The switch for the births only appears if there are <paramref name="birthClusters"/>.
     /// </summary>
-    private static void WriteMigrationMap(StringBuilder html, FamilyTree familyTree, IEnumerable<MigrationCluster> migrationClusters)
+    private static void WriteMigrationMap(StringBuilder html, FamilyTree familyTree, IEnumerable<MigrationCluster> migrationClusters, IEnumerable<MigrationCluster> birthClusters)
     {
         if (!migrationClusters.Any())
             return;
@@ -373,6 +388,10 @@ public static class HtmlWriter
             }
         }
 
+        // without a single birth on the map there is nothing to switch to
+        if (birthClusters.Any())
+            html.AppendLine(BuildBirthplaceSwitch("mapBirthSwitch"));
+
         html.AppendLine("</div>");
 
         // --- Map
@@ -397,10 +416,37 @@ public static class HtmlWriter
             })
             .ToList();
 
+        // everything the map shows, read by map.js. the browser does not run this element, and the serializer escapes
+        // every character which could end it early, so no name from the gedcom file can break out of it.
+        var data = new
+        {
+            toggleTitle = Resources.HtmlMapToggleBranches,
+            branches = branchData,
+            clusters = BuildClusterData(migrationClusters),
+
+            // the entry of the births only in the layer control. leaflet inserts its label as html like those of the branches.
+            birthLabel = $"<span class=\"birthEntry\">{HtmlHelper.Escape(Resources.HtmlBirthplacesOnly)}</span>",
+            birthClusters = BuildClusterData(birthClusters)
+        };
+
+        html.AppendLine("<script type=\"application/json\" id=\"migrationData\">");
+        html.AppendLine(JsonSerializer.Serialize(data, _JsonOptions));
+        html.AppendLine("</script>");
+
+        WriteScript(html, AssetHelper.Read("map.js"));
+        html.AppendLine("</section>");
+    }
+
+    /// <summary>
+    /// Gets what <c>map.js</c> needs to draw the circles of <paramref name="clusters"/>, the biggest first. Opacity and offset are
+    /// relative to these clusters only, so all events and the births only are each drawn like a map of their own.
+    /// </summary>
+    private static List<object> BuildClusterData(IEnumerable<MigrationCluster> clusters)
+    {
         var clusterData = new List<object>();
 
         // draw the small circles on top
-        foreach (var cluster in migrationClusters.OrderByDescending(c => c.Count))
+        foreach (var cluster in clusters.OrderByDescending(c => c.Count))
         {
             var opacity = GetOpacity(cluster);
 
@@ -415,9 +461,9 @@ public static class HtmlWriter
 
             // slightly offset overlaying points (only when needed)
             const double offset = 0.002;
-            if (migrationClusters.Any(c => c != cluster &&
-                                           Math.Abs(c.Latitude - cluster.Latitude) <= offset &&
-                                           Math.Abs(c.Longitude - cluster.Longitude) <= offset))
+            if (clusters.Any(c => c != cluster &&
+                                  Math.Abs(c.Latitude - cluster.Latitude) <= offset &&
+                                  Math.Abs(c.Longitude - cluster.Longitude) <= offset))
             {
                 switch (cluster.MaryHillColour)
                 {
@@ -438,7 +484,7 @@ public static class HtmlWriter
                 }
             }
 
-            // the popup is read twice: the json below carries it into the script, then map.js inserts it as html.
+            // the popup is read twice: the json carries it into the script, then map.js inserts it as html.
             // place and person names come straight from the gedcom file, so they are escaped for that second step here,
             // and in DescriptionHtml. quotes or line breaks in them are left to the json.
             var popup = string.Concat(
@@ -462,21 +508,7 @@ public static class HtmlWriter
             });
         }
 
-        // everything the map shows, read by map.js. the browser does not run this element, and the serializer escapes
-        // every character which could end it early, so no name from the gedcom file can break out of it.
-        var data = new
-        {
-            toggleTitle = Resources.HtmlMapToggleBranches,
-            branches = branchData,
-            clusters = clusterData
-        };
-
-        html.AppendLine("<script type=\"application/json\" id=\"migrationData\">");
-        html.AppendLine(JsonSerializer.Serialize(data, _JsonOptions));
-        html.AppendLine("</script>");
-
-        WriteScript(html, AssetHelper.Read("map.js"));
-        html.AppendLine("</section>");
+        return clusterData;
 
         double GetOpacity(MigrationCluster cluster)
         {
@@ -486,8 +518,8 @@ public static class HtmlWriter
             const double scalableOpacity = maxOpacity - minOpacity;
 
             // calculate colour fade per Mary-Hill colour
-            var minYear = migrationClusters.Where(c => c.MaryHillColour == cluster.MaryHillColour).Min(c => c.MinYear);
-            var maxYear = migrationClusters.Where(c => c.MaryHillColour == cluster.MaryHillColour).Max(c => c.MinYear);
+            var minYear = clusters.Where(c => c.MaryHillColour == cluster.MaryHillColour).Min(c => c.MinYear);
+            var maxYear = clusters.Where(c => c.MaryHillColour == cluster.MaryHillColour).Max(c => c.MinYear);
             int yearRange = maxYear - minYear;
 
             if (minYear == maxYear)
@@ -505,16 +537,22 @@ public static class HtmlWriter
 
     /// <summary>
     /// Writes the research focus: the totals, a card per line with its top places and surnames, and the plain-text copy for the clipboard.
-    /// Skipped if there are no <paramref name="cards"/>.
+    /// Skipped if there are no <paramref name="cards"/>. If <paramref name="birthCards"/> have any place, totals, cards and copy
+    /// follow a second time for the births only, together with the switch between the two.
     /// </summary>
-    private static void WriteResearchFocus(StringBuilder html, IEnumerable<ResearchFocusCard> cards)
+    private static void WriteResearchFocus(StringBuilder html, IEnumerable<ResearchFocusCard> cards, IEnumerable<ResearchFocusCard> birthCards)
     {
         if (!cards.Any())
             return;
 
+        // without a single place of birth there is nothing to switch to
+        var hasBirthplaces = birthCards.Any(c => c.PlaceCount > 0);
+
         // Size the (shared) name column to the longest place/surname label so it fits without truncation on wide cards
         // On narrow ones the bar's minmax minimum wins and the name truncates.
+        // a place may rank among the births only, so both sets of cards count
         var maxLabelLength = cards
+            .Concat(birthCards)
             .SelectMany(c => c.TopPlaces.Concat(c.TopSurnames))
             .Select(i => i.Label.Length)
             .DefaultIfEmpty(0)
@@ -536,11 +574,11 @@ public static class HtmlWriter
         </button>
         """);
 
-        // the plain-text twin of this section, kept off-screen and handed to the clipboard on click
-        html.AppendLine(
-            "<textarea id=\"focusCopySource\" class=\"copySource\" readonly tabindex=\"-1\" aria-hidden=\"true\">" +
-            HtmlHelper.Escape(BuildResearchFocusText(cards)) +
-            "</textarea>");
+        // the plain-text twin of this section, kept off-screen and handed to the clipboard on click. the births only have one of their own.
+        WriteCopySource(html, "focusCopySource", BuildResearchFocusText(cards));
+
+        if (hasBirthplaces)
+            WriteCopySource(html, "focusCopyBirthSource", BuildResearchFocusText(birthCards, Resources.HtmlBirthplacesOnly));
 
         // --- Totals
 
@@ -550,16 +588,50 @@ public static class HtmlWriter
         {
             html.AppendLine("<div class=\"focusTotal\">");
             html.AppendLine($"<span class=\"focusTotalLabel\">{Resources.HtmlFocusTotal}</span>");
-            html.AppendLine(GetTotals(total));
+            html.AppendLine($"<span class=\"focusValues allEvents\">{GetTotals(total)}</span>");
+
+            if (hasBirthplaces)
+            {
+                html.AppendLine($"<span class=\"focusValues birthsOnly\">{GetTotals(birthCards.Single(c => c.IsTotal))}</span>");
+                html.AppendLine(BuildBirthplaceSwitch("focusBirthSwitch"));
+            }
+
             html.AppendLine("</div>");
         }
 
         // --- 4 Cards
 
-        // two cards per line
-        html.AppendLine("<div class=\"focusGrid\">");
+        // the stylesheet shows one of the two, see the part about the research focus
+        WriteGrid(html, cards, "allEvents");
 
-        foreach (var card in cards.Where(c => !c.IsTotal))
+        if (hasBirthplaces)
+            WriteGrid(html, birthCards, "birthsOnly");
+
+        html.AppendLine("</section>");
+
+        // own script block: the one above belongs to the map and is written before this section
+        WriteScript(html, AssetHelper.Read("copy.js"));
+
+        static void WriteCopySource(StringBuilder html, string id, string text)
+        {
+            html.AppendLine(
+                $"<textarea id=\"{id}\" class=\"copySource\" readonly tabindex=\"-1\" aria-hidden=\"true\">" +
+                HtmlHelper.Escape(text) +
+                "</textarea>");
+        }
+
+        // two cards per line
+        static void WriteGrid(StringBuilder html, IEnumerable<ResearchFocusCard> cards, string cssClass)
+        {
+            html.AppendLine($"<div class=\"focusGrid {cssClass}\">");
+
+            foreach (var card in cards.Where(c => !c.IsTotal))
+                WriteCard(html, card);
+
+            html.AppendLine("</div>");
+        }
+
+        static void WriteCard(StringBuilder html, ResearchFocusCard card)
         {
             var colour = card.Colour!.Value.ToHex();
 
@@ -585,12 +657,6 @@ public static class HtmlWriter
             html.AppendLine("</div>");
             html.AppendLine("</div>");
         }
-
-        html.AppendLine("</div>");
-        html.AppendLine("</section>");
-
-        // own script block: the one above belongs to the map and is written before this section
-        WriteScript(html, AssetHelper.Read("copy.js"));
 
         // totals in list order: 📍 places, 👥 surnames, 👤 persons
         static string GetTotals(ResearchFocusCard card) => string.Concat(
@@ -626,8 +692,9 @@ public static class HtmlWriter
 
     /// <summary>
     /// Builds the plain-text twin of the research-focus section, ready to be put on the clipboard.
+    /// A <paramref name="restriction"/> is named behind the heading of the places, as it applies to their ranking.
     /// </summary>
-    private static string BuildResearchFocusText(IEnumerable<ResearchFocusCard> cards)
+    private static string BuildResearchFocusText(IEnumerable<ResearchFocusCard> cards, string? restriction = null)
     {
         var text = new StringBuilder();
 
@@ -637,12 +704,17 @@ public static class HtmlWriter
         if (total != null)
             text.AppendLine(GetHeadline(Resources.HtmlFocusTotal, total));
 
+        var placesHeading = $"\U0001F4CD {Resources.HtmlFocusTopPlaces}";
+
+        if (restriction != null)
+            placesHeading += $" – {restriction}";
+
         foreach (var card in cards.Where(c => !c.IsTotal))
         {
             text.AppendLine();
             text.AppendLine(GetHeadline(card.AncestorName, card));
 
-            AppendRanking(text, $"\U0001F4CD {Resources.HtmlFocusTopPlaces}", card.TopPlaces);
+            AppendRanking(text, placesHeading, card.TopPlaces);
             AppendRanking(text, $"\U0001F465 {Resources.HtmlFocusTopSurnames}", card.TopSurnames);
         }
 

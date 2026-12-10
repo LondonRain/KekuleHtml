@@ -138,6 +138,12 @@ Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereigni
 
 Einzelne Familienzweige lassen sich auf der Karte ein- und ausblenden. Das geht über das Ebenen-Symbol oben rechts in der Karte, das auch im Vollbildmodus zur Verfügung steht, oder mit einem Klick auf den jeweiligen Eintrag der Legende über der Karte. Ausgeblendete Zweige erscheinen in der Legende blasser. Der Kartenausschnitt bleibt dabei unverändert. Beim Drucken wird die Karte so ausgegeben, wie sie gerade angezeigt wird. Ausgeblendete Zweige fehlen dann auch in der gedruckten Legende. Beim Öffnen der Seite sind immer alle Familienzweige sichtbar.
 
+#### Nur Geburtsorte
+
+Mit dem Schalter "Nur Geburtsorte" zeigt die Karte statt aller Ereignisse nur die Geburtsorte, also die Herkunft der Vorfahren. Kreisgrößen, Schattierung und Popups gelten dann allein für die Geburten, sodass die Größe eines Kreises für die Zahl der dort geborenen Personen eines Familienzweigs steht. Der Schalter steht rechts in der Legende über der Karte und im Menü hinter dem Ebenen-Symbol, also auch im Vollbildmodus. Beim Umschalten bleiben die ausgeblendeten Familienzweige und der Kartenausschnitt erhalten. Der Schalter gilt zugleich für die Kacheln unter der Karte.
+
+Beim Öffnen der Seite ist der Schalter ausgeschaltet. Er erscheint nur, wenn mindestens ein Geburtsort mit Koordinaten vorhanden ist. Beim Drucken ist er nur zu sehen, wenn er eingeschaltet ist.
+
 ### Häufigste Orte und Familiennamen der Ahnenlinien
 
 Direkt unter der Karte fasst ein Dashboard zusammen, wo die eigenen Forschungsdaten schwerpunktmäßig liegen und welche Familiennamen am häufigsten vorkommen. Für jeden der vier Familienzweige nach Mary Hill gibt es eine Kachel, darüber eine schmale Gesamtleiste über alle Zweige hinweg.
@@ -155,6 +161,8 @@ Beide Ranglisten zeigen bis zu fünf Einträge.
 Anders als bei der Karte fließen hier auch Orte **ohne** Koordinaten in die Zählung ein - es zählt allein der Ortsname. Personen werden über [Ahnenschwund](https://de.wikipedia.org/wiki/Ahnenschwund) hinweg nur einmal gezählt. Übliche Platzhalter für unbekannte Familiennamen werden ausgelassen.
 
 Rechts neben der Überschrift gibt es einen Kopieren-Knopf. Er kopiert den gesamten Abschnitt (die Gesamtleiste und alle vier Kacheln) als reinen Text in die Zwischenablage. So lassen sich die eigenen Forschungsschwerpunkte etwa in einem Forum, einer Mail oder einem Chat teilen, ohne einen Screenshot verschicken zu müssen.
+
+Auch hier gibt es einen Schalter "Nur Geburtsorte", rechts in der Gesamtleiste. Er ist mit dem der Karte gekoppelt, beide zeigen also immer dieselbe Auswahl. Eingeschaltet zählen die Ortszahlen und die Top-Orte nur die Geburten, die Familiennamen und Personen bleiben gleich. Der Kopieren-Knopf kopiert dann diese Ansicht und kennzeichnet die Orts-Ranglisten mit "Nur Geburtsorte". Der Schalter erscheint, sobald mindestens ein Geburtsort vorhanden ist, auch ohne Koordinaten.
 
 ### Kekule-Liste
 

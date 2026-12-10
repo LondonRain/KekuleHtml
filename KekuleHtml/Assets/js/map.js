@@ -20,25 +20,31 @@ const migrationTiles = L.tileLayer(
     })
     .addTo(migrationMap);
 
-const bounds = [];
-
 // one layer per family branch, keyed by its colour name, so a whole branch can be shown or hidden at once
 const migrationLayers = {};
 
-// all circles in the order they were added: the biggest first, so smaller ones of any colour lie on top of them
-const migrationMarkers = [];
+// the circles of the map in the order they were added: the biggest first, so smaller ones of any colour lie on top of them
+let migrationMarkers = [];
 
-function addMigrationCluster(colour, latLng, style, html)
+function createMigrationMarker(cluster)
 {
     // leaflet rewrites string popup contents on every update(), which would collapse the details again.
     // on the other hand an element is only detached and re-attached, so the open state survives.
     const content = document.createElement('div');
     // the names in it arrive escaped for html, see HtmlWriter
-    content.innerHTML = html;
+    content.innerHTML = cluster.popup;
 
     const details = content.querySelector('details');
 
-    const marker = L.circleMarker(latLng, style)
+    const marker = L.circleMarker(
+        [cluster.latitude, cluster.longitude],
+        {
+            radius: cluster.radius,
+            color: cluster.hex,
+            fillColor: cluster.hex,
+            fillOpacity: cluster.opacity,
+            weight: 1
+        })
         .bindPopup(content, {minWidth: 240, maxWidth: 800});
 
     // the popup gets wider when the details are opened. re-run leaflet's layout so the tip stays on the
@@ -69,9 +75,10 @@ function addMigrationCluster(colour, latLng, style, html)
     // always start collapsed the next time this popup is opened.
     marker.on('popupclose', function() { details.open = false; });
 
-    marker.addTo(migrationLayers[colour]);
-    migrationMarkers.push(marker);
-    bounds.push(latLng);
+    // the branch whose layer the circle belongs to
+    marker.branch = cluster.colour;
+
+    return marker;
 }
 
 // the layers in the order of the legend, each listed in the layer control with the legend's dot and surname
@@ -85,6 +92,14 @@ migrationData.branches.forEach(function(branch)
     migrationOverlays[branch.label] = migrationLayers[branch.colour];
 });
 
+// the births only are a second set of circles, drawn by the report like a map of their own. an empty layer stands for the
+// choice between the two sets: it is the last entry of the layer control and so follows the map just like the branches.
+const birthLayer = L.layerGroup();
+const hasBirthplaces = migrationData.birthClusters.length > 0;
+
+if (hasBirthplaces)
+    migrationOverlays[migrationData.birthLabel] = birthLayer;
+
 const migrationLayersControl = L.control.layers(null, migrationOverlays).addTo(migrationMap);
 
 // the icon of the collapsed control is a link without text, so its title is the name screen readers announce. leaflet's
@@ -92,32 +107,32 @@ const migrationLayersControl = L.control.layers(null, migrationOverlays).addTo(m
 migrationLayersControl.getContainer().querySelector('.leaflet-control-layers-toggle').title = migrationData.toggleTitle;
 
 // the data comes with the biggest circles first, see migrationMarkers
-migrationData.clusters.forEach(function(cluster)
-{
-    addMigrationCluster(
-        cluster.colour,
-        [cluster.latitude, cluster.longitude],
-        {
-            radius: cluster.radius,
-            color: cluster.hex,
-            fillColor: cluster.hex,
-            fillOpacity: cluster.opacity,
-            weight: 1
-        },
-        cluster.popup);
-});
+const allMarkers = migrationData.clusters.map(createMigrationMarker);
+const birthMarkers = migrationData.birthClusters.map(createMigrationMarker);
 
-if (bounds.length > 0)
+// puts the circles of one of the two sets onto the layers of the branches. which branches are shown stays as it is.
+function showMigrationMarkers(markers)
+{
+    Object.values(migrationLayers).forEach(function(layer) { layer.clearLayers(); });
+
+    migrationMarkers = markers;
+    markers.forEach(function(marker) { marker.addTo(migrationLayers[marker.branch]); });
+}
+
+showMigrationMarkers(allMarkers);
+
+// the view is fitted to the circles shown at first, switching to the births only keeps it
+if (allMarkers.length > 0)
 {
     migrationMap.fitBounds(
-        bounds,
+        allMarkers.map(function(marker) { return marker.getLatLng(); }),
         {
             padding: [40, 40]
         });
 }
 
-// the legend switches the branches as well. the map is the only place that knows what is shown: the legend switches
-// the layers there, and the layer control as well as the legend follow every change. the view stays where it is.
+// the legend switches the branches and the births only as well. the map is the only place that knows what is shown: the legend
+// switches the layers there, and the layer control as well as the legend follow every change. the view stays where it is.
 const migrationLegendButtons = document.querySelectorAll('.migrationLegend button[data-colour]');
 
 function updateMigrationLegend()
@@ -125,6 +140,30 @@ function updateMigrationLegend()
     migrationLegendButtons.forEach(function(button)
     {
         button.setAttribute('aria-pressed', migrationMap.hasLayer(migrationLayers[button.dataset.colour]));
+    });
+
+    if (!hasBirthplaces)
+        return;
+
+    // the switch of the map and the one of the research focus show the same choice
+    document.querySelectorAll('.birthSwitch input').forEach(function(input) { input.checked = migrationMap.hasLayer(birthLayer); });
+
+    // leaflet builds the entries of its control anew when a layer changes, so its checkbox is named a switch each time
+    migrationLayersControl.getContainer().querySelector('.birthEntry').closest('label').querySelector('input').setAttribute('role', 'switch');
+}
+
+if (hasBirthplaces)
+{
+    // listens on the document, as the research focus comes later in the page and its switch is not there yet
+    document.addEventListener('change', function(e)
+    {
+        if (!e.target.closest('.birthSwitch'))
+            return;
+
+        if (e.target.checked)
+            migrationMap.addLayer(birthLayer);
+        else
+            migrationMap.removeLayer(birthLayer);
     });
 }
 
@@ -141,7 +180,13 @@ migrationLegendButtons.forEach(function(button)
     });
 });
 
-migrationMap.on('overlayadd overlayremove', updateMigrationLegend);
+migrationMap.on('overlayadd overlayremove', function(e)
+{
+    if (e.layer === birthLayer)
+        showMigrationMarkers(migrationMap.hasLayer(birthLayer) ? birthMarkers : allMarkers);
+
+    updateMigrationLegend();
+});
 
 // leaflet draws a branch as a whole: the first time once the map has its view (see fitBounds above) and again whenever it is
 // shown again, then on top of all others. so its big circles would cover the small ones of the other branches.

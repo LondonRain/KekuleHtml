@@ -40,6 +40,12 @@ public class MigrationCollector(GedcomAdapter adapter)
     }
 
     /// <summary>
+    /// Gets those of <paramref name="points"/> which tell where the persons come from, i.e. their births.
+    /// They are what the map and the research focus show with the switch for birthplaces turned on.
+    /// </summary>
+    public static IReadOnlyList<MigrationPoint> SelectBirthplaces(IEnumerable<MigrationPoint> points) => points.Where(p => p.PointOrigin == PointOrigin.Birth).ToList();
+
+    /// <summary>
     /// Adds the birth of <paramref name="person"/> to <paramref name="points"/>, if it has a year.
     /// </summary>
     private void CollectBirth(IList<MigrationPoint> points, Person person)

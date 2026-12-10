@@ -138,6 +138,12 @@ Clicking on one of the clusters opens a pop-up showing the place name, the numbe
 
 Individual family branches can be shown or hidden on the map. This works via the layers icon in the top right corner of the map, which is also available in full screen mode, or by clicking the corresponding entry of the legend above the map. Hidden branches appear paler in the legend. The visible map area stays the same. When printing, the map is output exactly as it is currently displayed. Hidden branches are then also left out of the printed legend. When the page is opened, all family branches are always visible.
 
+#### Birthplaces Only
+
+The "Birthplaces only" switch makes the map show the places of birth instead of all events, in other words where your ancestors came from. The size and shading of the circles and the pop-ups then refer to births alone, so the size of a circle stands for the number of persons of a family branch born there. The switch is at the right of the legend above the map and in the menu behind the layers icon, so it is also available in full screen mode. Switching keeps the hidden family branches and the visible map area. The switch applies to the cards below the map as well.
+
+The switch is off when the page is opened. It only appears if there is at least one place of birth with coordinates. In print it is only shown when switched on.
+
 ### Most Common Places and Family Names of the Ancestral Lines
 
 Directly below the map, a dashboard summarises the main focus of your research data and which family names occur most frequently. There is one card for each of the four family branches according to Mary Hill, with a narrow summary bar above them covering all branches.
@@ -155,6 +161,8 @@ Both rankings show up to five entries.
 Unlike on the map, places **without** coordinates are also included in the count here - only the place name counts. Individuals are counted only once, even across [pedigree collapse](https://en.wikipedia.org/wiki/Pedigree_collapse). Common placeholders for unknown family names are omitted.
 
 To the right of the heading, there is a Copy button. It copies the entire section (the summary bar and all four cards) as plain text to the clipboard. This allows you to share your own research focus areas in a forum, an email or a chat, for example, without having to send a screenshot.
+
+Here, too, there is a "Birthplaces only" switch, at the right of the summary bar. It is linked to the one on the map, so both always show the same choice. When it is on, the number of places and the top places count births only, while family names and persons stay the same. The Copy button then copies this view and marks the rankings of places with "Birthplaces only". The switch appears as soon as there is at least one place of birth, with or without coordinates.
 
 ### Kekule List
 

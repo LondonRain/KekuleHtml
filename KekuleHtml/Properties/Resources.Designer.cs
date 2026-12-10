@@ -232,6 +232,15 @@ namespace KekuleHtml {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Birthplaces only.
+        /// </summary>
+        internal static string HtmlBirthplacesOnly {
+            get {
+                return ResourceManager.GetString("HtmlBirthplacesOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to (see no. {0}).
         /// </summary>
         internal static string HtmlDuplicateSeeNumber {

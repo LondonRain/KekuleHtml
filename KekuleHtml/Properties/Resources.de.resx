@@ -210,6 +210,9 @@
   <data name="HtmlFocusTopSurnames" xml:space="preserve">
     <value>Top-Familiennamen (Personen)</value>
   </data>
+  <data name="HtmlBirthplacesOnly" xml:space="preserve">
+    <value>Nur Geburtsorte</value>
+  </data>
   <data name="HtmlSectionPrint" xml:space="preserve">
     <value>Drucken</value>
   </data>

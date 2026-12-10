@@ -3,7 +3,7 @@
 
    the report is a single html file, so this stylesheet is written into it. the parts, in this order:
      global                  variables and the plain elements of the page
-     shared building blocks  heading lines, icon buttons, colour dots
+     shared building blocks  heading lines, icon buttons, colour dots, birthplaces switch
      one part per section    in the order the sections appear in the report:
                              table of contents, timeline, migration map, research focus, ancestor list
      print                   everything that only applies on paper
@@ -20,9 +20,13 @@
 /* values which several sections share, so a look can be changed in one place */
 :root
 {
-    --text-muted: #555;          /* secondary text: dates, statistics, figures, flat buttons */
-    --border: #ddd;              /* outline of the panels: timeline, map, legend, research focus */
+    --text-muted: #555555;       /* secondary text: dates, statistics, figures, flat buttons */
+    --accent: #4a6fa5;           /* what is switched on: the birthplaces switch, the checkboxes of the layer control */
+    --border: #dddddd;           /* outline of the panels: timeline, map, legend, research focus */
+    --line-faint: #e5e7eb;       /* quiet lines and areas inside a chart or a card: gridlines, dividers, bar tracks */
     --panel-background: #fafafa; /* fill of the legend and of the research focus panels */
+    --page-background: #ffffff;  /* the white of the page, also for parts on top of something: icon labels, timeline, knob of the switch */
+    --hover-background: #f0f0f0; /* flat buttons under the pointer: icon buttons, legend buttons */
     --radius: 6px;               /* corners of those panels */
     --radius-small: 3px;         /* corners of small parts: icon labels, bars, legend buttons */
     --text-size-small: 0.95rem;  /* legend, layer control, icon labels, summary strip */
@@ -52,7 +56,7 @@ button
 a
 {
     text-decoration: none;
-    color: blue;
+    color: #0000ff;
 }
 a:hover
 {
@@ -136,8 +140,8 @@ body > .sectionHeading
 /* no outline reset: the browser's focus ring follows the border-radius on its own */
 .iconButton:hover
 {
-    background: #f0f0f0;
-    color: #222;
+    background: var(--hover-background);
+    color: #222222;
 }
 .icon
 {
@@ -155,7 +159,7 @@ body > .sectionHeading
     z-index: 1;
     padding: 0 0.25rem;
     border-radius: var(--radius-small);
-    background: white;
+    background: var(--page-background);
 
     opacity: 0;
     transform: translateX(0.35rem);
@@ -210,8 +214,49 @@ body > .sectionHeading
 {
     display: inline-block;
 
-    border: 1px solid #666;
+    border: 1px solid #666666;
     border-radius: 50%;
+}
+
+
+/* ---- birthplaces switch ---- */
+
+/* restricts the map or the research focus to the births, at the far end of the map legend and of the summary strip */
+.birthSwitch
+{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    margin-left: auto;
+
+    font-size: var(--text-size-small);
+    cursor: pointer;
+}
+/* a native checkbox drawn as a switch, here and in leaflet's layer control. the knob is a part of the background,
+   which moves from the left to the right, as not every browser draws pseudo elements on a checkbox. */
+.birthSwitch input,
+.leaflet-control-layers label:has(.birthEntry) input
+{
+    appearance: none;
+    flex: none;
+
+    width: 2rem;
+    height: 1.1rem;
+    margin: 0;
+
+    /* half the height, so the ends of the track are round. the radii of the panels are too small for that. */
+    border-radius: 0.55rem;
+
+    background: radial-gradient(circle closest-side, var(--page-background) 70%, transparent 78%) left / 1.1rem 100% no-repeat #bbbbbb;
+
+    cursor: pointer;
+}
+.birthSwitch input:checked,
+.leaflet-control-layers label:has(.birthEntry) input:checked
+{
+    background-position: right;
+    background-color: var(--accent);
 }
 
 
@@ -247,7 +292,7 @@ nav li
 {
     margin-bottom: 2rem;
     border: 1px solid var(--border);
-    background: white;
+    background: var(--page-background);
 }
 /* the size of every text in the chart. it wins over a font-size attribute in the svg, hence the svg has none. */
 .timeline text
@@ -257,7 +302,7 @@ nav li
 /* the vertical line every 50 years */
 .yearLine
 {
-    stroke: #e5e7eb;
+    stroke: var(--line-faint);
     stroke-width: 1px;
 }
 /* a generation from the first birth to the last death */
@@ -323,7 +368,7 @@ button.legendItem
 }
 button.legendItem:hover
 {
-    background: #f0f0f0;
+    background: var(--hover-background);
 }
 button.legendItem[aria-pressed="false"]
 {
@@ -381,9 +426,29 @@ button.legendItem[aria-pressed="false"]
 .leaflet-control-layers
 {
     font-size: var(--text-size-small);
+    accent-color: var(--accent);
+}
+/* leaflet enlarges the entries once more, which would make them bigger than those of the legend */
+.leaflet-control-layers label
+{
+    font-size: inherit;
 }
 .leaflet-control-layers .legendColor
 {
+    vertical-align: middle;
+}
+/* the births only are the last entry of the layer control, set apart from the branches by a line */
+.leaflet-control-layers label:has(.birthEntry)
+{
+    margin-top: 4px;
+    padding-top: 4px;
+
+    border-top: 1px solid var(--border);
+}
+.leaflet-control-layers label:has(.birthEntry) input
+{
+    top: 0;
+    margin-right: 0.2rem;
     vertical-align: middle;
 }
 /* leaflet draws the collapsed layer control larger than the zoom buttons. it gets their size here (leaflet-bar a),
@@ -459,6 +524,18 @@ details ul
     color: inherit;
     font-weight: bold;
 }
+/* the figures of the strip take part in its flex layout one by one */
+.focusValues
+{
+    display: contents;
+}
+/* totals and cards are written twice, with all events and with the births only. the switch of the section picks one of the two.
+   without a place of birth there is no switch and no second set. */
+#placesAndNames:has(.birthSwitch input:checked) .allEvents,
+#placesAndNames:not(:has(.birthSwitch input:checked)) .birthsOnly
+{
+    display: none;
+}
 .focusGrid
 {
     display: grid;
@@ -503,7 +580,7 @@ details ul
     margin-bottom: 0.4rem;
     padding-bottom: 0.4rem;
 
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--line-faint);
 
     color: var(--text-muted);
     font-size: 0.8rem;
@@ -536,7 +613,7 @@ details ul
     height: 12px;
     overflow: hidden;
 
-    background: #e5e7eb;
+    background: var(--line-faint);
     border-radius: var(--radius-small);
 }
 .barFill
@@ -594,7 +671,7 @@ details ul
 }
 .duplicateNote
 {
-    color: #888;
+    color: #888888;
     font-style: italic;
 }
 
@@ -624,6 +701,12 @@ details ul
 
     /* a hidden branch is missing on the printed map, so its legend entry goes as well */
     button.legendItem[aria-pressed="false"]
+    {
+        display: none;
+    }
+
+    /* a switch which is off restricts nothing, so only one which is on is printed */
+    .birthSwitch:not(:has(input:checked))
     {
         display: none;
     }
