@@ -104,7 +104,11 @@ const migrationLayersControl = L.control.layers(null, migrationOverlays).addTo(m
 
 // the icon of the collapsed control is a link without text, so its title is the name screen readers announce. leaflet's
 // own is english only and cannot be set via an option. as a tooltip it never shows: hover and focus expand the control at once.
-migrationLayersControl.getContainer().querySelector('.leaflet-control-layers-toggle').title = migrationData.toggleTitle;
+const migrationLayersToggle = migrationLayersControl.getContainer().querySelector('.leaflet-control-layers-toggle');
+migrationLayersToggle.title = migrationData.toggleTitle;
+
+// leaflet's icon is an image file which a saved copy of the page lacks, see report.css. the report brings its own.
+migrationLayersToggle.innerHTML = migrationData.toggleIcon;
 
 // the data comes with the biggest circles first, see migrationMarkers
 const allMarkers = migrationData.clusters.map(createMigrationMarker);

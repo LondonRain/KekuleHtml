@@ -421,6 +421,7 @@ public static class HtmlWriter
         var data = new
         {
             toggleTitle = Resources.HtmlMapToggleBranches,
+            toggleIcon = AssetHelper.Read("layers-icon.svg"),
             branches = branchData,
             clusters = BuildClusterData(migrationClusters),
 

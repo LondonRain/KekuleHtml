@@ -452,18 +452,27 @@ button.legendItem[aria-pressed="false"]
     vertical-align: middle;
 }
 /* leaflet draws the collapsed layer control larger than the zoom buttons. it gets their size here (leaflet-bar a),
-   with or without the touch layout. */
-.leaflet-control-layers-toggle
+   with or without the touch layout.
+   leaflet's icon is an image file of its own, which "save page as" does not store with the page. so it is removed here,
+   and the map script puts an icon of the report into the control. the selector is as strong as leaflet's one for sharp
+   screens and stronger than its colour for links. */
+.leaflet-container .leaflet-control-layers-toggle
 {
     width: 26px;
     height: 26px;
-    background-size: 18px 18px;
+    background-image: none;
+    color: var(--text-muted);
 }
 .leaflet-touch .leaflet-control-layers-toggle
 {
     width: 30px;
     height: 30px;
-    background-size: 20px 20px;
+}
+/* centred in the square box by a padding, as a margin would reach out of the box at the top */
+.leaflet-control-layers-toggle .icon
+{
+    display: block;
+    padding: calc(50% - 0.625rem);
 }
 /* the popup width follows its content up to maxWidth. beyond that lines wrap,
    so a single overlong name or place must not be able to spill out of the popup sideways. */
