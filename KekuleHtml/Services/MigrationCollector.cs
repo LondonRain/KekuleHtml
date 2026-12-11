@@ -19,7 +19,7 @@ public class MigrationCollector(GedcomAdapter adapter)
     #region Points
 
     /// <summary>
-    /// Gets the births, deaths, residences and marriages of every person in <paramref name="familyTree"/>, each individual only once,
+    /// Gets the births, baptisms, deaths, residences and marriages of every person in <paramref name="familyTree"/>, each individual only once,
     /// sorted by line, year and place. Only events with a year and a place name count, those with coordinates are <see cref="MigrationPointWithCoordinates"/>.
     /// </summary>
     public IReadOnlyList<MigrationPoint> GetMigrationPoints(FamilyTree familyTree)
@@ -29,6 +29,7 @@ public class MigrationCollector(GedcomAdapter adapter)
         foreach (var person in familyTree.AllPersons.Where(p => !p.IsDuplicate))
         {
             CollectBirth(points, person);
+            CollectBaptism(points, person);
             CollectDeath(points, person);
             CollectResidence(points, person);
             CollectMarriage(points, person);
@@ -43,7 +44,18 @@ public class MigrationCollector(GedcomAdapter adapter)
     /// Gets those of <paramref name="points"/> which tell where the persons come from, i.e. their births.
     /// They are what the map and the research focus show with the switch for birthplaces turned on.
     /// </summary>
-    public static IReadOnlyList<MigrationPoint> SelectBirthplaces(IEnumerable<MigrationPoint> points) => points.Where(p => p.PointOrigin == PointOrigin.Birth).ToList();
+    /// <remarks>
+    /// A birth is no point if its place or its year is missing. The baptism then takes its place as a whole, with its own place and its own year.
+    /// Nothing is taken over from the birth.
+    /// </remarks>
+    public static IReadOnlyList<MigrationPoint> SelectBirthplaces(IReadOnlyList<MigrationPoint> points)
+    {
+        var personsWithBirth = points.Where(p => p.PointOrigin == PointOrigin.Birth).Select(p => p.Person).ToHashSet();
+
+        return points
+            .Where(p => p.PointOrigin == PointOrigin.Birth || (p.PointOrigin == PointOrigin.Baptism && !personsWithBirth.Contains(p.Person)))
+            .ToList();
+    }
 
     /// <summary>
     /// Adds the birth of <paramref name="person"/> to <paramref name="points"/>, if it has a year.
@@ -60,6 +72,24 @@ public class MigrationCollector(GedcomAdapter adapter)
             person,
             PointOrigin.Birth,
             birth.Place,
+            year1!.Value);
+    }
+
+    /// <summary>
+    /// Adds the baptism of <paramref name="person"/> to <paramref name="points"/>, if it has a year.
+    /// </summary>
+    private void CollectBaptism(IList<MigrationPoint> points, Person person)
+    {
+        var baptism = person.GedcomRecord.GetBaptism();
+
+        if (baptism == null || !baptism.Date.TryGetYear1(out var year1))
+            return;
+
+        AddPoint(
+            points,
+            person,
+            PointOrigin.Baptism,
+            baptism.Place,
             year1!.Value);
     }
 

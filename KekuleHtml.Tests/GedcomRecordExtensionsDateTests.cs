@@ -11,7 +11,7 @@ namespace KekuleHtml.Tests;
 /// </para>
 /// <para>
 /// Tests <see cref="GedcomRecordExtensions.TryFormatExactDate(GedcomDate)"/> (the exact-date step on its own), <see cref="GedcomRecordExtensions.FormatDate(GedcomDate?)"/>
-/// (all steps together), <see cref="GedcomRecordExtensions.JoinBirthAndDeath(string?, string?)"/>, <see cref="GedcomRecordExtensions.TryGetYear1(GedcomDate, out int?)"/>
+/// (all steps together), <see cref="GedcomRecordExtensions.JoinBirthAndDeath(string?, string?, bool)"/>, <see cref="GedcomRecordExtensions.TryGetYear1(GedcomDate, out int?)"/>
 /// and <see cref="GedcomRecordExtensions.TryGetYear2(GedcomDate, out int?)"/>. The text of the dates is tested in <see cref="GedcomDateLocalizerTests"/>.
 /// </para>
 /// <para>

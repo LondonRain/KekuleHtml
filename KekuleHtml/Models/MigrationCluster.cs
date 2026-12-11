@@ -83,6 +83,13 @@ public sealed class MigrationCluster
                     if (birth != null)
                         sbInner.Append($"* {birth.YearFrom}, ");
 
+                    // --- Baptism
+
+                    var baptism = pointsOfPerson.FirstOrDefault(p => p.PointOrigin == PointOrigin.Baptism);
+
+                    if (baptism != null)
+                        sbInner.Append($"~ {baptism.YearFrom}, ");
+
                     // --- Marriage
 
                     var marriages = pointsOfPerson.Where(p => p.PointOrigin == PointOrigin.Marriage).ToList();

@@ -113,6 +113,7 @@ Liegen für Personen geolokalisierte Orte vor ([LATI- und LONG-Tag](https://gedc
 
 Als Grundlage der Karte werden für jede Person folgende Ereignisse samt Name, Zeitpunkt, Familienzweig und Ort eingesammelt - wenn ein Ort mit Koordinaten vorhanden ist:
 - Geburtsort
+- Taufort
 - Heiratsort
 - Sterbeort
 - Wohnorte einer Person
@@ -130,7 +131,7 @@ Existieren an einem Ort Ereignis-Cluster mehrerer Familienzweige, überlagern si
 
 ![Cluster mit Offset](img/migration_map_offset.png)
 
-Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereignisanzahl und dem Ereigniszeitraum. Unter Details findet sich eine alphabetisch sortierte Liste der dort vorkommenden Personen mit Geburts- (*) und Sterbejahren (✝), Jahr einer Eheschließung (⚭), sowie einer Zeitspanne von wann bis wann sie dort gelebt hat (⌂).
+Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereignisanzahl und dem Ereigniszeitraum. Unter Details findet sich eine alphabetisch sortierte Liste der dort vorkommenden Personen mit Geburts- (*), Tauf- (`~`) und Sterbejahren (✝), Jahr einer Eheschließung (⚭), sowie einer Zeitspanne von wann bis wann sie dort gelebt hat (⌂).
 
 ![Cluster-Details](img/migration_map_details.png)
 
@@ -140,7 +141,7 @@ Einzelne Familienzweige lassen sich auf der Karte ein- und ausblenden. Das geht 
 
 #### Nur Geburtsorte
 
-Mit dem Schalter "Nur Geburtsorte" zeigt die Karte statt aller Ereignisse nur die Geburtsorte, also die Herkunft der Vorfahren. Kreisgrößen, Schattierung und Popups gelten dann allein für die Geburten, sodass die Größe eines Kreises für die Zahl der dort geborenen Personen eines Familienzweigs steht. Der Schalter steht rechts in der Legende über der Karte und im Menü hinter dem Ebenen-Symbol, also auch im Vollbildmodus. Beim Umschalten bleiben die ausgeblendeten Familienzweige und der Kartenausschnitt erhalten. Der Schalter gilt zugleich für die Kacheln unter der Karte.
+Mit dem Schalter "Nur Geburtsorte" zeigt die Karte statt aller Ereignisse nur die Geburtsorte, also die Herkunft der Vorfahren. Kreisgrößen, Schattierung und Popups gelten dann allein für die Geburten, sodass die Größe eines Kreises für die Zahl der dort geborenen Personen eines Familienzweigs steht. Fehlen bei der Geburt Ort oder Jahr, zählt stattdessen die Taufe mit ihrem eigenen Ort und Jahr. Der Schalter steht rechts in der Legende über der Karte und im Menü hinter dem Ebenen-Symbol, also auch im Vollbildmodus. Beim Umschalten bleiben die ausgeblendeten Familienzweige und der Kartenausschnitt erhalten. Der Schalter gilt zugleich für die Kacheln unter der Karte.
 
 Beim Öffnen der Seite ist der Schalter ausgeschaltet. Er erscheint nur, wenn mindestens ein Geburtsort mit Koordinaten vorhanden ist. Beim Drucken ist er nur zu sehen, wenn er eingeschaltet ist.
 
@@ -167,6 +168,8 @@ Auch hier gibt es einen Schalter "Nur Geburtsorte", rechts in der Gesamtleiste. 
 ### Kekule-Liste
 
 In der eigentlichen Ahnenliste werden pro Generation alle vorhandenen Personen in einer kompakten Form ausgegeben. Auch hier findet die farbliche Kodierung nach Mary Hill Anwendung.
+
+Fehlt bei einer Person das Geburtsdatum, steht stattdessen das Taufdatum mit einer Tilde (`~`) da, auch bei der Auswahl der Startperson. Zeitleiste und Statistik rechnen dann mit dem Taufjahr.
 
 Pro Generation wird der Zeitraum der vorkommenden Geburten und Todesfälle ausgegeben, außerdem wird jeweils der Durchschnitt und Median der Lebensspanne der Generation berechnet.
 

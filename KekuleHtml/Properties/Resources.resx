@@ -239,6 +239,10 @@
     <value>Birthplaces only</value>
     <comment>Label of the switch which restricts the map or the research focus to the places of birth.</comment>
   </data>
+  <data name="HtmlBirthplacesOnlyHint" xml:space="preserve">
+    <value>Where there is no birthplace, the place of baptism counts.</value>
+    <comment>Tooltip of that switch.</comment>
+  </data>
   <data name="HtmlSectionPrint" xml:space="preserve">
     <value>Print</value>
     <comment>Label of the button next to every section heading that prints only this section.</comment>

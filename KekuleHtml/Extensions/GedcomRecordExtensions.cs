@@ -39,22 +39,56 @@ public static partial class GedcomRecordExtensions
     }
 
     /// <summary>
-    /// The dates of birth and death of <paramref name="person"/> for display, see <see cref="JoinBirthAndDeath"/>. Empty if neither is known.
+    /// The baptism of <paramref name="person"/>: the christening (CHR), else the baptism (BAPM).
+    /// <see langword="null"/> if there is neither.
     /// </summary>
-    public static string GetFormattedDates(this GedcomIndividualRecord person) => JoinBirthAndDeath(FormatDate(person.Birth?.Date), FormatDate(person.Death?.Date));
+    public static GedcomIndividualEvent? GetBaptism(this GedcomIndividualRecord person)
+    {
+        // left out on purpose: CHRA is the christening of an adult, so its date says nothing about the birth,
+        // and BLES is a blessing, which is no baptism.
+        return person.Events.FirstOrDefault(e => e.EventType == GedcomEventType.CHR)
+            ?? person.Events.FirstOrDefault(e => e.EventType == GedcomEventType.BAPM);
+    }
 
     /// <summary>
-    /// Puts the formatted birth and death date together as "* birth – † death". Either one may be missing.
+    /// The year of birth of <paramref name="person"/>, else the year of the baptism.
     /// </summary>
-    internal static string JoinBirthAndDeath(string? birth, string? death)
+    public static bool TryGetBirthYear(this GedcomIndividualRecord person, out int? year)
+    {
+        year = null;
+
+        return person.Birth?.Date?.TryGetYear1(out year) == true
+            || person.GetBaptism()?.Date?.TryGetYear1(out year) == true;
+    }
+
+    /// <summary>
+    /// The dates of birth and death of <paramref name="person"/> for display, see <see cref="JoinBirthAndDeath"/>.
+    /// Without a date of birth that of the baptism takes its place. Empty if none is known.
+    /// </summary>
+    public static string GetFormattedDates(this GedcomIndividualRecord person)
+    {
+        var birth = FormatDate(person.Birth?.Date);
+        var baptism = FormatDate(person.GetBaptism()?.Date);
+        var death = FormatDate(person.Death?.Date);
+
+        return string.IsNullOrWhiteSpace(birth)
+            ? JoinBirthAndDeath(baptism, death, isBaptism: true)
+            : JoinBirthAndDeath(birth, death);
+    }
+
+    /// <summary>
+    /// Puts the formatted birth and death date together as "* birth – † death", with "~" for a date of baptism. Either one may be missing.
+    /// </summary>
+    internal static string JoinBirthAndDeath(string? birth, string? death, bool isBaptism = false)
     {
         var hasBirth = !string.IsNullOrWhiteSpace(birth);
         var hasDeath = !string.IsNullOrWhiteSpace(death);
+        var symbol = isBaptism ? '~' : '*';
 
         if (hasBirth && hasDeath)
-            return $"*{KekuleConsts.NoBreakSpace}{birth} – †{KekuleConsts.NoBreakSpace}{death}";
+            return $"{symbol}{KekuleConsts.NoBreakSpace}{birth} – †{KekuleConsts.NoBreakSpace}{death}";
         else if (hasBirth)
-            return $"*{KekuleConsts.NoBreakSpace}{birth}";
+            return $"{symbol}{KekuleConsts.NoBreakSpace}{birth}";
         else if (hasDeath)
             return $"†{KekuleConsts.NoBreakSpace}{death}";
         else

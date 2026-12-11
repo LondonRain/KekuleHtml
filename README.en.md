@@ -113,6 +113,7 @@ If geolocated places are available for individuals ([LATI and LONG tags](https:/
 
 As the basis for the map, the following events are collected for each person, including name, date, family branch, and location - if a location with coordinates is available:
 - Place of birth
+- Place of baptism
 - Place of marriage
 - Place of death
 - Places of residence for an individual
@@ -130,7 +131,7 @@ If event clusters from multiple family branches exist at a single location, they
 
 ![Cluster with Offset](img/migration_map_offset.png)
 
-Clicking on one of the clusters opens a pop-up showing the place name, the number of events, and the time period of the events. Under "Details," you'll find an alphabetically sorted list of the people associated with that location, including their birth (*), death (✝), and marriage (⚭) years, as well as the time period during which they lived there (⌂).
+Clicking on one of the clusters opens a pop-up showing the place name, the number of events, and the time period of the events. Under "Details," you'll find an alphabetically sorted list of the people associated with that location, including their birth (*), baptism (`~`), death (✝), and marriage (⚭) years, as well as the time period during which they lived there (⌂).
 
 ![Cluster Details](img/migration_map_details.png)
 
@@ -140,7 +141,7 @@ Individual family branches can be shown or hidden on the map. This works via the
 
 #### Birthplaces Only
 
-The "Birthplaces only" switch makes the map show the places of birth instead of all events, in other words where your ancestors came from. The size and shading of the circles and the pop-ups then refer to births alone, so the size of a circle stands for the number of persons of a family branch born there. The switch is at the right of the legend above the map and in the menu behind the layers icon, so it is also available in full screen mode. Switching keeps the hidden family branches and the visible map area. The switch applies to the cards below the map as well.
+The "Birthplaces only" switch makes the map show the places of birth instead of all events, in other words where your ancestors came from. The size and shading of the circles and the pop-ups then refer to births alone, so the size of a circle stands for the number of persons of a family branch born there. Where the birth lacks a place or a year, the baptism counts instead, with its own place and year. The switch is at the right of the legend above the map and in the menu behind the layers icon, so it is also available in full screen mode. Switching keeps the hidden family branches and the visible map area. The switch applies to the cards below the map as well.
 
 The switch is off when the page is opened. It only appears if there is at least one place of birth with coordinates. In print it is only shown when switched on.
 
@@ -167,6 +168,8 @@ Here, too, there is a "Birthplaces only" switch, at the right of the summary bar
 ### Kekule List
 
 In the actual ancestor list, all individuals for each generation are displayed in a compact format. Here, too, Mary Hill's colour-coding system is used.
+
+Where a person has no date of birth, the date of baptism is shown instead with a tilde (`~`), also when choosing the start person. The timeline and the statistics then use the year of baptism.
 
 For each generation, the time period covering births and deaths is displayed, and the average and median lifespans for that generation are calculated.
 

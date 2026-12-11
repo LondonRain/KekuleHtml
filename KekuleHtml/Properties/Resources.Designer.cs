@@ -241,6 +241,15 @@ namespace KekuleHtml {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Where there is no birthplace, the place of baptism counts..
+        /// </summary>
+        internal static string HtmlBirthplacesOnlyHint {
+            get {
+                return ResourceManager.GetString("HtmlBirthplacesOnlyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to (see no. {0}).
         /// </summary>
         internal static string HtmlDuplicateSeeNumber {

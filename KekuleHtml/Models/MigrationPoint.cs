@@ -15,6 +15,11 @@ public enum PointOrigin
     Birth,
 
     /// <summary>
+    /// The baptism of the person.
+    /// </summary>
+    Baptism,
+
+    /// <summary>
     /// A marriage of the person, taken from the family in which the person is a spouse.
     /// </summary>
     Marriage,

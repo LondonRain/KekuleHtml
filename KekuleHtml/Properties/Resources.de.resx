@@ -213,6 +213,9 @@
   <data name="HtmlBirthplacesOnly" xml:space="preserve">
     <value>Nur Geburtsorte</value>
   </data>
+  <data name="HtmlBirthplacesOnlyHint" xml:space="preserve">
+    <value>Ohne Geburtsort zählt der Taufort.</value>
+  </data>
   <data name="HtmlSectionPrint" xml:space="preserve">
     <value>Drucken</value>
   </data>

@@ -171,7 +171,7 @@ public static class HtmlWriter
     /// It is off whenever the page is opened, <c>autocomplete</c> keeps a browser from restoring it on reload.
     /// </summary>
     private static string BuildBirthplaceSwitch(string id) => $"""
-        <label class="birthSwitch">
+        <label class="birthSwitch" title="{HtmlHelper.Escape(Resources.HtmlBirthplacesOnlyHint)}">
             <input type="checkbox" role="switch" id="{id}" autocomplete="off">
             {HtmlHelper.Escape(Resources.HtmlBirthplacesOnly)}
         </label>
@@ -426,7 +426,7 @@ public static class HtmlWriter
             clusters = BuildClusterData(migrationClusters),
 
             // the entry of the births only in the layer control. leaflet inserts its label as html like those of the branches.
-            birthLabel = $"<span class=\"birthEntry\">{HtmlHelper.Escape(Resources.HtmlBirthplacesOnly)}</span>",
+            birthLabel = $"<span class=\"birthEntry\" title=\"{HtmlHelper.Escape(Resources.HtmlBirthplacesOnlyHint)}\">{HtmlHelper.Escape(Resources.HtmlBirthplacesOnly)}</span>",
             birthClusters = BuildClusterData(birthClusters)
         };
 
