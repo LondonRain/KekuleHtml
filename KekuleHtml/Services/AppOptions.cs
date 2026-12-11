@@ -26,9 +26,9 @@ public sealed class AppOptions
     public string? FilterNames { get; init; }
 
     /// <summary>
-    /// Number of generations to traverse (excluding the proband). Defaults to <see cref="KekuleConsts.DefaultMaxGenerations"/>.
+    /// Number of generations to traverse (excluding the proband). Defaults to <see cref="KekuleConsts.Parameters.DefaultMaxGenerations"/>.
     /// </summary>
-    public int MaxGenerations { get; init; } = KekuleConsts.DefaultMaxGenerations;
+    public int MaxGenerations { get; init; } = KekuleConsts.Parameters.DefaultMaxGenerations;
 
     /// <summary>
     /// UI language/culture, or <see langword="null"/> when no valid <c>-lang</c> was given - in that case the current system culture is kept.

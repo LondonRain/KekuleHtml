@@ -131,7 +131,7 @@ Existieren an einem Ort Ereignis-Cluster mehrerer Familienzweige, überlagern si
 
 ![Cluster mit Offset](img/migration_map_offset.png)
 
-Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereignisanzahl und dem Ereigniszeitraum. Unter Details findet sich eine alphabetisch sortierte Liste der dort vorkommenden Personen mit Geburts- (*), Tauf- (`~`) und Sterbejahren (✝), Jahr einer Eheschließung (⚭), sowie einer Zeitspanne von wann bis wann sie dort gelebt hat (⌂).
+Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereignisanzahl und dem Ereigniszeitraum. Unter Details findet sich eine alphabetisch sortierte Liste der dort vorkommenden Personen mit Geburts- (*), Tauf- (`~`) und Sterbejahren (†), Jahr einer Eheschließung (⚭), sowie einer Zeitspanne von wann bis wann sie dort gelebt hat (⌂).
 
 ![Cluster-Details](img/migration_map_details.png)
 

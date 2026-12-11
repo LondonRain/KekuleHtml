@@ -83,14 +83,14 @@ public static partial class GedcomRecordExtensions
     {
         var hasBirth = !string.IsNullOrWhiteSpace(birth);
         var hasDeath = !string.IsNullOrWhiteSpace(death);
-        var symbol = isBaptism ? '~' : '*';
+        var symbol = isBaptism ? KekuleConsts.Symbols.Baptism : KekuleConsts.Symbols.Birth;
 
         if (hasBirth && hasDeath)
-            return $"{symbol}{KekuleConsts.NoBreakSpace}{birth} – †{KekuleConsts.NoBreakSpace}{death}";
+            return $"{symbol}{KekuleConsts.Symbols.NoBreakSpace}{birth} – {KekuleConsts.Symbols.Death}{KekuleConsts.Symbols.NoBreakSpace}{death}";
         else if (hasBirth)
-            return $"{symbol}{KekuleConsts.NoBreakSpace}{birth}";
+            return $"{symbol}{KekuleConsts.Symbols.NoBreakSpace}{birth}";
         else if (hasDeath)
-            return $"†{KekuleConsts.NoBreakSpace}{death}";
+            return $"{KekuleConsts.Symbols.Death}{KekuleConsts.Symbols.NoBreakSpace}{death}";
         else
             return string.Empty;
     }

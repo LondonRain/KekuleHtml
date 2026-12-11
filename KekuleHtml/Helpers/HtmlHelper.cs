@@ -39,7 +39,7 @@ public static class HtmlHelper
                 case '\'':
                     escaped.Append("&#39;");
                     break;
-                case KekuleConsts.NoBreakSpace:
+                case KekuleConsts.Symbols.NoBreakSpace:
                     escaped.Append("&nbsp;");
                     break;
                 default:

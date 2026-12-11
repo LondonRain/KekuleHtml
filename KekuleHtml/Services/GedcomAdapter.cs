@@ -59,8 +59,8 @@ public sealed class GedcomAdapter
             return false;
 
         var extension = Path.GetExtension(path);
-        return extension.Equals(KekuleConsts.GedcomExtension, StringComparison.OrdinalIgnoreCase) ||
-               extension.Equals(KekuleConsts.GedcomExtensionAlternative, StringComparison.OrdinalIgnoreCase);
+        return extension.Equals(KekuleConsts.FileExtensions.Gedcom, StringComparison.OrdinalIgnoreCase) ||
+               extension.Equals(KekuleConsts.FileExtensions.GedcomAlternative, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>

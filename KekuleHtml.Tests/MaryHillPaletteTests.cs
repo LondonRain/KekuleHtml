@@ -34,7 +34,7 @@ public sealed class MaryHillPaletteTests
     /// <summary>
     /// Minimum contrast ratio of each line colour against the white page background.
     /// <para>
-    /// This is deliberately NOT the WCAG threshold of 3:1 for graphical objects. <see cref="KekuleConsts.YellowHex"/>
+    /// This is deliberately NOT the WCAG threshold of 3:1 for graphical objects. <see cref="KekuleConsts.MaryHillColours.Yellow"/>
     /// sits at 1.91:1 and has done so since long before the palette was measured. Raising the bar would fail the build
     /// rather than describe reality. The value guards against regression below today's state, nothing more.
     /// </para>

@@ -33,12 +33,12 @@ public static class ReportGenerator
             var migrationClusters = MigrationCollector.BuildMigrationClusters(migrationPoints);
 
             // creating research focus cards
-            var researchFocusCards = ResearchFocusBuilder.Build(familyTree, migrationPoints, KekuleConsts.TopListLength);
+            var researchFocusCards = ResearchFocusBuilder.Build(familyTree, migrationPoints, KekuleConsts.Parameters.TopListLength);
 
             // both once more with the births only, for the switch which restricts map and cards to the birthplaces
             var birthPoints = MigrationCollector.SelectBirthplaces(migrationPoints);
             var birthClusters = MigrationCollector.BuildMigrationClusters(birthPoints);
-            var birthFocusCards = ResearchFocusBuilder.Build(familyTree, birthPoints, KekuleConsts.TopListLength);
+            var birthFocusCards = ResearchFocusBuilder.Build(familyTree, birthPoints, KekuleConsts.Parameters.TopListLength);
 
             // create HTML report
             const string fileName = "kekule.html";

@@ -18,7 +18,7 @@ public class PersonPresenter(GedcomIndividualRecord person)
     public GedcomIndividualRecord Person { get; init; } = person;
 
     /// <summary>
-    /// Display name, e.g. "Max Mustermann (* 1900 - ✝1980)".
+    /// Display name, e.g. "Max Mustermann (* 1900 - †1980)".
     /// </summary>
     public string DisplayName
     {

@@ -131,7 +131,7 @@ If event clusters from multiple family branches exist at a single location, they
 
 ![Cluster with Offset](img/migration_map_offset.png)
 
-Clicking on one of the clusters opens a pop-up showing the place name, the number of events, and the time period of the events. Under "Details," you'll find an alphabetically sorted list of the people associated with that location, including their birth (*), baptism (`~`), death (✝), and marriage (⚭) years, as well as the time period during which they lived there (⌂).
+Clicking on one of the clusters opens a pop-up showing the place name, the number of events, and the time period of the events. Under "Details," you'll find an alphabetically sorted list of the people associated with that location, including their birth (*), baptism (`~`), death (†), and marriage (⚭) years, as well as the time period during which they lived there (⌂).
 
 ![Cluster Details](img/migration_map_details.png)
 

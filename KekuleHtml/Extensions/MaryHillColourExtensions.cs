@@ -14,10 +14,10 @@ public static class MaryHillColourExtensions
     /// </summary>
     public static string ToHex(this MaryHillColour colour) => colour switch
     {
-        MaryHillColour.Blue => KekuleConsts.BlueHex,
-        MaryHillColour.Green => KekuleConsts.GreenHex,
-        MaryHillColour.Red => KekuleConsts.RedHex,
-        MaryHillColour.Yellow => KekuleConsts.YellowHex,
+        MaryHillColour.Blue => KekuleConsts.MaryHillColours.Blue,
+        MaryHillColour.Green => KekuleConsts.MaryHillColours.Green,
+        MaryHillColour.Red => KekuleConsts.MaryHillColours.Red,
+        MaryHillColour.Yellow => KekuleConsts.MaryHillColours.Yellow,
         _ => throw new InvalidOperationException($"Unexpected colour {colour}!")
     };
 }

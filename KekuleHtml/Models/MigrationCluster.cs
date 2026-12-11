@@ -81,14 +81,14 @@ public sealed class MigrationCluster
                     var birth = pointsOfPerson.FirstOrDefault(p => p.PointOrigin == PointOrigin.Birth);
 
                     if (birth != null)
-                        sbInner.Append($"* {birth.YearFrom}, ");
+                        sbInner.Append($"{KekuleConsts.Symbols.Birth} {birth.YearFrom}, ");
 
                     // --- Baptism
 
                     var baptism = pointsOfPerson.FirstOrDefault(p => p.PointOrigin == PointOrigin.Baptism);
 
                     if (baptism != null)
-                        sbInner.Append($"~ {baptism.YearFrom}, ");
+                        sbInner.Append($"{KekuleConsts.Symbols.Baptism} {baptism.YearFrom}, ");
 
                     // --- Marriage
 
@@ -96,7 +96,7 @@ public sealed class MigrationCluster
 
                     if (marriages.Count > 0)
                     {
-                        sbInner.Append("⚭ ");
+                        sbInner.Append($"{KekuleConsts.Symbols.Marriage} ");
 
                         foreach (var marriage in marriages)
                             sbInner.Append($"{marriage.YearFrom}, ");
@@ -116,9 +116,9 @@ public sealed class MigrationCluster
                             int? maxYear = allYears.Max();
 
                             if (maxYear.HasValue && maxYear != minYear)
-                                sbInner.Append($"⌂ {minYear} - {maxYear}, ");
+                                sbInner.Append($"{KekuleConsts.Symbols.Residence} {minYear} - {maxYear}, ");
                             else
-                                sbInner.Append($"⌂ {minYear}, ");
+                                sbInner.Append($"{KekuleConsts.Symbols.Residence} {minYear}, ");
                         }
                     }
 
@@ -128,7 +128,7 @@ public sealed class MigrationCluster
                     var death = pointsOfPerson.FirstOrDefault(p => p.PointOrigin == PointOrigin.Death);
 
                     if (death != null)
-                        sbInner.Append($"✝ {death.YearFrom}, ");
+                        sbInner.Append($"{KekuleConsts.Symbols.Death} {death.YearFrom}, ");
 
                     sbOuter.Append($"<li>{sbInner.ToString().TrimEnd().TrimEnd(',')}</li>");
                 }
