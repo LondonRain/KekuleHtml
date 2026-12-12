@@ -427,7 +427,7 @@ public static class HtmlWriter
 
             // the entry of the births only in the layer control. leaflet inserts its label as html like those of the branches.
             birthLabel = $"<span class=\"birthEntry\" title=\"{HtmlHelper.Escape(Resources.HtmlBirthplacesOnlyHint)}\">{HtmlHelper.Escape(Resources.HtmlBirthplacesOnly)}</span>",
-            birthClusters = BuildClusterData(birthClusters)
+            birthClusters = BuildClusterData(birthClusters, KekuleConsts.Parameters.BirthCircleScale)
         };
 
         html.AppendLine("<script type=\"application/json\" id=\"migrationData\">");
@@ -441,8 +441,9 @@ public static class HtmlWriter
     /// <summary>
     /// Gets what <c>map.js</c> needs to draw the circles of <paramref name="clusters"/>, the biggest first. Opacity and offset are
     /// relative to these clusters only, so all events and the births only are each drawn like a map of their own.
+    /// Every event beyond the first counts <paramref name="circleScale"/> times for the size of a circle.
     /// </summary>
-    private static List<object> BuildClusterData(IEnumerable<MigrationCluster> clusters)
+    private static List<object> BuildClusterData(IEnumerable<MigrationCluster> clusters, int circleScale = 1)
     {
         var clusterData = new List<object>();
 
@@ -454,8 +455,9 @@ public static class HtmlWriter
             // for circleMarkers this are pixels. so the circle size stays the same, independent of the current zoom level.
             // the formula is somehow arbitrary to get a balance between small and big sized circles while retaining visibility of the
             // tiniest ones and not drawing the largest ones too big, still preserving distinguishability between different sizes.
-            // diameter is capped at 100 pixels, smallest possible circles are 14 pixels.
-            var radius = Math.Round(Math.Min(3.0 + 4.2 * Math.Sqrt(cluster.Count), 50.0));
+            // diameter is capped at 100 pixels, smallest possible circles are 14 pixels. a single event stays that small at any scale.
+            var scaledCount = 1 + (cluster.Count - 1) * circleScale;
+            var radius = Math.Round(Math.Min(3.0 + 4.2 * Math.Sqrt(scaledCount), KekuleConsts.Parameters.MaxCircleDiameter / 2.0));
 
             var latitude = cluster.Latitude;
             var longitude = cluster.Longitude;

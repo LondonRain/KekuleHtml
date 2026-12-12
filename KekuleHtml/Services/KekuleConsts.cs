@@ -55,6 +55,18 @@ public static class KekuleConsts
         /// Number of entries shown in each "research focus" top list (top places / top surnames).
         /// </summary>
         public const int TopListLength = 5;
+
+        /// <summary>
+        /// Largest diameter of a circle on the migration map, in pixels.
+        /// </summary>
+        public const int MaxCircleDiameter = 100;
+
+        /// <summary>
+        /// The births are only a small part of all events, so at the same scale the circles of the birthplaces would turn out
+        /// small and hard to tell apart. Therefore every event beyond the first counts this many times for the size of a circle
+        /// while the map shows the birthplaces only.
+        /// </summary>
+        public const int BirthCircleScale = 3;
     }
 
     #endregion
