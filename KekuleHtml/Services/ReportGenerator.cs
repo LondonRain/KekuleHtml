@@ -11,7 +11,8 @@ public static class ReportGenerator
 {
     /// <summary>
     /// Creates the report for the ancestors of <paramref name="rootPerson"/> up to <paramref name="maxGenerations"/> generations
-    /// and writes it as <c>kekule.html</c> into the folder of <paramref name="gedcomPath"/>. Runs on a background thread.
+    /// and writes it into the folder of <paramref name="gedcomPath"/>, named after the start person, see <see cref="ReportFileNameHelper"/>.
+    /// Runs on a background thread.
     /// </summary>
     /// <returns>The path of the written report.</returns>
     public static Task<string> CreateAsync(GedcomIndividualRecord rootPerson, int maxGenerations, string gedcomPath, GedcomAdapter adapter)
@@ -41,7 +42,7 @@ public static class ReportGenerator
             var birthFocusCards = ResearchFocusBuilder.Build(familyTree, birthPoints, KekuleConsts.Parameters.TopListLength);
 
             // create HTML report
-            const string fileName = "kekule.html";
+            var fileName = ReportFileNameHelper.Create(rootPerson);
             var outputPath = Path.Combine(Path.GetDirectoryName(gedcomPath)!, fileName);
             HtmlWriter.Write(outputPath, rootPerson, familyTree, migrationClusters, birthClusters, researchFocusCards, birthFocusCards);
 

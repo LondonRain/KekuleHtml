@@ -54,7 +54,9 @@ An alphabetically sorted list of all individuals in the file is displayed. The s
 
 ![Select Starting Person](img/select_start_person.png)
 
-A `kekule.html` file is then created in the same directory as the GEDCOM file. This file does not open automatically in the browser.
+An HTML file is then created in the same directory as the GEDCOM file. This file does not open automatically in the browser.
+
+The file name is made up of the surname, the given names and the year of birth of the starting person, for example `kekule_KENNEDY_John_Fitzgerald_1917.html`. Without a year of birth the year of baptism counts, and if both are missing, there is no year. Spaces and special characters are replaced by `_` and very long names are shortened. If the starting person has no name, the file is called `kekule.html`. An existing file with the same name is overwritten.
 
 ### User Interface
 
@@ -62,7 +64,7 @@ There is also a user interface. To use it, run `KekuleHtmlUi.exe`.
 
 ![User Interface](img/ui.png)
 
-You can select a GEDCOM file using "Browse ...". Alternatively, you can drag and drop the file (e.g., from Windows Explorer) onto the window to open it. Under "Select start person ...", you can open a drop-down list to specify the starting person. Typing in the text field filters the drop-down list accordingly. Under "Generations" you can limit the output to a specified number of generations. You can use the checkbox to specify whether the file generated after clicking "Create HTML file" should open directly.
+You can select a GEDCOM file using "Browse ...". Alternatively, you can drag and drop the file (e.g., from Windows Explorer) onto the window to open it. Under "Select start person ...", you can open a drop-down list to specify the starting person. Typing in the text field filters the drop-down list accordingly. Under "Generations" you can limit the output to a specified number of generations. You can use the checkbox to specify whether the file generated after clicking "Create HTML file" should open directly. The path of the file then appears under "Output". Clicking it opens the folder in Windows Explorer with the file selected.
 
 ### macOS and Linux
 

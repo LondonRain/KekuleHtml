@@ -2,6 +2,8 @@
 // Copyright (C) 2026 Tim
 using KekuleHtml;
 using Microsoft.Win32;
+using System.Diagnostics;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 
@@ -73,6 +75,27 @@ public partial class MainWindow : Window
     private async void OkButton_Click(object sender, RoutedEventArgs e)
     {
         await _Presenter.GenerateHtmlAsync();
+    }
+
+    /// <summary>
+    /// Opens the folder of the report in the Explorer, with the file selected. Called by the path in the status line.
+    /// </summary>
+    private void OutputPathLink_Click(object sender, RoutedEventArgs e)
+    {
+        var path = _Presenter.OutputPath;
+        if (path is null)
+            return;
+
+        try
+        {
+            // the Explorer needs the full path, a file given on the command line may have brought a relative one
+            var explorerPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+            using var explorer = Process.Start(explorerPath, $"/select,\"{Path.GetFullPath(path)}\"");
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     /// <summary>

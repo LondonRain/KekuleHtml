@@ -160,7 +160,10 @@
     <value>Erzeuge HTML-Datei ...</value>
   </data>
   <data name="StatusHtmlGenerated" xml:space="preserve">
-    <value>HTML-Datei erzeugt: {0}</value>
+    <value>HTML-Datei erzeugt:</value>
+  </data>
+  <data name="StatusOutputPathToolTip" xml:space="preserve">
+    <value>Im Ordner anzeigen</value>
   </data>
   <data name="Output" xml:space="preserve">
     <value>Ausgabe</value>

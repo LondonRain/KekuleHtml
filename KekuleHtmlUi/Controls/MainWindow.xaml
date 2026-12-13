@@ -219,8 +219,7 @@
                 <!-- Status text, ends with an ellipsis if it does not fit. A larger window shows more of it. -->
                 <TextBlock Margin="0 6 0 0"
                            TextWrapping="Wrap"
-                           TextTrimming="CharacterEllipsis"
-                           Text="{Binding StatusText}">
+                           TextTrimming="CharacterEllipsis">
 
                     <!-- Error style -->
                     <TextBlock.Style>
@@ -236,6 +235,13 @@
                             </Style.Triggers>
                         </Style>
                     </TextBlock.Style>
+
+                    <!-- The path of the report follows as a link, empty as long as there is none -->
+                    <Run Text="{Binding StatusText, Mode=OneWay}" />
+                    <Hyperlink Click="OutputPathLink_Click"
+                               ToolTip="{x:Static local:Resources.StatusOutputPathToolTip}">
+                        <Run Text="{Binding OutputPath, Mode=OneWay}" />
+                    </Hyperlink>
 
                 </TextBlock>
             </DockPanel>

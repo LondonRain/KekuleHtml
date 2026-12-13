@@ -28,6 +28,8 @@ Wenn alles an der richtigen Stelle abgelegt wurde, erscheint "KekuleHtml" in Ahn
 
 ![Plugin für Ahnenblatt](../img/ahnenblatt.png)
 
+Die HTML-Datei wird im temporären Ordner `%TEMP%\KekuleHtml` erzeugt, den Windows gelegentlich aufräumt. Wer die Datei behalten will, klickt in KekuleHtml auf den angezeigten Pfad und kopiert sie aus dem geöffneten Ordner an einen eigenen Ort.
+
 ### Koordinaten für Kartenfunktionalität
 
 Damit die [Kartenfunktionalität](../README.md#geographische-verteilung-der-ahnenlinien) funktioniert, müssen Koordinaten erfasst worden sein. Dies funktioniert in Ahnenblatt über die Ortsverwaltung, die eine Suche nach dem Ortsnamen und die Übernahme der Koordinaten von einer Karte aus unterstützt:
@@ -64,6 +66,8 @@ Documents/
 If everything has been placed in the correct location, "KekuleHtml" will appear in Ahnenblatt under "Tools/KekuleHtml/Start..." in the menu.
 
 ![Plugin for Ahnenblatt](../img/ahnenblatt.png)
+
+The HTML file is created in the temporary folder `%TEMP%\KekuleHtml`, which Windows cleans up from time to time. To keep the file, click the path shown in KekuleHtml and copy it from the folder that opens to a place of your own.
 
 ### Coordinates for map functionality
 

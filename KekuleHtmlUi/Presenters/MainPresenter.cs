@@ -134,6 +134,17 @@ public class MainPresenter : BindableBase
         private set => SetProperty(ref _StatusText, value);
     }
 
+    private string? _OutputPath;
+    /// <summary>
+    /// Path of the report just written, shown as a link behind <see cref="StatusText"/>.
+    /// <see langword="null"/> as soon as the status is about something else.
+    /// </summary>
+    public string? OutputPath
+    {
+        get => _OutputPath;
+        private set => SetProperty(ref _OutputPath, value);
+    }
+
     private bool _HasError;
     /// <summary>
     /// Drives the <see cref="StatusText"/> text color via a DataTrigger in XAML.
@@ -253,7 +264,8 @@ public class MainPresenter : BindableBase
 
             var outputPath = await ReportGenerator.CreateAsync(person.Person, MaxGenerations, GedcomFilePath, _GedcomAdapter);
 
-            SetStatus(string.Format(Resources.StatusHtmlGenerated, outputPath));
+            SetStatus(Resources.StatusHtmlGenerated);
+            OutputPath = outputPath;
 
             if (OpenFileAfterGeneration && File.Exists(outputPath))
             {
@@ -276,6 +288,7 @@ public class MainPresenter : BindableBase
     private void SetStatus(string message, bool isError = false)
     {
         StatusText = message;
+        OutputPath = null;
         HasError = isError;
         ErrorDetails = null;
     }
@@ -287,6 +300,7 @@ public class MainPresenter : BindableBase
     private void SetErrorStatus(Exception ex, string message)
     {
         StatusText = string.Format(message, KekuleHtml.ExceptionHelper.GetShortMessageText(ex));
+        OutputPath = null;
         HasError = true;
         ErrorDetails = $"KekuleHtml {AppOptions.Version}, {RuntimeInformation.OSDescription}{Environment.NewLine}"
             + string.Format(message, KekuleHtml.ExceptionHelper.GetMessageText(ex));

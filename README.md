@@ -54,7 +54,9 @@ Eine alphabetisch sortierte Liste aller in der Datei existierenden Personen wird
 
 ![Startperson auswählen](img/select_start_person.png)
 
-Anschließend wird im selben Verzeichnis wie die GEDCOM-Datei eine `kekule.html` erzeugt. Diese wird nicht automatisch im Browser geöffnet.
+Anschließend wird im selben Verzeichnis wie die GEDCOM-Datei eine HTML-Datei erzeugt. Diese wird nicht automatisch im Browser geöffnet.
+
+Der Dateiname setzt sich aus Nachname, Vornamen und Geburtsjahr der Startperson zusammen, zum Beispiel `kekule_KENNEDY_John_Fitzgerald_1917.html`. Ohne Geburtsjahr zählt das Taufjahr, und fehlt beides, entfällt die Jahreszahl. Leerzeichen und Sonderzeichen werden durch `_` ersetzt und sehr lange Namen gekürzt. Hat die Startperson keinen Namen, heißt die Datei `kekule.html`. Eine vorhandene Datei mit demselben Namen wird überschrieben.
 
 ### Oberfläche
 
@@ -62,7 +64,7 @@ Es gibt aber auch eine Bedienoberfläche. Dazu die `KekuleHtmlUi.exe` starten.
 
 ![Bedienoberfläche](img/ui.png)
 
-Über "Durchsuchen ..." kann eine GEDCOM-Datei ausgewählt werden. Alternativ lässt sich diese per Drag and Drop (etwa aus dem Windows Explorer heraus) auf das Fenster ziehen und so öffnen. Unter "Startperson auswählen ..." lässt sich eine Auswahlliste öffnen, um diese festzulegen. Wenn man in das Textfeld tippt, wird die Auswahlliste entsprechend gefiltert. Unter "Generationen" lässt sich die Ausgabe auf eine festgelegte Anzahl an Generationen begrenzen. Über ein Häkchen lässt sich festlegen, ob die nach einem Klick auf "HTML-Datei erstellen" generierte Datei direkt geöffnet werden soll.
+Über "Durchsuchen ..." kann eine GEDCOM-Datei ausgewählt werden. Alternativ lässt sich diese per Drag and Drop (etwa aus dem Windows Explorer heraus) auf das Fenster ziehen und so öffnen. Unter "Startperson auswählen ..." lässt sich eine Auswahlliste öffnen, um diese festzulegen. Wenn man in das Textfeld tippt, wird die Auswahlliste entsprechend gefiltert. Unter "Generationen" lässt sich die Ausgabe auf eine festgelegte Anzahl an Generationen begrenzen. Über ein Häkchen lässt sich festlegen, ob die nach einem Klick auf "HTML-Datei erstellen" generierte Datei direkt geöffnet werden soll. Unter "Ausgabe" steht danach der Pfad der Datei. Ein Klick darauf öffnet den Ordner im Windows Explorer und markiert die Datei.
 
 ### macOS und Linux
 

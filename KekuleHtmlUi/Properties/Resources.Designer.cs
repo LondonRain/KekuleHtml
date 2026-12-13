@@ -268,11 +268,20 @@ namespace KekuleHtmlUi {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to HTML file generated: {0}.
+        ///   Looks up a localized string similar to HTML file generated:.
         /// </summary>
         public static string StatusHtmlGenerated {
             get {
                 return ResourceManager.GetString("StatusHtmlGenerated", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show in folder.
+        /// </summary>
+        public static string StatusOutputPathToolTip {
+            get {
+                return ResourceManager.GetString("StatusOutputPathToolTip", resourceCulture);
             }
         }
 
