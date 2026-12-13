@@ -243,6 +243,34 @@
     <value>Where there is no birthplace, the place of baptism counts.</value>
     <comment>Tooltip of that switch.</comment>
   </data>
+  <data name="HtmlEventBarMitzvah" xml:space="preserve">
+    <value>Bar mitzvah</value>
+    <comment>Told in parentheses behind the year of an event in a map popup, like the other HtmlEvent entries.</comment>
+  </data>
+  <data name="HtmlEventBatMitzvah" xml:space="preserve">
+    <value>Bat mitzvah</value>
+  </data>
+  <data name="HtmlEventCatholicConfirmation" xml:space="preserve">
+    <value>Catholic confirmation</value>
+  </data>
+  <data name="HtmlEventCivilMarriage" xml:space="preserve">
+    <value>civil</value>
+  </data>
+  <data name="HtmlEventConfirmation" xml:space="preserve">
+    <value>Confirmation</value>
+  </data>
+  <data name="HtmlEventEmigration" xml:space="preserve">
+    <value>Emigration</value>
+  </data>
+  <data name="HtmlEventFirstCommunion" xml:space="preserve">
+    <value>First communion</value>
+  </data>
+  <data name="HtmlEventImmigration" xml:space="preserve">
+    <value>Immigration</value>
+  </data>
+  <data name="HtmlEventReligiousMarriage" xml:space="preserve">
+    <value>religious</value>
+  </data>
   <data name="HtmlSectionPrint" xml:space="preserve">
     <value>Print</value>
     <comment>Label of the button next to every section heading that prints only this section.</comment>

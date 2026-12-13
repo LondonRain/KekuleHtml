@@ -20,9 +20,76 @@ public enum PointOrigin
     Baptism,
 
     /// <summary>
+    /// The confirmation of the person.
+    /// </summary>
+    /// <remarks>
+    /// Protestant: mostly at about 14, the young person affirms the faith of the infant baptism and becomes a full member of the
+    /// congregation. CONF is the GEDCOM tag for a confirmation of any denomination, Ahnenblatt uses it for this one.
+    /// </remarks>
+    Confirmation,
+
+    /// <summary>
+    /// The Catholic confirmation ("Firmung") of the person.
+    /// </summary>
+    /// <remarks>
+    /// Catholic: a sacrament, mostly for teenagers and given by a bishop, which completes the baptism with the gift of the
+    /// Holy Spirit.
+    /// </remarks>
+    CatholicConfirmation,
+
+    /// <summary>
+    /// The first communion of the person.
+    /// </summary>
+    /// <remarks>
+    /// Catholic: the first time a child receives the Eucharist, mostly at about nine.
+    /// </remarks>
+    FirstCommunion,
+
+    /// <summary>
+    /// The bar mitzvah of the person.
+    /// </summary>
+    /// <remarks>
+    /// Jewish: at 13 a boy comes of age religiously and is bound by the commandments from then on.
+    /// </remarks>
+    BarMitzvah,
+
+    /// <summary>
+    /// The bat mitzvah of the person.
+    /// </summary>
+    /// <remarks>
+    /// Jewish: the same coming of age for a girl, at 12.
+    /// </remarks>
+    BatMitzvah,
+
+    /// <summary>
     /// A marriage of the person, taken from the family in which the person is a spouse.
     /// </summary>
     Marriage,
+
+    /// <summary>
+    /// A divorce of the person, taken from the family in which the person is a spouse.
+    /// </summary>
+    Divorce,
+
+    /// <summary>
+    /// A residence or census of the person, either of the person alone or of a family in which the person is a spouse.
+    /// </summary>
+    Residence,
+
+    /// <summary>
+    /// An emigration of the person.
+    /// </summary>
+    Emigration,
+
+    /// <summary>
+    /// An immigration of the person.
+    /// </summary>
+    Immigration,
+
+    /// <summary>
+    /// An occupation of the person.
+    /// </summary>
+    Occupation,
 
     /// <summary>
     /// The death of the person.
@@ -30,9 +97,9 @@ public enum PointOrigin
     Death,
 
     /// <summary>
-    /// A residence of the person, either of the person alone or of a family in which the person is a spouse.
+    /// The burial of the person.
     /// </summary>
-    Residence
+    Burial
 }
 
 /// <summary>
@@ -59,14 +126,20 @@ public class MigrationPoint
     public required string PlaceName { get; init; }
 
     /// <summary>
-    /// The year of the event, or the first year of a residence.
+    /// The year of the event, or the first year of a residence or occupation.
     /// </summary>
     public required int YearFrom { get; init; }
 
     /// <summary>
-    /// The last year of a residence, <see langword="null"/> for a single year.
+    /// The last year of a residence or occupation, <see langword="null"/> for a single year.
     /// </summary>
     public int? YearTo { get; init; }
+
+    /// <summary>
+    /// What is told about the event behind its year, e.g. the name of an occupation or the kind of a marriage.
+    /// Taken as is, so it has to be escaped for HTML. <see langword="null"/> for nothing.
+    /// </summary>
+    public string? Detail { get; init; }
 
     /// <summary>
     /// The text the debugger shows for this point.

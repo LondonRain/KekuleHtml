@@ -1,8 +1,5 @@
 ﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
-using GeneGenie.Gedcom;
-using System.Globalization;
-using System.Text;
 
 namespace KekuleHtml.Tests;
 
@@ -27,11 +24,7 @@ public sealed class BaptismFallbackTests
     /// Pins culture and UI culture to German before each test.
     /// </summary>
     [TestInitialize]
-    public void PinCulture()
-    {
-        CultureInfo.CurrentCulture = new CultureInfo("de-DE");
-        CultureInfo.CurrentUICulture = new CultureInfo("de-DE");
-    }
+    public void PinCulture() => UnitTestHelper.PinCulture();
 
     #endregion
 
@@ -47,9 +40,9 @@ public sealed class BaptismFallbackTests
     [DataRow("1 BLES\n2 DATE 1901", null)]
     public async Task The_christening_counts_before_the_baptism(string events, string? expectedYear)
     {
-        var person = await ReadPersonAsync(events);
+        var person = (await UnitTestHelper.ReadAdapterAsync(events)).Individuals.Single();
 
-        var year = person.GetBaptism()?.Date.DateString;
+        var year = person.Baptism?.Date.DateString;
 
         Assert.AreEqual(expectedYear, year);
     }
@@ -63,7 +56,7 @@ public sealed class BaptismFallbackTests
     [DataRow("1 CHR\n2 PLAC Beta\n1 DEAT\n2 DATE 4 MAR 1970", "† 04.03.1970")]
     public async Task The_date_of_baptism_stands_in_for_a_missing_date_of_birth(string events, string expected)
     {
-        var person = await ReadPersonAsync(events);
+        var person = (await UnitTestHelper.ReadAdapterAsync(events)).Individuals.Single();
 
         Assert.AreEqual(expected, person.GetFormattedDates());
     }
@@ -75,7 +68,7 @@ public sealed class BaptismFallbackTests
     [DataRow("1 CHR\n2 PLAC Beta", null)]
     public async Task The_statistics_count_the_year_of_baptism_without_a_year_of_birth(string events, int? expected)
     {
-        var familyTree = CreateFamilyTree(await ReadPersonAsync(events));
+        var familyTree = UnitTestHelper.CreateFamilyTree((await UnitTestHelper.ReadAdapterAsync(events)).Individuals.Single());
 
         Assert.AreEqual(expected, familyTree.Generations.Single().BirthMinYear);
     }
@@ -105,8 +98,8 @@ public sealed class BaptismFallbackTests
     [DataRow("1 BIRT\n2 PLAC Alpha", "")]
     public async Task The_baptism_adds_these_points_to_the_map(string events, string expected)
     {
-        var familyTree = CreateFamilyTree(await ReadPersonAsync(events));
-        var collector = new MigrationCollector(await ReadAdapterAsync(events));
+        var familyTree = UnitTestHelper.CreateFamilyTree((await UnitTestHelper.ReadAdapterAsync(events)).Individuals.Single());
+        var collector = new MigrationCollector(await UnitTestHelper.ReadAdapterAsync(events));
 
         var points = collector.GetMigrationPoints(familyTree);
         var birthplaces = MigrationCollector.SelectBirthplaces(points);
@@ -114,55 +107,6 @@ public sealed class BaptismFallbackTests
         var described = points.Select(p => $"{p.PointOrigin} {p.YearFrom} {p.PlaceName}{(birthplaces.Contains(p) ? " [birthplace]" : string.Empty)}");
 
         Assert.AreEqual(expected, string.Join(" | ", described));
-    }
-
-    #endregion
-
-    #region Helpers
-
-    /// <summary>
-    /// The family tree which consists of <paramref name="person"/> alone, as the proband.
-    /// </summary>
-    private static FamilyTree CreateFamilyTree(GedcomIndividualRecord person)
-    {
-        return FamilyTree.CreateFamilyTree([new Person { KekuleNumber = 1, GedcomRecord = person, Colour = MaryHillColour.Blue }]);
-    }
-
-    /// <summary>
-    /// The person with the GEDCOM lines <paramref name="events"/>.
-    /// </summary>
-    private static async Task<GedcomIndividualRecord> ReadPersonAsync(string events) => (await ReadAdapterAsync(events)).Individuals.Single();
-
-    /// <summary>
-    /// Reads a GEDCOM file with a single person, who has the GEDCOM lines <paramref name="events"/>.
-    /// </summary>
-    private static async Task<GedcomAdapter> ReadAdapterAsync(string events)
-    {
-        var gedcom = $"""
-            0 HEAD
-            1 GEDC
-            2 VERS 5.5.1
-            2 FORM LINEAGE-LINKED
-            1 CHAR UTF-8
-            0 @I1@ INDI
-            1 NAME Anna /Test/
-            {events}
-            0 TRLR
-            """;
-
-        var directory = Directory.CreateTempSubdirectory("kekulehtml-tests-");
-
-        try
-        {
-            var path = Path.Combine(directory.FullName, "test.ged");
-            await File.WriteAllTextAsync(path, gedcom, new UTF8Encoding(false));
-
-            return new GedcomAdapter(path);
-        }
-        finally
-        {
-            directory.Delete(true);
-        }
     }
 
     #endregion

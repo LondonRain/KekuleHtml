@@ -114,10 +114,15 @@ Liegen für Personen geolokalisierte Orte vor ([LATI- und LONG-Tag](https://gedc
 Als Grundlage der Karte werden für jede Person folgende Ereignisse samt Name, Zeitpunkt, Familienzweig und Ort eingesammelt - wenn ein Ort mit Koordinaten vorhanden ist:
 - Geburtsort
 - Taufort
-- Heiratsort
+- Orte von Konfirmation, Firmung, Erstkommunion, Bar und Bat Mizwa
+- Heiratsorte
+- Scheidungsorte
 - Sterbeort
-- Wohnorte einer Person
-- Wohnorte einer Heirat/Familie
+- Bestattungsort
+- Wohnorte und Volkszählungen einer Person
+- Wohnorte und Volkszählungen einer Heirat/Familie
+- Orte der Aus- und Einwanderung
+- Orte eines Berufs
 
 #### Cluster
 
@@ -131,7 +136,21 @@ Existieren an einem Ort Ereignis-Cluster mehrerer Familienzweige, überlagern si
 
 ![Cluster mit Offset](img/migration_map_offset.png)
 
-Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereignisanzahl und dem Ereigniszeitraum. Unter Details findet sich eine alphabetisch sortierte Liste der dort vorkommenden Personen mit Geburts- (*), Tauf- (`~`) und Sterbejahren (†), Jahr einer Eheschließung (⚭), sowie einer Zeitspanne von wann bis wann sie dort gelebt hat (⌂).
+Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereignisanzahl und dem Ereigniszeitraum. Unter Details findet sich eine alphabetisch sortierte Liste der dort vorkommenden Personen mit den Jahren ihrer Ereignisse:
+
+| Zeichen | Ereignis |
+|:---:|---|
+| `*` | Geburt |
+| `~` | Taufe |
+| ✦ | Konfirmation, Firmung, Erstkommunion, Bar oder Bat Mizwa, benannt in Klammern |
+| ⚭ | Heirat, mit "standesamtlich" oder "kirchlich", wenn die Datei die Art nennt |
+| ⚮ | Scheidung |
+| ⌂ | Wohnort oder Volkszählung, zusammengefasst zu einer Zeitspanne |
+| → | Auswanderung |
+| ← | Einwanderung |
+| ⚒ | Beruf, mit Bezeichnung in Klammern |
+| † | Tod |
+| ⚰ | Bestattung |
 
 ![Cluster-Details](img/migration_map_details.png)
 
@@ -169,7 +188,7 @@ Auch hier gibt es einen Schalter "Nur Geburtsorte", rechts in der Gesamtleiste. 
 
 In der eigentlichen Ahnenliste werden pro Generation alle vorhandenen Personen in einer kompakten Form ausgegeben. Auch hier findet die farbliche Kodierung nach Mary Hill Anwendung.
 
-Fehlt bei einer Person das Geburtsdatum, steht stattdessen das Taufdatum mit einer Tilde (`~`) da, auch bei der Auswahl der Startperson. Zeitleiste und Statistik rechnen dann mit dem Taufjahr.
+Fehlt bei einer Person das Geburtsdatum, steht stattdessen das Taufdatum mit einer Tilde (`~`) da, auch bei der Auswahl der Startperson. Zeitleiste und Statistik rechnen dann mit dem Taufjahr. Ebenso steht ohne Sterbedatum das Datum der Bestattung mit einem Sarg (⚰) da, und Zeitleiste und Statistik rechnen mit dem Jahr der Bestattung.
 
 Pro Generation wird der Zeitraum der vorkommenden Geburten und Todesfälle ausgegeben, außerdem wird jeweils der Durchschnitt und Median der Lebensspanne der Generation berechnet.
 

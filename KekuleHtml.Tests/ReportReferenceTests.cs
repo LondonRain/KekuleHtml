@@ -141,8 +141,7 @@ public sealed partial class ReportReferenceTests
         var culture = CultureInfo.CurrentCulture;
         var uiCulture = CultureInfo.CurrentUICulture;
 
-        CultureInfo.CurrentCulture = new CultureInfo("en-US");
-        CultureInfo.CurrentUICulture = new CultureInfo("en-US");
+        UnitTestHelper.PinCulture("en-US");
 
         var directory = Directory.CreateTempSubdirectory("kekulehtml-tests-");
 

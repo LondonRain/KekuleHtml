@@ -54,7 +54,7 @@ public sealed class MigrationCluster
     #region Display
 
     /// <summary>
-    /// Detailed HTML about events in this cluster to display in tooltip. The person names in it are escaped, the markup is not.
+    /// Detailed HTML about events in this cluster to display in tooltip. What comes from the GEDCOM file is escaped, the markup is not.
     /// </summary>
     public string DescriptionHtml
     {
@@ -67,77 +67,61 @@ public sealed class MigrationCluster
                 sbOuter.Append("<ul>");
 
                 foreach (var pointsOfPerson in MigrationPoints.GroupBy(p => p.Person))
-                {
-                    var sbInner = new StringBuilder();
-
-                    // --- Name
-
-                    // the name comes from the gedcom file, the markup around it is ours
-                    sbInner.Append($"{HtmlHelper.Escape(pointsOfPerson.Key.FormattedName)}: ");
-
-                    // --- Birth
-
-                    // don't know whether multiple birth entries would be allowed. but better ignore others than simply crash.
-                    var birth = pointsOfPerson.FirstOrDefault(p => p.PointOrigin == PointOrigin.Birth);
-
-                    if (birth != null)
-                        sbInner.Append($"{KekuleConsts.Symbols.Birth} {birth.YearFrom}, ");
-
-                    // --- Baptism
-
-                    var baptism = pointsOfPerson.FirstOrDefault(p => p.PointOrigin == PointOrigin.Baptism);
-
-                    if (baptism != null)
-                        sbInner.Append($"{KekuleConsts.Symbols.Baptism} {baptism.YearFrom}, ");
-
-                    // --- Marriage
-
-                    var marriages = pointsOfPerson.Where(p => p.PointOrigin == PointOrigin.Marriage).ToList();
-
-                    if (marriages.Count > 0)
-                    {
-                        sbInner.Append($"{KekuleConsts.Symbols.Marriage} ");
-
-                        foreach (var marriage in marriages)
-                            sbInner.Append($"{marriage.YearFrom}, ");
-                    }
-
-                    // --- Residence
-
-                    var residences = pointsOfPerson.Where(p => p.PointOrigin == PointOrigin.Residence).ToList();
-
-                    if (residences.Count > 0)
-                    {
-                        var allYears = residences.Select(r => r.YearFrom).Concat(residences.Select(r => r.YearTo).OfType<int>()).ToList();
-
-                        if (allYears.Count > 0)
-                        {
-                            int minYear = allYears.Min();
-                            int? maxYear = allYears.Max();
-
-                            if (maxYear.HasValue && maxYear != minYear)
-                                sbInner.Append($"{KekuleConsts.Symbols.Residence} {minYear} - {maxYear}, ");
-                            else
-                                sbInner.Append($"{KekuleConsts.Symbols.Residence} {minYear}, ");
-                        }
-                    }
-
-                    // --- Death
-
-                    // don't know whether multiple death entries would be allowed. but better ignore others than simply crash.
-                    var death = pointsOfPerson.FirstOrDefault(p => p.PointOrigin == PointOrigin.Death);
-
-                    if (death != null)
-                        sbInner.Append($"{KekuleConsts.Symbols.Death} {death.YearFrom}, ");
-
-                    sbOuter.Append($"<li>{sbInner.ToString().TrimEnd().TrimEnd(',')}</li>");
-                }
+                    sbOuter.Append(DescribePerson(pointsOfPerson.Key, pointsOfPerson));
 
                 sbOuter.Append("</ul>");
             }
 
             return sbOuter.ToString();
         }
+    }
+
+    /// <summary>
+    /// The list item of the popup for <paramref name="person"/>: the name followed by the entries of the <paramref name="points"/>,
+    /// like "Doe, Jane: * 1890, ⚭ 1915 (civil), † 1969".
+    /// </summary>
+    private static string DescribePerson(Person person, IEnumerable<MigrationPoint> points)
+    {
+        var entries = new List<string>();
+
+        // the vocabularies decide which entry comes first, not the order of the points: one kind of event after the other
+        foreach (var kind in EventVocabulary.All)
+        {
+            // adds nothing if the person has no event of this kind at this place
+            entries.AddRange(DescribeEvents(kind, points));
+        }
+
+        // the name comes from the gedcom file, the markup around it is ours
+        return $"<li>{HtmlHelper.Escape(person.FormattedName)}: {string.Join(", ", entries)}</li>";
+    }
+
+    /// <summary>
+    /// The entries of the popup for those of the <paramref name="points"/> of a person which are of the <paramref name="kind"/>.
+    /// </summary>
+    private static IEnumerable<string> DescribeEvents(EventVocabulary kind, IEnumerable<MigrationPoint> points)
+    {
+        // the points of this kind, the earliest first
+        var ofKind = points.Where(p => p.PointOrigin == kind.Origin).OrderBy(p => p.YearFrom).ToList();
+
+        // residences and censuses would crowd the popup, so they make one entry from the first to the last year.
+        // a point which lasts several years counts with its last year as well.
+        if (ofKind.Count > 0 && kind.MergesYears)
+            return [DescribeEvent(kind.Symbol, ofKind[0].YearFrom, ofKind.Max(p => Math.Max(p.YearFrom, p.YearTo ?? p.YearFrom)), detail: null)];
+
+        // every other event gets an entry of its own, e.g. a civil and a religious marriage of the same year
+        return ofKind.Select(p => DescribeEvent(kind.Symbol, p.YearFrom, p.YearTo, p.Detail));
+    }
+
+    /// <summary>
+    /// One entry of the popup like "⚭ 1905 (civil)": the <paramref name="symbol"/>, the year or years and the <paramref name="detail"/>, if there is one.
+    /// </summary>
+    private static string DescribeEvent(string symbol, int yearFrom, int? yearTo, string? detail)
+    {
+        // a span of years only with a second year which differs from the first
+        var years = yearTo.HasValue && yearTo != yearFrom ? $"{yearFrom} - {yearTo}" : $"{yearFrom}";
+
+        // no parentheses without a detail. it may come from the gedcom file like the name of an occupation, so it is escaped.
+        return detail == null ? $"{symbol} {years}" : $"{symbol} {years} ({HtmlHelper.Escape(detail)})";
     }
 
     /// <summary>

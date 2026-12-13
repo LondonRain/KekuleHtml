@@ -14,6 +14,23 @@ public static partial class GedcomRecordExtensions
     #region GedcomIndividualRecord
 
     /// <summary>
+    /// The events GeneGenie has no property for, next to its own <see cref="GedcomIndividualRecord.Birth"/> and <see cref="GedcomIndividualRecord.Death"/>.
+    /// </summary>
+    /// <param name="person">The person whose events are looked up.</param>
+    extension(GedcomIndividualRecord person)
+    {
+        /// <summary>
+        /// The baptism, see <see cref="EventVocabulary.Baptism"/>. <see langword="null"/> if there is none.
+        /// </summary>
+        public GedcomIndividualEvent? Baptism => EventVocabulary.Baptism.Select(person.Events).FirstOrDefault();
+
+        /// <summary>
+        /// The burial, <see langword="null"/> if there is none.
+        /// </summary>
+        public GedcomIndividualEvent? Burial => EventVocabulary.Burial.Select(person.Events).FirstOrDefault();
+    }
+
+    /// <summary>
     /// The name of <paramref name="person"/> for display: "Surname, Given names" without commas and quotes in the given names,
     /// otherwise the full name without the surname slashes, or the localised "unknown" if there is no name at all.
     /// </summary>
@@ -39,18 +56,6 @@ public static partial class GedcomRecordExtensions
     }
 
     /// <summary>
-    /// The baptism of <paramref name="person"/>: the christening (CHR), else the baptism (BAPM).
-    /// <see langword="null"/> if there is neither.
-    /// </summary>
-    public static GedcomIndividualEvent? GetBaptism(this GedcomIndividualRecord person)
-    {
-        // left out on purpose: CHRA is the christening of an adult, so its date says nothing about the birth,
-        // and BLES is a blessing, which is no baptism.
-        return person.Events.FirstOrDefault(e => e.EventType == GedcomEventType.CHR)
-            ?? person.Events.FirstOrDefault(e => e.EventType == GedcomEventType.BAPM);
-    }
-
-    /// <summary>
     /// The year of birth of <paramref name="person"/>, else the year of the baptism.
     /// </summary>
     public static bool TryGetBirthYear(this GedcomIndividualRecord person, out int? year)
@@ -58,39 +63,54 @@ public static partial class GedcomRecordExtensions
         year = null;
 
         return person.Birth?.Date?.TryGetYear1(out year) == true
-            || person.GetBaptism()?.Date?.TryGetYear1(out year) == true;
+            || person.Baptism?.Date?.TryGetYear1(out year) == true;
+    }
+
+    /// <summary>
+    /// The year of death of <paramref name="person"/>, else the year of the burial.
+    /// </summary>
+    public static bool TryGetDeathYear(this GedcomIndividualRecord person, out int? year)
+    {
+        year = null;
+
+        return person.Death?.Date?.TryGetYear1(out year) == true
+            || person.Burial?.Date?.TryGetYear1(out year) == true;
     }
 
     /// <summary>
     /// The dates of birth and death of <paramref name="person"/> for display, see <see cref="JoinBirthAndDeath"/>.
-    /// Without a date of birth that of the baptism takes its place. Empty if none is known.
+    /// Without a date of birth that of the baptism takes its place, without a date of death that of the burial. Empty if none is known.
     /// </summary>
     public static string GetFormattedDates(this GedcomIndividualRecord person)
     {
         var birth = FormatDate(person.Birth?.Date);
-        var baptism = FormatDate(person.GetBaptism()?.Date);
+        var baptism = FormatDate(person.Baptism?.Date);
         var death = FormatDate(person.Death?.Date);
+        var burial = FormatDate(person.Burial?.Date);
 
-        return string.IsNullOrWhiteSpace(birth)
-            ? JoinBirthAndDeath(baptism, death, isBaptism: true)
-            : JoinBirthAndDeath(birth, death);
+        var isBaptism = string.IsNullOrWhiteSpace(birth);
+        var isBurial = string.IsNullOrWhiteSpace(death);
+
+        return JoinBirthAndDeath(isBaptism ? baptism : birth, isBurial ? burial : death, isBaptism, isBurial);
     }
 
     /// <summary>
-    /// Puts the formatted birth and death date together as "* birth – † death", with "~" for a date of baptism. Either one may be missing.
+    /// Puts the formatted birth and death date together as "* birth – † death", with "~" for a date of baptism and a coffin for a date of burial.
+    /// Either one may be missing.
     /// </summary>
-    internal static string JoinBirthAndDeath(string? birth, string? death, bool isBaptism = false)
+    internal static string JoinBirthAndDeath(string? birth, string? death, bool isBaptism = false, bool isBurial = false)
     {
         var hasBirth = !string.IsNullOrWhiteSpace(birth);
         var hasDeath = !string.IsNullOrWhiteSpace(death);
-        var symbol = isBaptism ? KekuleConsts.Symbols.Baptism : KekuleConsts.Symbols.Birth;
+        var birthSymbol = isBaptism ? KekuleConsts.Symbols.Baptism : KekuleConsts.Symbols.Birth;
+        var deathSymbol = isBurial ? KekuleConsts.Symbols.Burial : KekuleConsts.Symbols.Death;
 
         if (hasBirth && hasDeath)
-            return $"{symbol}{KekuleConsts.Symbols.NoBreakSpace}{birth} – {KekuleConsts.Symbols.Death}{KekuleConsts.Symbols.NoBreakSpace}{death}";
+            return $"{birthSymbol}{KekuleConsts.Symbols.NoBreakSpace}{birth} – {deathSymbol}{KekuleConsts.Symbols.NoBreakSpace}{death}";
         else if (hasBirth)
-            return $"{symbol}{KekuleConsts.Symbols.NoBreakSpace}{birth}";
+            return $"{birthSymbol}{KekuleConsts.Symbols.NoBreakSpace}{birth}";
         else if (hasDeath)
-            return $"{KekuleConsts.Symbols.Death}{KekuleConsts.Symbols.NoBreakSpace}{death}";
+            return $"{deathSymbol}{KekuleConsts.Symbols.NoBreakSpace}{death}";
         else
             return string.Empty;
     }

@@ -1,7 +1,6 @@
 ﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using GeneGenie.Gedcom;
-using System.Globalization;
 
 namespace KekuleHtml.Tests;
 
@@ -32,12 +31,7 @@ public sealed class GedcomRecordExtensionsDateTests
     /// Pins culture and UI culture to German before each test.
     /// </summary>
     [TestInitialize]
-    public void PinCulture()
-    {
-        // The "d" format and the qualifier words depend on the culture; pin both so the expected strings are deterministic.
-        CultureInfo.CurrentCulture = new CultureInfo("de-DE");
-        CultureInfo.CurrentUICulture = new CultureInfo("de-DE");
-    }
+    public void PinCulture() => UnitTestHelper.PinCulture();
 
     #endregion
 

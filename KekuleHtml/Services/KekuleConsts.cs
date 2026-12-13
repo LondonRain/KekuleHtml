@@ -86,27 +86,57 @@ public static class KekuleConsts
         /// <summary>
         /// The genealogical symbol of a birth, an asterisk.
         /// </summary>
-        public const char Birth = '*';
+        public const string Birth = "*";
 
         /// <summary>
         /// The genealogical symbol of a baptism, a tilde.
         /// </summary>
-        public const char Baptism = '~';
+        public const string Baptism = "~";
+
+        /// <summary>
+        /// The symbol of a religious event like a confirmation or a bar mitzvah, a four pointed star (U+2726). No genealogical standard.
+        /// </summary>
+        public const string Religious = "✦";
 
         /// <summary>
         /// The genealogical symbol of a marriage, two interlocked rings (U+26AD).
         /// </summary>
-        public const char Marriage = '⚭';
+        public const string Marriage = "⚭";
+
+        /// <summary>
+        /// The genealogical symbol of a divorce, two separated rings (U+26AE).
+        /// </summary>
+        public const string Divorce = "⚮";
 
         /// <summary>
         /// The symbol of a residence, a house (U+2302).
         /// </summary>
-        public const char Residence = '⌂';
+        public const string Residence = "⌂";
+
+        /// <summary>
+        /// The symbol of an emigration, an arrow away (U+2192).
+        /// </summary>
+        public const string Emigration = "→";
+
+        /// <summary>
+        /// The symbol of an immigration, an arrow back (U+2190).
+        /// </summary>
+        public const string Immigration = "←";
+
+        /// <summary>
+        /// The symbol of an occupation, hammer and pick (U+2692). The variation selector (U+FE0E) asks for text instead of a colourful emoji.
+        /// </summary>
+        public const string Occupation = "\u2692\uFE0E";
 
         /// <summary>
         /// The genealogical symbol of a death, a dagger (U+2020).
         /// </summary>
-        public const char Death = '†';
+        public const string Death = "†";
+
+        /// <summary>
+        /// The genealogical symbol of a burial, a coffin (U+26B0). The variation selector (U+FE0E) asks for text instead of a colourful emoji.
+        /// </summary>
+        public const string Burial = "\u26B0\uFE0E";
     }
 
     #endregion

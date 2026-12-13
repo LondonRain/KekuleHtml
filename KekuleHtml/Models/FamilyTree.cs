@@ -87,7 +87,7 @@ public sealed class FamilyTree
     }
 
     /// <summary>
-    /// Creates the <see cref="Generation"/> of the persons in <paramref name="generationGroup"/>, with the statistics of their years of birth (or baptism) and death.
+    /// Creates the <see cref="Generation"/> of the persons in <paramref name="generationGroup"/>, with the statistics of their years of birth (or baptism) and death (or burial).
     /// </summary>
     private static Generation CreateStatistics(IGrouping<int, Person> generationGroup)
     {
@@ -112,8 +112,7 @@ public sealed class FamilyTree
                 }
             }
 
-            if (person.Death != null &&
-                person.Death.Date.TryGetYear1(out var deathYear))
+            if (person.TryGetDeathYear(out var deathYear))
             {
                 deathYears.Add(deathYear!.Value);
             }

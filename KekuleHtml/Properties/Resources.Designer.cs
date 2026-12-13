@@ -259,6 +259,87 @@ namespace KekuleHtml {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bar mitzvah.
+        /// </summary>
+        internal static string HtmlEventBarMitzvah {
+            get {
+                return ResourceManager.GetString("HtmlEventBarMitzvah", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bat mitzvah.
+        /// </summary>
+        internal static string HtmlEventBatMitzvah {
+            get {
+                return ResourceManager.GetString("HtmlEventBatMitzvah", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Catholic confirmation.
+        /// </summary>
+        internal static string HtmlEventCatholicConfirmation {
+            get {
+                return ResourceManager.GetString("HtmlEventCatholicConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to civil.
+        /// </summary>
+        internal static string HtmlEventCivilMarriage {
+            get {
+                return ResourceManager.GetString("HtmlEventCivilMarriage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirmation.
+        /// </summary>
+        internal static string HtmlEventConfirmation {
+            get {
+                return ResourceManager.GetString("HtmlEventConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Emigration.
+        /// </summary>
+        internal static string HtmlEventEmigration {
+            get {
+                return ResourceManager.GetString("HtmlEventEmigration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to First communion.
+        /// </summary>
+        internal static string HtmlEventFirstCommunion {
+            get {
+                return ResourceManager.GetString("HtmlEventFirstCommunion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Immigration.
+        /// </summary>
+        internal static string HtmlEventImmigration {
+            get {
+                return ResourceManager.GetString("HtmlEventImmigration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to religious.
+        /// </summary>
+        internal static string HtmlEventReligiousMarriage {
+            get {
+                return ResourceManager.GetString("HtmlEventReligiousMarriage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Persons.
         /// </summary>
         internal static string HtmlFocusPersons {

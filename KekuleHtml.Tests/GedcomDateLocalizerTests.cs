@@ -144,7 +144,7 @@ public sealed class GedcomDateLocalizerTests
     [DataRow("Vor 1900", null)]
     public void TryLocalize_returns_expected_english_text(string input, string? expected)
     {
-        PinCulture("en-US");
+        UnitTestHelper.PinCulture("en-US");
 
         Assert.AreEqual(expected, GedcomDateLocalizer.TryLocalize(input));
     }
@@ -200,13 +200,7 @@ public sealed class GedcomDateLocalizerTests
     #region Helpers
 
     [TestInitialize]
-    public void PinGerman() => PinCulture("de-DE");
-
-    private static void PinCulture(string name)
-    {
-        CultureInfo.CurrentCulture = new CultureInfo(name);
-        CultureInfo.CurrentUICulture = new CultureInfo(name);
-    }
+    public void PinGerman() => UnitTestHelper.PinCulture();
 
     #endregion
 }

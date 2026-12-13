@@ -114,10 +114,15 @@ If geolocated places are available for individuals ([LATI and LONG tags](https:/
 As the basis for the map, the following events are collected for each person, including name, date, family branch, and location - if a location with coordinates is available:
 - Place of birth
 - Place of baptism
-- Place of marriage
+- Places of confirmation, Catholic confirmation, first communion, bar and bat mitzvah
+- Places of marriage
+- Places of divorce
 - Place of death
-- Places of residence for an individual
-- Places of residence for a marriage/family
+- Place of burial
+- Places of residence and censuses for an individual
+- Places of residence and censuses for a marriage/family
+- Places of emigration and immigration
+- Places of an occupation
 
 #### Clusters
 
@@ -131,7 +136,21 @@ If event clusters from multiple family branches exist at a single location, they
 
 ![Cluster with Offset](img/migration_map_offset.png)
 
-Clicking on one of the clusters opens a pop-up showing the place name, the number of events, and the time period of the events. Under "Details," you'll find an alphabetically sorted list of the people associated with that location, including their birth (*), baptism (`~`), death (†), and marriage (⚭) years, as well as the time period during which they lived there (⌂).
+Clicking on one of the clusters opens a pop-up showing the place name, the number of events, and the time period of the events. Under "Details," you'll find an alphabetically sorted list of the people associated with that location, with the years of their events:
+
+| Symbol | Event |
+|:---:|---|
+| `*` | Birth |
+| `~` | Baptism |
+| ✦ | Confirmation, Catholic confirmation, first communion, bar or bat mitzvah, named in parentheses |
+| ⚭ | Marriage, with "civil" or "religious" if the file tells its kind |
+| ⚮ | Divorce |
+| ⌂ | Residence or census, combined into one time span |
+| → | Emigration |
+| ← | Immigration |
+| ⚒ | Occupation, with its name in parentheses |
+| † | Death |
+| ⚰ | Burial |
 
 ![Cluster Details](img/migration_map_details.png)
 
@@ -169,7 +188,7 @@ Here, too, there is a "Birthplaces only" switch, at the right of the summary bar
 
 In the actual ancestor list, all individuals for each generation are displayed in a compact format. Here, too, Mary Hill's colour-coding system is used.
 
-Where a person has no date of birth, the date of baptism is shown instead with a tilde (`~`), also when choosing the start person. The timeline and the statistics then use the year of baptism.
+Where a person has no date of birth, the date of baptism is shown instead with a tilde (`~`), also when choosing the start person. The timeline and the statistics then use the year of baptism. In the same way, without a date of death the date of burial is shown with a coffin (⚰), and the timeline and the statistics use the year of burial.
 
 For each generation, the time period covering births and deaths is displayed, and the average and median lifespans for that generation are calculated.
 

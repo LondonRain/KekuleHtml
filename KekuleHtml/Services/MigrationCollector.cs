@@ -19,7 +19,7 @@ public class MigrationCollector(GedcomAdapter adapter)
     #region Points
 
     /// <summary>
-    /// Gets the births, baptisms, deaths, residences and marriages of every person in <paramref name="familyTree"/>, each individual only once,
+    /// Gets the events of all kinds of <see cref="EventVocabulary.All"/> of every person in <paramref name="familyTree"/>, each individual only once,
     /// sorted by line, year and place. Only events with a year and a place name count, those with coordinates are <see cref="MigrationPointWithCoordinates"/>.
     /// </summary>
     public IReadOnlyList<MigrationPoint> GetMigrationPoints(FamilyTree familyTree)
@@ -28,11 +28,10 @@ public class MigrationCollector(GedcomAdapter adapter)
 
         foreach (var person in familyTree.AllPersons.Where(p => !p.IsDuplicate))
         {
-            CollectBirth(points, person);
-            CollectBaptism(points, person);
-            CollectDeath(points, person);
-            CollectResidence(points, person);
-            CollectMarriage(points, person);
+            var events = GetEvents(person);
+
+            foreach (var kind in EventVocabulary.All)
+                CollectEvents(points, person, kind, events);
         }
 
         Debug.WriteLine($"Found {points.Count} {nameof(MigrationPoint)}s of which {points.OfType<MigrationPointWithCoordinates>().Count()} have coordinates.");
@@ -58,135 +57,49 @@ public class MigrationCollector(GedcomAdapter adapter)
     }
 
     /// <summary>
-    /// Adds the birth of <paramref name="person"/> to <paramref name="points"/>, if it has a year.
+    /// The events of <paramref name="person"/>: those of the person and those of the families the person is a spouse in.
     /// </summary>
-    private void CollectBirth(IList<MigrationPoint> points, Person person)
+    private List<GedcomEvent> GetEvents(Person person)
     {
-        var birth = person.GedcomRecord.Birth;
+        var events = new List<GedcomEvent>(person.GedcomRecord.Events);
+        events.AddRange(person.GedcomRecord.Attributes);
 
-        if (birth == null || !birth.Date.TryGetYear1(out var year1))
-            return;
-
-        AddPoint(
-            points,
-            person,
-            PointOrigin.Birth,
-            birth.Place,
-            year1!.Value);
-    }
-
-    /// <summary>
-    /// Adds the baptism of <paramref name="person"/> to <paramref name="points"/>, if it has a year.
-    /// </summary>
-    private void CollectBaptism(IList<MigrationPoint> points, Person person)
-    {
-        var baptism = person.GedcomRecord.GetBaptism();
-
-        if (baptism == null || !baptism.Date.TryGetYear1(out var year1))
-            return;
-
-        AddPoint(
-            points,
-            person,
-            PointOrigin.Baptism,
-            baptism.Place,
-            year1!.Value);
-    }
-
-    /// <summary>
-    /// Adds the death of <paramref name="person"/> to <paramref name="points"/>, if it has a year.
-    /// </summary>
-    private void CollectDeath(IList<MigrationPoint> points, Person person)
-    {
-        var death = person.GedcomRecord.Death;
-
-        if (death == null || !death.Date.TryGetYear1(out var year1))
-            return;
-
-        AddPoint(
-            points,
-            person,
-            PointOrigin.Death,
-            death.Place,
-            year1!.Value);
-    }
-
-    /// <summary>
-    /// Adds the residences of <paramref name="person"/> to <paramref name="points"/>: those of the person and those of the families the person is a spouse in.
-    /// </summary>
-    private void CollectResidence(IList<MigrationPoint> points, Person person)
-    {
-        // residence from a single person
-        foreach (var evt in person.GedcomRecord.Attributes)
+        foreach (var familyLink in person.GedcomRecord.SpouseIn)
         {
-            if (evt.GedcomTag != "RESI")
-                continue;
+            var family = _Adapter.GetFamily(familyLink.Family);
 
+            // an event of a family will be added for both partners with a different colour
+            if (family != null)
+                events.AddRange(family.Events);
+        }
+
+        return events;
+    }
+
+    /// <summary>
+    /// Adds the <paramref name="events"/> of <paramref name="person"/> which are of the <paramref name="kind"/> and have a year to <paramref name="points"/>.
+    /// </summary>
+    private void CollectEvents(IList<MigrationPoint> points, Person person, EventVocabulary kind, IReadOnlyList<GedcomEvent> events)
+    {
+        foreach (var evt in kind.Select(events))
+        {
             if (!evt.Date.TryGetYear1(out var year1))
                 continue;
 
             // a second date is optional
-            _ = evt.Date.TryGetYear2(out var year2);
+            int? year2 = null;
+
+            if (kind.HasPeriod)
+                _ = evt.Date.TryGetYear2(out year2);
 
             AddPoint(
                 points,
                 person,
-                PointOrigin.Residence,
+                kind.Origin,
                 evt.Place,
                 year1!.Value,
-                year2);
-        }
-
-        // residences from marriages
-        foreach (var familyLink in person.GedcomRecord.SpouseIn)
-        {
-            var family = _Adapter.GetFamily(familyLink.Family);
-
-            if (family == null)
-                continue;
-
-            foreach (var evt in family.Events)
-            {
-                if (evt.GedcomTag != "RESI")
-                    continue;
-
-                if (!evt.Date.TryGetYear1(out var year1))
-                    continue;
-
-                // a second date is optional
-                _ = evt.Date.TryGetYear2(out var year2);
-
-                // will be added for both partners with a different colour
-                AddPoint(
-                    points,
-                    person,
-                    PointOrigin.Residence,
-                    evt.Place,
-                    year1!.Value,
-                    year2);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Adds the marriages of the families <paramref name="person"/> is a spouse in to <paramref name="points"/>.
-    /// </summary>
-    private void CollectMarriage(IList<MigrationPoint> points, Person person)
-    {
-        foreach (var familyLink in person.GedcomRecord.SpouseIn)
-        {
-            var family = _Adapter.GetFamily(familyLink.Family);
-
-            if (family?.Marriage == null || !family.Marriage.Date.TryGetYear1(out var year1))
-                continue;
-
-            // will be added from both marriage sides with a different colour
-            AddPoint(
-                points,
-                person,
-                PointOrigin.Marriage,
-                family.Marriage.Place,
-                year1!.Value);
+                year2,
+                kind.Describe(evt));
         }
     }
 
@@ -200,7 +113,8 @@ public class MigrationCollector(GedcomAdapter adapter)
         PointOrigin pointOrigin,
         GedcomPlace place,
         int yearFrom,
-        int? yearTo = null)
+        int? yearTo,
+        string? detail)
     {
         // a place name is the minimum needed to attribute the event to a location
         if (place == null || string.IsNullOrWhiteSpace(place.Name))
@@ -208,6 +122,9 @@ public class MigrationCollector(GedcomAdapter adapter)
 
         if (yearTo == yearFrom)
             yearTo = null;
+
+        if (string.IsNullOrWhiteSpace(detail))
+            detail = null;
 
         // points with a georeference can be drawn on the map. the others still count towards the research focus lists.
         var latitudeString = place.Latitude;
@@ -242,6 +159,7 @@ public class MigrationCollector(GedcomAdapter adapter)
                     PlaceName = place.Name,
                     YearFrom = yearFrom,
                     YearTo = yearTo,
+                    Detail = detail,
                     Latitude = latitude,
                     Longitude = longitude
                 });
@@ -255,7 +173,8 @@ public class MigrationCollector(GedcomAdapter adapter)
                     PointOrigin = pointOrigin,
                     PlaceName = place.Name,
                     YearFrom = yearFrom,
-                    YearTo = yearTo
+                    YearTo = yearTo,
+                    Detail = detail
                 });
         }
     }
