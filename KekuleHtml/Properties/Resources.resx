@@ -245,7 +245,7 @@
   </data>
   <data name="HtmlEventBarMitzvah" xml:space="preserve">
     <value>Bar mitzvah</value>
-    <comment>Told in parentheses behind the year of an event in a map popup, like the other HtmlEvent entries.</comment>
+    <comment>Told about an event in a map popup and in the ancestor list, like the other HtmlEvent entries.</comment>
   </data>
   <data name="HtmlEventBatMitzvah" xml:space="preserve">
     <value>Bat mitzvah</value>
@@ -268,12 +268,24 @@
   <data name="HtmlEventImmigration" xml:space="preserve">
     <value>Immigration</value>
   </data>
+  <data name="HtmlEventPlace" xml:space="preserve">
+    <value>in {0}</value>
+    <comment>{0} = name of the place of an event in the details of the ancestor list.</comment>
+  </data>
   <data name="HtmlEventReligiousMarriage" xml:space="preserve">
     <value>religious</value>
   </data>
   <data name="HtmlSectionPrint" xml:space="preserve">
     <value>Print</value>
     <comment>Label of the button next to every section heading that prints only this section.</comment>
+  </data>
+  <data name="HtmlShowDetails" xml:space="preserve">
+    <value>Show details</value>
+    <comment>Label of the switch next to the heading of the ancestor list.</comment>
+  </data>
+  <data name="HtmlShowDetailsHint" xml:space="preserve">
+    <value>Shows the events, occupations and religion of each person.</value>
+    <comment>Tooltip of that switch.</comment>
   </data>
   <data name="HtmlHeadingTableOfContents" xml:space="preserve">
     <value>Contents</value>

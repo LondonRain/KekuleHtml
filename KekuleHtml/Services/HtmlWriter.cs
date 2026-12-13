@@ -57,7 +57,7 @@ public static class HtmlWriter
     /// Writes the whole report for <paramref name="rootPerson"/> into the html file <paramref name="fileName"/>.
     /// Sections without data, the timeline, the map or the research focus, are left out together with their entries in the table of contents.
     /// Map and research focus are written a second time with the births only, <paramref name="birthClusters"/> and <paramref name="birthFocusCards"/>,
-    /// for the switch which restricts them to the birthplaces.
+    /// for the switch which restricts them to the birthplaces. The <paramref name="personEvents"/> are the details of the ancestor list.
     /// </summary>
     public static void Write(
         string fileName,
@@ -66,7 +66,8 @@ public static class HtmlWriter
         IEnumerable<MigrationCluster> migrationClusters,
         IEnumerable<MigrationCluster> birthClusters,
         IEnumerable<ResearchFocusCard> researchFocusCards,
-        IEnumerable<ResearchFocusCard> birthFocusCards)
+        IEnumerable<ResearchFocusCard> birthFocusCards,
+        IEnumerable<PersonEvent> personEvents)
     {
         var html = new StringBuilder();
 
@@ -110,7 +111,11 @@ public static class HtmlWriter
         // all generations in one wrapper, so the whole list can be printed at once. it has no entry in the table of contents.
         html.AppendLine("<section id=\"ancestorList\">");
 
-        WriteSectionHeading(html, "h2", Resources.HtmlHeadingAncestorList);
+        // hidden until the switch next to the heading is turned on. without a single detail there is nothing to switch on
+        var details = BuildDetails(personEvents);
+
+        WriteSectionHeading(html, "h2", Resources.HtmlHeadingAncestorList,
+            details.Count > 0 ? BuildSwitch("detailSwitch", "detailSwitch", Resources.HtmlShowDetails, Resources.HtmlShowDetailsHint) : null);
 
         foreach (var generation in familyTree.Generations)
         {
@@ -122,7 +127,7 @@ public static class HtmlWriter
             WriteStatistics(html, generation);
 
             foreach (var person in generation.Persons)
-                WritePerson(html, person);
+                WritePerson(html, person, details.GetValueOrDefault(person));
 
             html.AppendLine("</section>");
         }
@@ -170,12 +175,24 @@ public static class HtmlWriter
     /// Gets the switch which restricts a section to the birthplaces: a checkbox which the stylesheet draws as a switch.
     /// It is off whenever the page is opened, <c>autocomplete</c> keeps a browser from restoring it on reload.
     /// </summary>
-    private static string BuildBirthplaceSwitch(string id) => $"""
-        <label class="birthSwitch" title="{HtmlHelper.Escape(Resources.HtmlBirthplacesOnlyHint)}">
-            <input type="checkbox" role="switch" id="{id}" autocomplete="off">
-            {HtmlHelper.Escape(Resources.HtmlBirthplacesOnly)}
-        </label>
-        """;
+    private static string BuildBirthplaceSwitch(string id) =>
+        BuildSwitch(id, "birthSwitch", Resources.HtmlBirthplacesOnly, Resources.HtmlBirthplacesOnlyHint);
+
+    /// <summary>
+    /// Gets a switch: a checkbox which the stylesheet draws as one. The <paramref name="cssClass"/> tells the switches apart,
+    /// the <paramref name="hint"/> is shown as a tooltip.
+    /// </summary>
+    private static string BuildSwitch(string id, string cssClass, string label, string? hint = null)
+    {
+        var title = hint == null ? string.Empty : $" title=\"{HtmlHelper.Escape(hint)}\"";
+
+        return $"""
+            <label class="switch {cssClass}"{title}>
+                <input type="checkbox" role="switch" id="{id}" autocomplete="off">
+                {HtmlHelper.Escape(label)}
+            </label>
+            """;
+    }
 
     /// <summary>
     /// Writes the table of contents: the sections that are rendered, then one entry per generation.
@@ -812,15 +829,41 @@ public static class HtmlWriter
     }
 
     /// <summary>
-    /// Writes one line of the ancestor list: the Kekule number, the name, the dates of the first occurrence and the links to the other occurrences.
+    /// Gets the html of the details of every person who has any, see <see cref="EventHtmlBuilder"/>. Dates which the line of the person
+    /// shows already are not repeated.
     /// </summary>
-    private static void WritePerson(StringBuilder html, Person entry)
+    private static Dictionary<Person, string> BuildDetails(IEnumerable<PersonEvent> personEvents)
+    {
+        // every entry gets a box of its own, which moves to the next line as a whole. the dot belongs into the box, else it could start a line
+        const string start = "<span class=\"detailEntry\">";
+        const string end = "</span>";
+        var dot = HtmlHelper.Escape($"{KekuleConsts.Symbols.NoBreakSpace}{KekuleConsts.Symbols.MiddleDot}");
+
+        return personEvents
+            .GroupBy(e => e.Person)
+            .Select(g => new
+            {
+                Person = g.Key,
+                Entries = EventHtmlBuilder.ForList(g, g.Key.GedcomRecord.GetOriginsOfFormattedDates()).ToList()
+            })
+            .Where(d => d.Entries.Count > 0)
+            .ToDictionary(d => d.Person, d => $"{start}{string.Join($"{dot}{end} {start}", d.Entries)}{end}");
+    }
+
+    /// <summary>
+    /// Writes one entry of the ancestor list: the Kekule number, the name, the dates of the first occurrence, the links to the other occurrences
+    /// and the <paramref name="details"/>, if there are any.
+    /// </summary>
+    private static void WritePerson(StringBuilder html, Person entry, string? details)
     {
         var cssClass = entry.Colour.ToString().ToLowerInvariant();
 
         html.AppendLine($"<div class=\"person {cssClass}\" id=\"p_{entry.KekuleNumber}\">");
 
         html.AppendLine($"<span class=\"number\">{entry.KekuleNumber}</span>");
+
+        // everything behind the number in one box, so wrapped lines and the details start flush with the name
+        html.AppendLine("<div class=\"personText\">");
 
         html.Append(HtmlHelper.Escape(entry.FormattedName));
 
@@ -845,6 +888,11 @@ public static class HtmlWriter
         }
 
         html.AppendLine();
+
+        if (details != null)
+            html.AppendLine($"<div class=\"details\">{details}</div>");
+
+        html.AppendLine("</div>");
         html.AppendLine("</div>");
     }
 

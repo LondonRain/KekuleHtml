@@ -3,7 +3,7 @@
 
    the report is a single html file, so this stylesheet is written into it. the parts, in this order:
      global                  variables and the plain elements of the page
-     shared building blocks  heading lines, icon buttons, colour dots, birthplaces switch
+     shared building blocks  heading lines, icon buttons, colour dots, switches
      one part per section    in the order the sections appear in the report:
                              table of contents, timeline, migration map, research focus, ancestor list
      print                   everything that only applies on paper
@@ -21,7 +21,7 @@
 :root
 {
     --text-muted: #555555;       /* secondary text: dates, statistics, figures, flat buttons */
-    --accent: #4a6fa5;           /* what is switched on: the birthplaces switch, the checkboxes of the layer control */
+    --accent: #4a6fa5;           /* what is switched on: the switches, the checkboxes of the layer control */
     --border: #dddddd;           /* outline of the panels: timeline, map, legend, research focus */
     --line-faint: #e5e7eb;       /* quiet lines and areas inside a chart or a card: gridlines, dividers, bar tracks */
     --panel-background: #fafafa; /* fill of the legend and of the research focus panels */
@@ -219,10 +219,11 @@ body > .sectionHeading
 }
 
 
-/* ---- birthplaces switch ---- */
+/* ---- switches ---- */
 
-/* restricts the map or the research focus to the births, at the far end of the map legend and of the summary strip */
-.birthSwitch
+/* one restricts the map or the research focus to the births, at the far end of the map legend and of the summary strip,
+   one shows the details of the ancestor list, next to its heading */
+.switch
 {
     display: flex;
     align-items: center;
@@ -235,7 +236,7 @@ body > .sectionHeading
 }
 /* a native checkbox drawn as a switch, here and in leaflet's layer control. the knob is a part of the background,
    which moves from the left to the right, as not every browser draws pseudo elements on a checkbox. */
-.birthSwitch input,
+.switch input,
 .leaflet-control-layers label:has(.birthEntry) input
 {
     appearance: none;
@@ -252,7 +253,7 @@ body > .sectionHeading
 
     cursor: pointer;
 }
-.birthSwitch input:checked,
+.switch input:checked,
 .leaflet-control-layers label:has(.birthEntry) input:checked
 {
     background-position: right;
@@ -657,22 +658,32 @@ details ul
     width: 100px;
 }
 
-/* single person entries. the left border carries the colour of the Mary Hill line, see the global part. */
+/* single person entries. the left border carries the colour of the Mary Hill line, see the global part.
+   the number has a column of its own, so every line of the text behind it starts flush with the name. */
 .person
 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25em;
+
     padding: 4px 8px;
     margin: 2px 0;
     border-left: 8px solid;
 }
 .number
 {
-    display: inline-block;
+    flex: none;
     /* room for as many digits as set on the enclosing <section> (see GetNumberColumnDigits), plus a gap before the name.
        1ch is the width of a zero in the font actually used, and tabular figures make every digit just as wide,
        so the column fits in whatever font the system provides. */
     width: calc(var(--kekule-number-digits, 10) * 1ch + 0.5em);
     font-weight: bold;
     font-variant-numeric: tabular-nums;
+}
+.personText
+{
+    flex: 1;
+    min-width: 0;
 }
 .dates
 {
@@ -682,6 +693,24 @@ details ul
 {
     color: #888888;
     font-style: italic;
+}
+/* the events of a person, shown while the switch next to the heading of the list is on */
+.details
+{
+    display: none;
+
+    color: var(--text-muted);
+    font-size: var(--text-size-small);
+}
+#ancestorList:has(.detailSwitch input:checked) .details
+{
+    display: block;
+}
+/* an entry only breaks within itself if it is longer than a whole line */
+.detailEntry
+{
+    display: inline-block;
+    vertical-align: top;
 }
 
 
@@ -701,6 +730,7 @@ details ul
     /* controls are meaningless on paper */
     .iconButton,
     .copySource,
+    .detailSwitch,
     .leaflet-control-zoom,
     .leaflet-control-zoom-fullscreen,
     .leaflet-control-layers
@@ -732,6 +762,21 @@ details ul
     #ancestorList
     {
         break-inside: auto;
+    }
+
+    /* with the details a generation gets far longer, so it may break, but not within a person */
+    #ancestorList:has(.detailSwitch input:checked) section
+    {
+        break-inside: auto;
+    }
+    #ancestorList:has(.detailSwitch input:checked) .person
+    {
+        break-inside: avoid;
+    }
+    #ancestorList:has(.detailSwitch input:checked) :is(.sectionHeading, .stats)
+    {
+        break-inside: avoid;
+        break-after: avoid;
     }
 
     /* keep a card of the research focus together */

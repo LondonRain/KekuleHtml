@@ -30,7 +30,8 @@ public static class ReportGenerator
 
             // creating migration clusters
             var migrationCollector = new MigrationCollector(adapter);
-            var migrationPoints = migrationCollector.GetMigrationPoints(familyTree);
+            var personEvents = migrationCollector.GetPersonEvents(familyTree);
+            var migrationPoints = migrationCollector.GetMigrationPoints(personEvents);
             var migrationClusters = MigrationCollector.BuildMigrationClusters(migrationPoints);
 
             // creating research focus cards
@@ -44,7 +45,7 @@ public static class ReportGenerator
             // create HTML report
             var fileName = ReportFileNameHelper.Create(rootPerson);
             var outputPath = Path.Combine(Path.GetDirectoryName(gedcomPath)!, fileName);
-            HtmlWriter.Write(outputPath, rootPerson, familyTree, migrationClusters, birthClusters, researchFocusCards, birthFocusCards);
+            HtmlWriter.Write(outputPath, rootPerson, familyTree, migrationClusters, birthClusters, researchFocusCards, birthFocusCards, personEvents);
 
             return outputPath;
         });

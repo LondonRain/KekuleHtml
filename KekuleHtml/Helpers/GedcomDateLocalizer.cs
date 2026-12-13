@@ -105,6 +105,40 @@ internal static class GedcomDateLocalizer
         return TryFormatDate(text);
     }
 
+    /// <summary>
+    /// The date in <paramref name="dateString"/> as a number to sort by, year, month and day like 19000615, with
+    /// <paramref name="unknownPart"/> for a month or day it does not have. A range or a qualified date counts with its first date.
+    /// <see langword="null"/> when the text is not understood.
+    /// </summary>
+    public static int? GetSortKey(string? dateString, int unknownPart)
+    {
+        if (string.IsNullOrWhiteSpace(dateString))
+            return null;
+
+        var text = dateString.Trim();
+
+        // "ABT 1900" or "BET 1900 AND 1910" count with the date behind the first keyword
+        var qualified = _QualifierRules.Select(rule => rule.Pattern.Match(text)).FirstOrDefault(match => match.Success);
+        var date = _DateRegex.Match(qualified?.Groups["first"].Value ?? text);
+
+        if (!date.Success)
+            return null;
+
+        var year = int.Parse(date.Groups["year"].Value, CultureInfo.InvariantCulture);
+        var month = unknownPart;
+
+        // the month is written as a name, like "MAY", or as a number
+        if (date.Groups["month"].Success)
+            DateMonthVocabulary.TryGetMonth(date.Groups["month"].Value, out month);
+        else if (date.Groups["monthNumber"].Success)
+            month = int.Parse(date.Groups["monthNumber"].Value, CultureInfo.InvariantCulture);
+
+        var day = date.Groups["day"].Success ? int.Parse(date.Groups["day"].Value, CultureInfo.InvariantCulture) : unknownPart;
+
+        // two digits each for month and day, so the numbers sort like the dates
+        return (year * 10000) + (month * 100) + day;
+    }
+
     #endregion
 
     #region Helpers

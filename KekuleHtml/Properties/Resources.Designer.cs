@@ -331,6 +331,15 @@ namespace KekuleHtml {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to in {0}.
+        /// </summary>
+        internal static string HtmlEventPlace {
+            get {
+                return ResourceManager.GetString("HtmlEventPlace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to religious.
         /// </summary>
         internal static string HtmlEventReligiousMarriage {
@@ -498,6 +507,24 @@ namespace KekuleHtml {
         internal static string HtmlSectionPrint {
             get {
                 return ResourceManager.GetString("HtmlSectionPrint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show details.
+        /// </summary>
+        internal static string HtmlShowDetails {
+            get {
+                return ResourceManager.GetString("HtmlShowDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows the events, occupations and religion of each person..
+        /// </summary>
+        internal static string HtmlShowDetailsHint {
+            get {
+                return ResourceManager.GetString("HtmlShowDetailsHint", resourceCulture);
             }
         }
         

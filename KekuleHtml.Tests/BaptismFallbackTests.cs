@@ -47,12 +47,12 @@ public sealed class BaptismFallbackTests
         Assert.AreEqual(expectedYear, year);
     }
 
-    // "~" marks a date of baptism, it only shows without a date of birth. A no-break space follows each symbol.
+    // "≈" marks a date of baptism, it only shows without a date of birth. A no-break space follows each symbol.
     [TestMethod]
     [DataRow("1 BIRT\n2 DATE 1 FEB 1900\n1 CHR\n2 DATE 3 FEB 1900", "* 01.02.1900")]
-    [DataRow("1 CHR\n2 DATE 3 FEB 1900", "~ 03.02.1900")]
-    [DataRow("1 BIRT\n2 PLAC Alpha\n1 BAPM\n2 DATE 3 FEB 1900", "~ 03.02.1900")]
-    [DataRow("1 CHR\n2 DATE 3 FEB 1900\n1 DEAT\n2 DATE 4 MAR 1970", "~ 03.02.1900 – † 04.03.1970")]
+    [DataRow("1 CHR\n2 DATE 3 FEB 1900", "≈ 03.02.1900")]
+    [DataRow("1 BIRT\n2 PLAC Alpha\n1 BAPM\n2 DATE 3 FEB 1900", "≈ 03.02.1900")]
+    [DataRow("1 CHR\n2 DATE 3 FEB 1900\n1 DEAT\n2 DATE 4 MAR 1970", "≈ 03.02.1900 – † 04.03.1970")]
     [DataRow("1 CHR\n2 PLAC Beta\n1 DEAT\n2 DATE 4 MAR 1970", "† 04.03.1970")]
     public async Task The_date_of_baptism_stands_in_for_a_missing_date_of_birth(string events, string expected)
     {

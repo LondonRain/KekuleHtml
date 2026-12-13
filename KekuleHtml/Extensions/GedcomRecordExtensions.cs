@@ -95,6 +95,26 @@ public static partial class GedcomRecordExtensions
     }
 
     /// <summary>
+    /// The kinds of the events whose dates <see cref="GetFormattedDates"/> shows for <paramref name="person"/>.
+    /// </summary>
+    public static IReadOnlySet<PointOrigin> GetOriginsOfFormattedDates(this GedcomIndividualRecord person)
+    {
+        var origins = new HashSet<PointOrigin>();
+
+        if (!string.IsNullOrWhiteSpace(FormatDate(person.Birth?.Date)))
+            origins.Add(PointOrigin.Birth);
+        else if (!string.IsNullOrWhiteSpace(FormatDate(person.Baptism?.Date)))
+            origins.Add(PointOrigin.Baptism);
+
+        if (!string.IsNullOrWhiteSpace(FormatDate(person.Death?.Date)))
+            origins.Add(PointOrigin.Death);
+        else if (!string.IsNullOrWhiteSpace(FormatDate(person.Burial?.Date)))
+            origins.Add(PointOrigin.Burial);
+
+        return origins;
+    }
+
+    /// <summary>
     /// Puts the formatted birth and death date together as "* birth – † death", with "~" for a date of baptism and a coffin for a date of burial.
     /// Either one may be missing.
     /// </summary>
@@ -157,6 +177,33 @@ public static partial class GedcomRecordExtensions
             return date.DateTime1.Value.ToString("d");
 
         return null;
+    }
+
+    #endregion
+
+    #region GedcomPlace
+
+    /// <summary>
+    /// The tag of the short name in a location record, as Ahnenblatt writes it (GEDCOM-L).
+    /// </summary>
+    private const string ABBREVIATION_TAG = "ABBR";
+
+    /// <summary>
+    /// The name of <paramref name="place"/> for the ancestor list: the short name of its location record, else what stands before
+    /// the first comma, leaving out empty parts. <see langword="null"/> if there is no name.
+    /// </summary>
+    public static string? GetShortName(this GedcomPlace? place)
+    {
+        if (place == null || string.IsNullOrWhiteSpace(place.Name))
+            return null;
+
+        var abbreviation = place.Location?.Lines.FirstOrDefault(line => line.Level == 1 && line.Tag == ABBREVIATION_TAG)?.Value.Trim();
+
+        if (!string.IsNullOrEmpty(abbreviation))
+            return abbreviation;
+
+        // jurisdictions are separated by commas, unknown ones are left empty, like ", , , Ireland"
+        return place.Name.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
     }
 
     #endregion

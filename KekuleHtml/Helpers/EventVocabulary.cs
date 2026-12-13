@@ -135,7 +135,16 @@ internal sealed class EventVocabulary
     public static readonly EventVocabulary Occupation = new(PointOrigin.Occupation, KekuleConsts.Symbols.Occupation, GedcomEventType.OCCUFact)
     {
         HasPeriod = true,
-        Describe = occupation => (occupation as GedcomIndividualEvent)?.EventName
+        IsDetailSubject = true,
+        Describe = GetName
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Religion"/>
+    public static readonly EventVocabulary Religion = new(PointOrigin.Religion, KekuleConsts.Symbols.Religious, GedcomEventType.RELIFact)
+    {
+        HasPeriod = true,
+        IsDetailSubject = true,
+        Describe = GetName
     };
 
     /// <inheritdoc cref="KekuleHtml.PointOrigin.Death"/>
@@ -145,7 +154,8 @@ internal sealed class EventVocabulary
     public static readonly EventVocabulary Burial = new(PointOrigin.Burial, KekuleConsts.Symbols.Burial, GedcomEventType.BURI) { IsSingle = true };
 
     /// <summary>
-    /// All evaluated kinds of events, in the order in which the events of a person are shown.
+    /// All evaluated kinds of events. The events of a person are shown by time, see <see cref="EventHtmlBuilder"/>: this order only
+    /// decides between those which have the same date or none.
     /// </summary>
     public static readonly IReadOnlyList<EventVocabulary> All =
     [
@@ -162,6 +172,7 @@ internal sealed class EventVocabulary
         Emigration,
         Immigration,
         Occupation,
+        Religion,
         Death,
         Burial
     ];
@@ -191,7 +202,7 @@ internal sealed class EventVocabulary
     public string? TypeText { get; private init; }
 
     /// <summary>
-    /// What is told about an event in parentheses behind its year, <see langword="null"/> or blank for nothing.
+    /// What is told about an event besides its date and place, <see langword="null"/> or blank for nothing.
     /// </summary>
     public Func<GedcomEvent, string?> Describe { get; private init; } = _ => null;
 
@@ -211,6 +222,11 @@ internal sealed class EventVocabulary
     public bool MergesYears { get; private init; }
 
     /// <summary>
+    /// Whether the detail is what an event is about, like the name of an occupation. It then stands without parentheses.
+    /// </summary>
+    public bool IsDetailSubject { get; private init; }
+
+    /// <summary>
     /// The text the debugger shows for this vocabulary.
     /// </summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -219,6 +235,11 @@ internal sealed class EventVocabulary
     #endregion
 
     #region Methods
+
+    /// <summary>
+    /// The vocabulary of the events of the <paramref name="origin"/>.
+    /// </summary>
+    public static EventVocabulary Of(PointOrigin origin) => All.Single(kind => kind.Origin == origin);
 
     /// <summary>
     /// Those of <paramref name="events"/> which are of this kind.
@@ -236,6 +257,11 @@ internal sealed class EventVocabulary
     #endregion
 
     #region Helpers
+
+    /// <summary>
+    /// The name of the attribute, e.g. of an occupation or a religion, as written in its line.
+    /// </summary>
+    private static string? GetName(GedcomEvent attribute) => (attribute as GedcomIndividualEvent)?.EventName;
 
     /// <summary>
     /// The kind of <paramref name="marriage"/> by its TYPE: civil or religious. <see langword="null"/> for any other.

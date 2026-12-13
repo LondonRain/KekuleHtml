@@ -84,14 +84,19 @@ public static class KekuleConsts
         public const char NoBreakSpace = '\u00A0';
 
         /// <summary>
+        /// The dot between the details of a person (U+00B7). A no-break space in front of it keeps it from starting a line.
+        /// </summary>
+        public const char MiddleDot = '\u00B7';
+
+        /// <summary>
         /// The genealogical symbol of a birth, an asterisk.
         /// </summary>
         public const string Birth = "*";
 
         /// <summary>
-        /// The genealogical symbol of a baptism, a tilde.
+        /// The genealogical symbol of a baptism, a double tilde (U+2248).
         /// </summary>
-        public const string Baptism = "~";
+        public const string Baptism = "≈";
 
         /// <summary>
         /// The symbol of a religious event like a confirmation or a bar mitzvah, a four pointed star (U+2726). No genealogical standard.

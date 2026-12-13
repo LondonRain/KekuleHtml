@@ -124,7 +124,7 @@ Als Grundlage der Karte werden für jede Person folgende Ereignisse samt Name, Z
 - Wohnorte und Volkszählungen einer Person
 - Wohnorte und Volkszählungen einer Heirat/Familie
 - Orte der Aus- und Einwanderung
-- Orte eines Berufs
+- Orte eines Berufs oder einer Religionszugehörigkeit
 
 #### Cluster
 
@@ -138,19 +138,20 @@ Existieren an einem Ort Ereignis-Cluster mehrerer Familienzweige, überlagern si
 
 ![Cluster mit Offset](img/migration_map_offset.png)
 
-Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereignisanzahl und dem Ereigniszeitraum. Unter Details findet sich eine alphabetisch sortierte Liste der dort vorkommenden Personen mit den Jahren ihrer Ereignisse:
+Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereignisanzahl und dem Ereigniszeitraum. Unter Details findet sich eine alphabetisch sortierte Liste der dort vorkommenden Personen mit den Jahren ihrer Ereignisse. Die Ereignisse einer Person stehen in zeitlicher Reihenfolge, Geburt und Taufe vorn, Tod und Bestattung hinten:
 
 | Zeichen | Ereignis |
 |:---:|---|
 | `*` | Geburt |
-| `~` | Taufe |
+| ≈ | Taufe |
 | ✦ | Konfirmation, Firmung, Erstkommunion, Bar oder Bat Mizwa, benannt in Klammern |
 | ⚭ | Heirat, mit "standesamtlich" oder "kirchlich", wenn die Datei die Art nennt |
 | ⚮ | Scheidung |
 | ⌂ | Wohnort oder Volkszählung, zusammengefasst zu einer Zeitspanne |
 | → | Auswanderung |
 | ← | Einwanderung |
-| ⚒ | Beruf, mit Bezeichnung in Klammern |
+| ⚒ | Beruf, mit Bezeichnung |
+| ✦ | Religionszugehörigkeit, wie sie in der Datei steht |
 | † | Tod |
 | ⚰ | Bestattung |
 
@@ -190,7 +191,9 @@ Auch hier gibt es einen Schalter "Nur Geburtsorte", rechts in der Gesamtleiste. 
 
 In der eigentlichen Ahnenliste werden pro Generation alle vorhandenen Personen in einer kompakten Form ausgegeben. Auch hier findet die farbliche Kodierung nach Mary Hill Anwendung.
 
-Fehlt bei einer Person das Geburtsdatum, steht stattdessen das Taufdatum mit einer Tilde (`~`) da, auch bei der Auswahl der Startperson. Zeitleiste und Statistik rechnen dann mit dem Taufjahr. Ebenso steht ohne Sterbedatum das Datum der Bestattung mit einem Sarg (⚰) da, und Zeitleiste und Statistik rechnen mit dem Jahr der Bestattung.
+Fehlt bei einer Person das Geburtsdatum, steht stattdessen das Taufdatum mit einer doppelten Tilde (≈) da, auch bei der Auswahl der Startperson. Zeitleiste und Statistik rechnen dann mit dem Taufjahr. Ebenso steht ohne Sterbedatum das Datum der Bestattung mit einem Sarg (⚰) da, und Zeitleiste und Statistik rechnen mit dem Jahr der Bestattung.
+
+Mit dem Schalter "Details anzeigen" rechts neben der Überschrift stehen unter jeder Person ihre Ereignisse mit Datum und Ort, dazu Berufe und Religionszugehörigkeit. Zeichen und Reihenfolge entsprechen den [Popups der Karte](#cluster). Als Ort erscheint der Kurzname, wenn die Datei einen hat, etwa aus der Ortsverwaltung von Ahnenblatt, sonst der Teil vor dem ersten Komma.
 
 Pro Generation wird der Zeitraum der vorkommenden Geburten und Todesfälle ausgegeben, außerdem wird jeweils der Durchschnitt und Median der Lebensspanne der Generation berechnet.
 

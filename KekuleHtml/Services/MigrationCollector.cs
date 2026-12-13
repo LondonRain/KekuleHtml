@@ -7,7 +7,7 @@ using System.Globalization;
 namespace KekuleHtml;
 
 /// <summary>
-/// Collects the events with a place and a year of the persons in a <see cref="FamilyTree"/> and groups those with coordinates into <see cref="MigrationCluster"/>s for the map.
+/// Collects the events of the persons in a <see cref="FamilyTree"/>, makes <see cref="MigrationPoint"/>s of those with a place and a year and groups those with coordinates into <see cref="MigrationCluster"/>s for the map.
 /// </summary>
 public class MigrationCollector(GedcomAdapter adapter)
 {
@@ -20,19 +20,52 @@ public class MigrationCollector(GedcomAdapter adapter)
 
     /// <summary>
     /// Gets the events of all kinds of <see cref="EventVocabulary.All"/> of every person in <paramref name="familyTree"/>, each individual only once,
-    /// sorted by line, year and place. Only events with a year and a place name count, those with coordinates are <see cref="MigrationPointWithCoordinates"/>.
+    /// in the order of the persons and of the kinds.
     /// </summary>
-    public IReadOnlyList<MigrationPoint> GetMigrationPoints(FamilyTree familyTree)
+    public IReadOnlyList<PersonEvent> GetPersonEvents(FamilyTree familyTree)
     {
-        var points = new List<MigrationPoint>();
+        var personEvents = new List<PersonEvent>();
 
         foreach (var person in familyTree.AllPersons.Where(p => !p.IsDuplicate))
         {
             var events = GetEvents(person);
 
             foreach (var kind in EventVocabulary.All)
-                CollectEvents(points, person, kind, events);
+            {
+                personEvents.AddRange(kind.Select(events).Select(evt =>
+                {
+                    var detail = kind.Describe(evt);
+
+                    return new PersonEvent
+                    {
+                        Person = person,
+                        PointOrigin = kind.Origin,
+                        Date = evt.Date,
+                        Place = evt.Place,
+                        Detail = string.IsNullOrWhiteSpace(detail) ? null : detail
+                    };
+                }));
+            }
         }
+
+        return personEvents;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="MigrationPoint"/>s of the persons in <paramref name="familyTree"/>, see <see cref="GetPersonEvents"/>.
+    /// </summary>
+    public IReadOnlyList<MigrationPoint> GetMigrationPoints(FamilyTree familyTree) => GetMigrationPoints(GetPersonEvents(familyTree));
+
+    /// <summary>
+    /// Makes points of those of <paramref name="personEvents"/> which have a year and a place name, sorted by line, year and place.
+    /// Those with coordinates are <see cref="MigrationPointWithCoordinates"/>.
+    /// </summary>
+    public IReadOnlyList<MigrationPoint> GetMigrationPoints(IEnumerable<PersonEvent> personEvents)
+    {
+        var points = new List<MigrationPoint>();
+
+        foreach (var personEvent in personEvents)
+            AddPoint(points, personEvent);
 
         Debug.WriteLine($"Found {points.Count} {nameof(MigrationPoint)}s of which {points.OfType<MigrationPointWithCoordinates>().Count()} have coordinates.");
 
@@ -77,54 +110,28 @@ public class MigrationCollector(GedcomAdapter adapter)
     }
 
     /// <summary>
-    /// Adds the <paramref name="events"/> of <paramref name="person"/> which are of the <paramref name="kind"/> and have a year to <paramref name="points"/>.
-    /// </summary>
-    private void CollectEvents(IList<MigrationPoint> points, Person person, EventVocabulary kind, IReadOnlyList<GedcomEvent> events)
-    {
-        foreach (var evt in kind.Select(events))
-        {
-            if (!evt.Date.TryGetYear1(out var year1))
-                continue;
-
-            // a second date is optional
-            int? year2 = null;
-
-            if (kind.HasPeriod)
-                _ = evt.Date.TryGetYear2(out year2);
-
-            AddPoint(
-                points,
-                person,
-                kind.Origin,
-                evt.Place,
-                year1!.Value,
-                year2,
-                kind.Describe(evt));
-        }
-    }
-
-    /// <summary>
-    /// Adds an event at <paramref name="place"/> to <paramref name="points"/>, if the place has a name. The coordinates are taken from the place itself,
+    /// Adds <paramref name="personEvent"/> to <paramref name="points"/>, if it has a year and its place has a name. The coordinates are taken from the place itself,
     /// else from the location entry it references, else from the one location entry with the same name, see <see cref="GedcomAdapter.Locations"/>.
     /// </summary>
-    private void AddPoint(
-        IList<MigrationPoint> points,
-        Person person,
-        PointOrigin pointOrigin,
-        GedcomPlace place,
-        int yearFrom,
-        int? yearTo,
-        string? detail)
+    private void AddPoint(IList<MigrationPoint> points, PersonEvent personEvent)
     {
+        if (personEvent.Date?.TryGetYear1(out var year1) != true)
+            return;
+
         // a place name is the minimum needed to attribute the event to a location
+        var place = personEvent.Place;
+
         if (place == null || string.IsNullOrWhiteSpace(place.Name))
             return;
 
-        if (yearTo == yearFrom)
-            yearTo = null;
+        // a second date is optional, and one in the same year adds nothing
+        int? year2 = null;
 
-        if (string.IsNullOrWhiteSpace(detail))
-            detail = null;
+        if (EventVocabulary.Of(personEvent.PointOrigin).HasPeriod)
+            _ = personEvent.Date.TryGetYear2(out year2);
+
+        if (year2 == year1)
+            year2 = null;
 
         // points with a georeference can be drawn on the map. the others still count towards the research focus lists.
         var latitudeString = place.Latitude;
@@ -154,12 +161,14 @@ public class MigrationCollector(GedcomAdapter adapter)
             points.Add(
                 new MigrationPointWithCoordinates
                 {
-                    Person = person,
-                    PointOrigin = pointOrigin,
+                    Person = personEvent.Person,
+                    PointOrigin = personEvent.PointOrigin,
+                    Date = personEvent.Date,
+                    Place = place,
+                    Detail = personEvent.Detail,
                     PlaceName = place.Name,
-                    YearFrom = yearFrom,
-                    YearTo = yearTo,
-                    Detail = detail,
+                    YearFrom = year1!.Value,
+                    YearTo = year2,
                     Latitude = latitude,
                     Longitude = longitude
                 });
@@ -169,12 +178,14 @@ public class MigrationCollector(GedcomAdapter adapter)
             points.Add(
                 new MigrationPoint
                 {
-                    Person = person,
-                    PointOrigin = pointOrigin,
+                    Person = personEvent.Person,
+                    PointOrigin = personEvent.PointOrigin,
+                    Date = personEvent.Date,
+                    Place = place,
+                    Detail = personEvent.Detail,
                     PlaceName = place.Name,
-                    YearFrom = yearFrom,
-                    YearTo = yearTo,
-                    Detail = detail
+                    YearFrom = year1!.Value,
+                    YearTo = year2
                 });
         }
     }
