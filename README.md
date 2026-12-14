@@ -13,15 +13,13 @@
 [![Downloads](https://img.shields.io/github/downloads/LondonRain/KekuleHtml/total)](https://github.com/LondonRain/KekuleHtml/releases/latest)
 
 <p align="center">
-  <img src="docs/img/KekuleHtmlBanner.png" />
+  <img src="docs/img/KekuleHtmlBanner.png" width="640" />
 </p>
 
 1. [Beschreibung](#beschreibung)
 2. [Voraussetzungen](#voraussetzungen)
-3. [Aufruf](#aufruf)
+3. [Erste Schritte](#erste-schritte)
    - [Oberfläche](#oberfläche)
-   - [macOS und Linux](#macos-und-linux)
-   - [Parameter](#parameter)
    - [Ahnenblatt](#ahnenblatt)
 4. [Funktionen](#funktionen)
    - [Inhalt & Zeitliche Einordnung der Generationen](#inhalt--zeitliche-einordnung-der-generationen)
@@ -29,8 +27,11 @@
    - [Häufigste Orte und Familiennamen der Ahnenlinien](#häufigste-orte-und-familiennamen-der-ahnenlinien)
    - [Kekule-Liste](#kekule-liste)
    - [Drucken](#drucken)
-5. [Abhängigkeiten](#abhängigkeiten)
-   - [Lizenz](#lizenz)
+5. [Für Fortgeschrittene](#für-fortgeschrittene)
+   - [Konsole](#konsole)
+   - [Parameter](#parameter)
+   - [macOS und Linux](#macos-und-linux)
+6. [Lizenz und Dank](#lizenz-und-dank)
 
 ## Beschreibung
 
@@ -42,54 +43,19 @@ Zusätzlich erstellt es eine Generationenstatistik und - so dafür Geodaten vorh
 
 ## Voraussetzungen
 
-- > ℹ️ Die Anwendung setzt die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) voraus. Für Windows wird üblicherweise die Variante **".NET Desktop Runtime für Windows x64"** von der .NET-Downloadseite benötigt. Zur Nutzung unter macOS siehe den Abschnitt ["macOS und Linux"](#macos-und-linux).
-- Für die Kartenfunktionalität müssen die Orte georeferenziert worden sein. Eine eigene Georeferenzierung auf Basis der Ortsnamen findet nicht statt. Siehe Abschnitt ["Geographische Verteilung der Ahnenlinien"](#geographische-verteilung-der-ahnenlinien).
+> ℹ️ Die Anwendung setzt die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) voraus. Für Windows wird üblicherweise die Variante **".NET Desktop Runtime für Windows x64"** von der .NET-Downloadseite benötigt. Zur Nutzung unter macOS siehe den Abschnitt ["macOS und Linux"](#macos-und-linux).
 
-## Aufruf
-
-Als Kommandozeilenparameter muss die eigene GEDCOM-Datei angegeben werden:
-`KekuleHtml.exe kennedy.ged`
-
-Eine alphabetisch sortierte Liste aller in der Datei existierenden Personen wird ausgegeben. Die Startperson (Kekule-Nummer 0) muss durch Eingabe ihrer vorstehenden Nummer ausgewählt werden.
-
-![Startperson auswählen](docs/img/select_start_person.png)
-
-Anschließend wird im selben Verzeichnis wie die GEDCOM-Datei eine HTML-Datei erzeugt. Diese wird nicht automatisch im Browser geöffnet.
-
-Der Dateiname setzt sich aus Nachname, Vornamen und Geburtsjahr der Startperson zusammen, zum Beispiel `kekule_KENNEDY_John_Fitzgerald_1917.html`. Ohne Geburtsjahr zählt das Taufjahr, und fehlt beides, entfällt die Jahreszahl. Leerzeichen und Sonderzeichen werden durch `_` ersetzt und sehr lange Namen gekürzt. Hat die Startperson keinen Namen, heißt die Datei `kekule.html`. Eine vorhandene Datei mit demselben Namen wird überschrieben.
+## Erste Schritte
 
 ### Oberfläche
 
-Es gibt aber auch eine Bedienoberfläche. Dazu die `KekuleHtmlUi.exe` starten.
+Die `KekuleHtmlUi.exe` starten.
 
 ![Bedienoberfläche](docs/img/ui.png)
 
 Über "Durchsuchen ..." kann eine GEDCOM-Datei ausgewählt werden. Alternativ lässt sich diese per Drag and Drop (etwa aus dem Windows Explorer heraus) auf das Fenster ziehen und so öffnen. Unter "Startperson auswählen ..." lässt sich eine Auswahlliste öffnen, um diese festzulegen. Wenn man in das Textfeld tippt, wird die Auswahlliste entsprechend gefiltert. Unter "Generationen" lässt sich die Ausgabe auf eine festgelegte Anzahl an Generationen begrenzen. Über ein Häkchen lässt sich festlegen, ob die nach einem Klick auf "HTML-Datei erstellen" generierte Datei direkt geöffnet werden soll. Unter "Ausgabe" steht danach der Pfad der Datei. Ein Klick darauf öffnet den Ordner im Windows Explorer und markiert die Datei.
 
-### macOS und Linux
-
-Die Konsolenapplikation läuft grundsätzlich auch unter macOS und Linux. Eine Bedienoberfläche gibt es hier allerdings nicht, da diese auf WPF basiert und ausschließlich unter Windows läuft. So richtet sich diese Version an erfahrenere Anwender, die wissen wie ein Terminal zu bedienen ist.
-
-Vorausgesetzt wird die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Hier genügt die einfache Variante ".NET Runtime" in der zum Gerät passenden Architektur. Für Apple Silicon (M1 und neuer) ist das Arm64, für ältere Macs mit Intel-Prozessor x64.
-
-Im [Release](https://github.com/LondonRain/KekuleHtml/releases/latest) liegt ein eigenes Archiv bereit, erkennbar am Namenszusatz **`macOS-Linux-Console`**. Die beiden anderen Archive sind reine Windows-Pakete und funktionieren auf einem Mac oder unter Linux nicht.
-
-Der Start erfolgt im Terminal über `dotnet`:
-
-`dotnet KekuleHtml.dll kennedy.ged`
-
-Das Archiv enthält bewusst keine direkt ausführbare Datei. Eine solche wäre nicht bei Apple signiert und müsste unter macOS je nach Systemeinstellung erst manuell freigegeben werden. Der Start über `dotnet` erspart diesen Schritt. Davon abgesehen verhält sich das Programm wie unter Windows.
-
-### Parameter
-
-Sowohl die Konsolenapplikation als auch die Anwendung mit Bedienoberfläche unterstützen folgende Kommandozeilenparameter.
-
-| Parameter (mit Beispiel) | Beschreibung |
-| ------------------------ | ------------ |
-| kennedy.ged | Ein relativer oder absoluter Pfad zu einer Gedcomdatei. In der Oberfläche wird diese dann direkt geladen. Üblicherweise ist es aber bequemer die Datei selber über die Oberfläche auszuwählen. |
-| -filterNames kennedy | Filtert die Namensliste. In der Konsole wird nur die gefilterte Auswahl ausgegeben. In der Oberfläche wird das Filterfeld der Auswahlliste vorbelegt. Mehrere Suchbegriffe müssen alle im Namen vorkommen. Die Suche unterscheidet nicht zwischen Groß- und Kleinschreibung. Enthält der Filter Leerzeichen, muss er in Anführungszeichen stehen, etwa -filterNames "John Kennedy". |
-| -maxGenerations 12 | Anzahl an in die Ausgabe aufgenommenen Generationen. 20 ist der Standardwert, wenn dieser Parameter nicht gesetzt wird. Maximal sind 63 möglich. |
-| -lang en | Erzwingt die angegebene Sprache. Zurzeit werden `de` (Deutsch) und `en` (Englisch) unterstützt. Wird keine Sprache per Parameter angegeben oder ist diese unbekannt, wird die Systemsprache verwendet. |
+Die HTML-Datei wird im selben Verzeichnis wie die GEDCOM-Datei erzeugt. Der Dateiname setzt sich aus Nachname, Vornamen und Geburtsjahr der Startperson zusammen, zum Beispiel `kekule_KENNEDY_John_Fitzgerald_1917.html`. Ohne Geburtsjahr zählt das Taufjahr, und fehlt beides, entfällt die Jahreszahl. Leerzeichen und Sonderzeichen werden durch `_` ersetzt und sehr lange Namen gekürzt. Hat die Startperson keinen Namen, heißt die Datei `kekule.html`. Eine vorhandene Datei mit demselben Namen wird überschrieben.
 
 ### Ahnenblatt
 
@@ -107,7 +73,7 @@ Außerdem wird ein Zeitleistendiagramm erzeugt, welches die Lebensspanne der ein
 
 ### Geographische Verteilung der Ahnenlinien
 
-Liegen für Personen geolokalisierte Orte vor ([LATI- und LONG-Tag](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude) in GEDCOM), so wird eine Karte ausgegeben.
+Liegen für Personen geolokalisierte Orte vor ([LATI- und LONG-Tag](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude) in GEDCOM), so wird eine Karte ausgegeben. Eine eigene Georeferenzierung auf Basis der Ortsnamen findet nicht statt.
 
 ![Karte der geographischen Verteilung der Ahnenlinien](docs/img/migration_map.png)
 
@@ -207,7 +173,47 @@ Druckt man die Zeitleiste oder die Karte einzeln, kommen sie im Querformat aufs 
 
 Der Drucken-Knopf an der obersten Überschrift druckt das gesamte Dokument.
 
-## Abhängigkeiten
+## Für Fortgeschrittene
+
+### Konsole
+
+Als Kommandozeilenparameter muss die eigene GEDCOM-Datei angegeben werden:
+`KekuleHtml.exe kennedy.ged`
+
+Eine alphabetisch sortierte Liste aller in der Datei existierenden Personen wird ausgegeben. Die Startperson (Kekule-Nummer 0) muss durch Eingabe ihrer vorstehenden Nummer ausgewählt werden.
+
+![Startperson auswählen](docs/img/select_start_person.png)
+
+Anschließend wird die HTML-Datei erzeugt, wie unter ["Oberfläche"](#oberfläche) beschrieben. Sie wird nicht automatisch im Browser geöffnet.
+
+### Parameter
+
+Sowohl die Konsolenapplikation als auch die Anwendung mit Bedienoberfläche unterstützen folgende Kommandozeilenparameter.
+
+| Parameter (mit Beispiel) | Beschreibung |
+| ------------------------ | ------------ |
+| kennedy.ged | Ein relativer oder absoluter Pfad zu einer Gedcomdatei. In der Oberfläche wird diese dann direkt geladen. Üblicherweise ist es aber bequemer die Datei selber über die Oberfläche auszuwählen. |
+| -filterNames kennedy | Filtert die Namensliste. In der Konsole wird nur die gefilterte Auswahl ausgegeben. In der Oberfläche wird das Filterfeld der Auswahlliste vorbelegt. Mehrere Suchbegriffe müssen alle im Namen vorkommen. Die Suche unterscheidet nicht zwischen Groß- und Kleinschreibung. Enthält der Filter Leerzeichen, muss er in Anführungszeichen stehen, etwa -filterNames "John Kennedy". |
+| -maxGenerations 12 | Anzahl an in die Ausgabe aufgenommenen Generationen. 20 ist der Standardwert, wenn dieser Parameter nicht gesetzt wird. Maximal sind 63 möglich. |
+| -lang en | Erzwingt die angegebene Sprache. Zurzeit werden `de` (Deutsch) und `en` (Englisch) unterstützt. Wird keine Sprache per Parameter angegeben oder ist diese unbekannt, wird die Systemsprache verwendet. |
+
+### macOS und Linux
+
+Die Konsolenapplikation läuft grundsätzlich auch unter macOS und Linux. Eine Bedienoberfläche gibt es hier allerdings nicht, da diese auf WPF basiert und ausschließlich unter Windows läuft. So richtet sich diese Version an erfahrenere Anwender, die wissen wie ein Terminal zu bedienen ist.
+
+Vorausgesetzt wird die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Hier genügt die einfache Variante ".NET Runtime" in der zum Gerät passenden Architektur. Für Apple Silicon (M1 und neuer) ist das Arm64, für ältere Macs mit Intel-Prozessor x64.
+
+Im [Release](https://github.com/LondonRain/KekuleHtml/releases/latest) liegt ein eigenes Archiv bereit, erkennbar am Namenszusatz **`macOS-Linux-Console`**. Die beiden anderen Archive sind reine Windows-Pakete und funktionieren auf einem Mac oder unter Linux nicht.
+
+Der Start erfolgt im Terminal über `dotnet`:
+
+`dotnet KekuleHtml.dll kennedy.ged`
+
+Das Archiv enthält bewusst keine direkt ausführbare Datei. Eine solche wäre nicht bei Apple signiert und müsste unter macOS je nach Systemeinstellung erst manuell freigegeben werden. Der Start über `dotnet` erspart diesen Schritt. Davon abgesehen verhält sich das Programm wie unter Windows.
+
+## Lizenz und Dank
+
+Wie [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom) steht **KekuleHtml** unter der [AGPL 3.0](licence.txt).
 
 - **KekuleHtml** nutzt [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom) zum Parsen der GEDCOM-Datei.
 - [Leaflet](https://leafletjs.com/) wird mit [OpenStreetMap.de](https://www.openstreetmap.de/)-Daten zur Kartendarstellung verwendet.
@@ -215,7 +221,3 @@ Der Drucken-Knopf an der obersten Überschrift druckt das gesamte Dokument.
 - Die [Kennedy Family](https://github.com/D-Jeffrey/gedcom-samples/tree/main#kennedy)-Beispiel-GEDCOM-Datei von [gedcom-samples](https://github.com/D-Jeffrey/gedcom-samples) wurde zum Erstellen der Dokumentation genutzt.
 
 Herzlichen Dank an alle!
-
-### Lizenz
-
-Wie [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom) steht **KekuleHtml** unter der [AGPL 3.0](licence.txt).
