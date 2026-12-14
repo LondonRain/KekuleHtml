@@ -74,10 +74,10 @@
     <None Update="Externals\Leaflet-Licence.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Externals\THIRD-PARTY-NOTICES.md">
+    <None Include="..\..\docs\THIRD-PARTY-NOTICES.md" Link="Externals\THIRD-PARTY-NOTICES.md">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="..\licence.txt" Link="licence.txt">
+    <None Include="..\..\licence.txt" Link="licence.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

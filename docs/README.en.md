@@ -1,9 +1,9 @@
 # Introduction
 
 [![en](https://img.shields.io/badge/lang-en-red.svg)](README.en.md)
-[![de](https://img.shields.io/badge/lang-de-green.svg)](README.md)
+[![de](https://img.shields.io/badge/lang-de-green.svg)](../README.md)
 
-[![Licence](https://img.shields.io/github/license/LondonRain/KekuleHtml)](licence.txt)
+[![Licence](https://img.shields.io/github/license/LondonRain/KekuleHtml)](../licence.txt)
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 [![Windows](https://img.shields.io/badge/Windows-10%2B-steelblue)](https://www.microsoft.com/windows)
 [![macOS](https://img.shields.io/badge/macOS-lightsteelblue?logo=apple&logoColor=black)](#macos-and-linux)
@@ -93,7 +93,7 @@ Both the console application and the application with a graphical user interface
 
 ### Ahnenblatt
 
-For integration with the [Ahnenblatt](https://www.ahnenblatt.de/) software, see [here](AhnenblattPlugin/ReadmeAB.md).
+For integration with the [Ahnenblatt](https://www.ahnenblatt.de/) software, see [here](ReadmeAB.md).
 
 ## Features
 
@@ -218,4 +218,4 @@ Many thanks to everyone!
 
 ### Licence
 
-Like [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom), **KekuleHtml** is licensed under the [AGPL 3.0](licence.txt).
+Like [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom), **KekuleHtml** is licensed under the [AGPL 3.0](../licence.txt).

@@ -22,7 +22,7 @@ public partial class AboutWindow : Window
     private const string LicenseUrl = RepoBaseUrl + "/blob/main/licence.txt";
 
     /// <summary>The licences of the libraries the project uses.</summary>
-    private const string ThirdPartyUrl = RepoBaseUrl + "/blob/main/KekuleHtml/Externals/THIRD-PARTY-NOTICES.md";
+    private const string ThirdPartyUrl = RepoBaseUrl + "/blob/main/docs/THIRD-PARTY-NOTICES.md";
 
     /// <summary>The downloads of all versions.</summary>
     private const string ReleasesUrl = RepoBaseUrl + "/releases";
@@ -31,7 +31,7 @@ public partial class AboutWindow : Window
     private const string DocumentationUrlDe = RepoBaseUrl + "/blob/main/README.md";
 
     /// <summary>The English documentation.</summary>
-    private const string DocumentationUrlEn = RepoBaseUrl + "/blob/main/README.en.md";
+    private const string DocumentationUrlEn = RepoBaseUrl + "/blob/main/docs/README.en.md";
 
     #endregion
 

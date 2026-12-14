@@ -26,14 +26,14 @@ Dokumente/
 
 Wenn alles an der richtigen Stelle abgelegt wurde, erscheint "KekuleHtml" in Ahnenblatt im Menü unter "Tools/KekuleHtml/Starten...".
 
-![Plugin für Ahnenblatt](../img/ahnenblatt.png)
+![Plugin für Ahnenblatt](img/ahnenblatt.png)
 
 Die HTML-Datei wird im temporären Ordner `%TEMP%\KekuleHtml` erzeugt, den Windows gelegentlich aufräumt. Wer die Datei behalten will, klickt in KekuleHtml auf den angezeigten Pfad und kopiert sie aus dem geöffneten Ordner an einen eigenen Ort.
 
 ### Koordinaten für Kartenfunktionalität
 
 Damit die [Kartenfunktionalität](../README.md#geographische-verteilung-der-ahnenlinien) funktioniert, müssen Koordinaten erfasst worden sein. Dies funktioniert in Ahnenblatt über die Ortsverwaltung, die eine Suche nach dem Ortsnamen und die Übernahme der Koordinaten von einer Karte aus unterstützt:
-![Ortsverwaltung](../img/ahnenblatt_coordinates.png)
+![Ortsverwaltung](img/ahnenblatt_coordinates.png)
 
 ---
 
@@ -65,11 +65,11 @@ Documents/
 
 If everything has been placed in the correct location, "KekuleHtml" will appear in Ahnenblatt under "Tools/KekuleHtml/Start..." in the menu.
 
-![Plugin for Ahnenblatt](../img/ahnenblatt.png)
+![Plugin for Ahnenblatt](img/ahnenblatt.png)
 
 The HTML file is created in the temporary folder `%TEMP%\KekuleHtml`, which Windows cleans up from time to time. To keep the file, click the path shown in KekuleHtml and copy it from the folder that opens to a place of your own.
 
 ### Coordinates for map functionality
 
-For the [map functionality](../README.en.md#geographic-distribution-of-the-ancestral-lines) to work, coordinates must have been entered. In Ahnenblatt, this is done via the manage places feature, which allows you to search for a place name and import coordinates from a map:
-![Manage places](../img/ahnenblatt_coordinates.png)
+For the [map functionality](README.en.md#geographic-distribution-of-the-ancestral-lines) to work, coordinates must have been entered. In Ahnenblatt, this is done via the manage places feature, which allows you to search for a place name and import coordinates from a map:
+![Manage places](img/ahnenblatt_coordinates.png)

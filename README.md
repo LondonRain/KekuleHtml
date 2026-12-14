@@ -1,6 +1,6 @@
 # Einleitung
 
-[![en](https://img.shields.io/badge/lang-en-red.svg)](README.en.md)
+[![en](https://img.shields.io/badge/lang-en-red.svg)](docs/README.en.md)
 [![de](https://img.shields.io/badge/lang-de-green.svg)](README.md)
 
 [![Licence](https://img.shields.io/github/license/LondonRain/KekuleHtml)](licence.txt)
@@ -13,7 +13,7 @@
 [![Downloads](https://img.shields.io/github/downloads/LondonRain/KekuleHtml/total)](https://github.com/LondonRain/KekuleHtml/releases/latest)
 
 <p align="center">
-  <img src="img/KekuleHtmlBanner.png" />
+  <img src="docs/img/KekuleHtmlBanner.png" />
 </p>
 
 1. [Beschreibung](#beschreibung)
@@ -52,7 +52,7 @@ Als Kommandozeilenparameter muss die eigene GEDCOM-Datei angegeben werden:
 
 Eine alphabetisch sortierte Liste aller in der Datei existierenden Personen wird ausgegeben. Die Startperson (Kekule-Nummer 0) muss durch Eingabe ihrer vorstehenden Nummer ausgewählt werden.
 
-![Startperson auswählen](img/select_start_person.png)
+![Startperson auswählen](docs/img/select_start_person.png)
 
 Anschließend wird im selben Verzeichnis wie die GEDCOM-Datei eine HTML-Datei erzeugt. Diese wird nicht automatisch im Browser geöffnet.
 
@@ -62,7 +62,7 @@ Der Dateiname setzt sich aus Nachname, Vornamen und Geburtsjahr der Startperson 
 
 Es gibt aber auch eine Bedienoberfläche. Dazu die `KekuleHtmlUi.exe` starten.
 
-![Bedienoberfläche](img/ui.png)
+![Bedienoberfläche](docs/img/ui.png)
 
 Über "Durchsuchen ..." kann eine GEDCOM-Datei ausgewählt werden. Alternativ lässt sich diese per Drag and Drop (etwa aus dem Windows Explorer heraus) auf das Fenster ziehen und so öffnen. Unter "Startperson auswählen ..." lässt sich eine Auswahlliste öffnen, um diese festzulegen. Wenn man in das Textfeld tippt, wird die Auswahlliste entsprechend gefiltert. Unter "Generationen" lässt sich die Ausgabe auf eine festgelegte Anzahl an Generationen begrenzen. Über ein Häkchen lässt sich festlegen, ob die nach einem Klick auf "HTML-Datei erstellen" generierte Datei direkt geöffnet werden soll. Unter "Ausgabe" steht danach der Pfad der Datei. Ein Klick darauf öffnet den Ordner im Windows Explorer und markiert die Datei.
 
@@ -93,7 +93,7 @@ Sowohl die Konsolenapplikation als auch die Anwendung mit Bedienoberfläche unte
 
 ### Ahnenblatt
 
-Für eine Integration in die Software [Ahnenblatt](https://www.ahnenblatt.de/) siehe [hier](AhnenblattPlugin/ReadmeAB.md).
+Für eine Integration in die Software [Ahnenblatt](https://www.ahnenblatt.de/) siehe [hier](docs/ReadmeAB.md).
 
 ## Funktionen
 
@@ -101,7 +101,7 @@ Für eine Integration in die Software [Ahnenblatt](https://www.ahnenblatt.de/) s
 
 Es wird ein Inhaltsverzeichnis mit Links zu jeder Generation ausgegeben.
 
-![Inhalt & Zeitliche Einordnung der Generationen](img/toc.png)
+![Inhalt & Zeitliche Einordnung der Generationen](docs/img/toc.png)
 
 Außerdem wird ein Zeitleistendiagramm erzeugt, welches die Lebensspanne der einzelnen Generationen darstellt. Die grauen Balken gehen vom kleinsten Geburts- bis zum größten Sterbedatum. Gibt es in der Generation nicht bei jeder Person Sterbedaten und ist mindestens eines der Geburtsjahre 110 oder weniger Jahre her, wird angenommen, dass die Generation noch lebt und der Balken erstreckt sich bis ins aktuelle Jahr. Die blauen Balken stellen die jeweilige Zeitspanne vom Median der Geburts- und Sterbejahre dar. Die Balken sind ebenfalls klickbar und springen dann zur Auflistung der jeweiligen Generation.
 
@@ -109,7 +109,7 @@ Außerdem wird ein Zeitleistendiagramm erzeugt, welches die Lebensspanne der ein
 
 Liegen für Personen geolokalisierte Orte vor ([LATI- und LONG-Tag](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude) in GEDCOM), so wird eine Karte ausgegeben.
 
-![Karte der geographischen Verteilung der Ahnenlinien](img/migration_map.png)
+![Karte der geographischen Verteilung der Ahnenlinien](docs/img/migration_map.png)
 
 #### Datengrundlage
 
@@ -136,7 +136,7 @@ Jeder farbige Kreis auf der Karte stellt eines dieser Cluster dar. Je größer d
 
 Existieren an einem Ort Ereignis-Cluster mehrerer Familienzweige, überlagern sich diese nicht, sondern werden leicht zueinander versetzt dargestellt, wie in folgendem Screenshot ersichtlich.
 
-![Cluster mit Offset](img/migration_map_offset.png)
+![Cluster mit Offset](docs/img/migration_map_offset.png)
 
 Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereignisanzahl und dem Ereigniszeitraum. Unter Details findet sich eine alphabetisch sortierte Liste der dort vorkommenden Personen mit den Jahren ihrer Ereignisse. Die Ereignisse einer Person stehen in zeitlicher Reihenfolge, Geburt und Taufe vorn, Tod und Bestattung hinten:
 
@@ -155,7 +155,7 @@ Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereigni
 | † | Tod |
 | ⚰ | Bestattung |
 
-![Cluster-Details](img/migration_map_details.png)
+![Cluster-Details](docs/img/migration_map_details.png)
 
 #### Familienzweige ein- und ausblenden
 
@@ -171,7 +171,7 @@ Beim Öffnen der Seite ist der Schalter ausgeschaltet. Er erscheint nur, wenn mi
 
 Direkt unter der Karte fasst ein Dashboard zusammen, wo die eigenen Forschungsdaten schwerpunktmäßig liegen und welche Familiennamen am häufigsten vorkommen. Für jeden der vier Familienzweige nach Mary Hill gibt es eine Kachel, darüber eine schmale Gesamtleiste über alle Zweige hinweg.
 
-![Kacheln der häufigsten Orte und Familiennamen](img/research_focus_cards.png)
+![Kacheln der häufigsten Orte und Familiennamen](docs/img/research_focus_cards.png)
 
 Jede Kachel zeigt in der Kopfzeile einen farbigen Punkt des Familienzweigs sowie den Familiennamen des jeweiligen Großelternteils. Darunter stehen drei Kennzahlen und zwei Ranglisten:
 
@@ -197,7 +197,7 @@ Mit dem Schalter "Details anzeigen" rechts neben der Überschrift stehen unter j
 
 Pro Generation wird der Zeitraum der vorkommenden Geburten und Todesfälle ausgegeben, außerdem wird jeweils der Durchschnitt und Median der Lebensspanne der Generation berechnet.
 
-![Ahnenliste](img/kekule.png)
+![Ahnenliste](docs/img/kekule.png)
 
 ### Drucken
 

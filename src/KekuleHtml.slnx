@@ -5,7 +5,7 @@
     <BuildType Name="Release" />
   </Configurations>
   <Folder Name="/Solution Items/">
-    <File Path="licence.txt" />
+    <File Path="../licence.txt" />
   </Folder>
   <Project Path="KekuleHtmlUi\KekuleHtmlUi.csproj" />
   <Project Path="KekuleHtml\KekuleHtml.csproj" />

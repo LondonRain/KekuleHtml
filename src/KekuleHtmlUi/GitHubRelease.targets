@@ -29,10 +29,10 @@
     $(PackReleaseAssets) is not yet set while these are evaluated.
   -->
   <PropertyGroup>
-    <RepoRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..'))</RepoRoot>
+    <RepoRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..'))</RepoRoot>
     <ArtifactDir>$(RepoRoot)artifacts\</ArtifactDir>
-    <AbpSourceFile>$(RepoRoot)AhnenblattPlugin\KekuleHtml.abp</AbpSourceFile>
-    <MacOsSourceProject>$(RepoRoot)KekuleHtml\KekuleHtml.csproj</MacOsSourceProject>
+    <AbpSourceFile>$(RepoRoot)src\AhnenblattPlugin\KekuleHtml.abp</AbpSourceFile>
+    <MacOsSourceProject>$(RepoRoot)src\KekuleHtml\KekuleHtml.csproj</MacOsSourceProject>
     <StandaloneZipFile>$(ArtifactDir)KekuleHtml-v$(Version).zip</StandaloneZipFile>
     <PluginZipFile>$(ArtifactDir)KekuleHtml-v$(Version)-AhnenblattPlugin.zip</PluginZipFile>
     <MacOsZipFile>$(ArtifactDir)KekuleHtml-v$(Version)-macOS-Linux-Console.zip</MacOsZipFile>
