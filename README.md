@@ -165,7 +165,7 @@ Anschließend wird die HTML-Datei erzeugt, wie unter ["Oberfläche"](#oberfläch
 
 Diese Parameter gelten für Konsole und Oberfläche.
 
-| Parameter (mit Beispiel) | Beschreibung |
+| Parameter&nbsp;(mit&nbsp;Beispiel) | Beschreibung |
 | ------------------------ | ------------ |
 | `kennedy.ged` | Pfad zur GEDCOM-Datei. Die Oberfläche lädt sie direkt. |
 | `-filterNames kennedy` | Zeigt nur Personen, deren Name den Suchbegriff enthält. Groß- und Kleinschreibung sind egal. Mehrere Wörter gehören in Anführungszeichen, etwa `-filterNames "John Kennedy"`. Dann müssen alle Wörter im Namen vorkommen. |

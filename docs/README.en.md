@@ -165,7 +165,7 @@ The HTML file is then created as described under ["User Interface"](#user-interf
 
 These parameters apply to the console and the user interface.
 
-| Parameter (with example) | Description |
+| Parameter&nbsp;(with&nbsp;example) | Description |
 | ------------------------ | ------------ |
 | `kennedy.ged` | Path to the GEDCOM file. The user interface loads it directly. |
 | `-filterNames kennedy` | Shows only persons whose name contains the search term. The search is case-insensitive. Several words must be put in quotation marks, for example `-filterNames "John Kennedy"`. All words must then appear in the name. |
