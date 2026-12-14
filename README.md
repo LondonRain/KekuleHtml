@@ -35,11 +35,11 @@
 
 ## Beschreibung
 
-**KekuleHtml** ist entstanden, um persönliche Ahnenforschungsdaten auszuwerten.
+**KekuleHtml** wertet die eigene Ahnenforschung aus. Aus einer GEDCOM-Datei erstellt es eine kompakte **HTML-Ahnenliste** nach [Kekule](https://de.wikipedia.org/wiki/Kekule-Nummer). Sie erleichtert die Orientierung in den eigenen Daten und zeigt auf Wunsch zu jeder Person **Ereignisse, Berufe und Religion**.
 
-Basierend auf einer [GEDCOM](https://de.wikipedia.org/wiki/Gedcom)-Datei erstellt es eine kompakte **HTML-Ahnenliste** nach [Kekule](https://de.wikipedia.org/wiki/Kekule-Nummer), die bspw. bei der Orientierung in den eigenen Daten und Verzeichnisstrukturen der Quellen helfen kann.
+Dazu kommen eine **Generationenstatistik** und, sofern Geodaten vorhanden sind, eine **Karte**, mit der sich Migrationsbewegungen über die verschiedenen Generationen und Familienzweige hinweg nachvollziehen lassen. Die **häufigsten Orte und Familiennamen** je Zweig zeigen auf einen Blick, wo die Schwerpunkte der Forschung liegen.
 
-Zusätzlich erstellt es eine **Generationenstatistik** und - so dafür Geodaten vorhanden sind - eine **Karte**, die es erlaubt Migrationsbewegungen über die verschiedenen Generationen und Familienzweige hinweg zu visualisieren. Ein weiterer Abschnitt fasst pro Familienzweig die **häufigsten Orte und Familiennamen** zusammen und zeigt so auf einen Blick, wo die eigenen Forschungsdaten schwerpunktmäßig liegen.
+Das Ergebnis ist eine einzige HTML-Datei zum Ansehen, Drucken und Weitergeben. Die Daten werden dabei nirgends hochgeladen.
 
 ## Installation
 

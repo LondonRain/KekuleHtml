@@ -35,11 +35,11 @@
 
 ## Description
 
-**KekuleHtml** was created to analyse personal genealogy data.
+**KekuleHtml** analyses your own genealogy research. From a GEDCOM file it creates a compact **HTML ancestor list** according to [Kekule](https://en.wikipedia.org/wiki/Ahnentafel). It makes it easier to find your way around your own data and, if you like, shows the **events, occupations and religion** of each person.
 
-Based on a [GEDCOM](https://en.wikipedia.org/wiki/GEDCOM) file, it generates a compact **HTML ancestor list** according to [Kekule](https://en.wikipedia.org/wiki/Ahnentafel), which can help, for example, with navigating your own data and the directory structures of your sources.
+It also provides **generational statistics** and, if geodata is available, a **map** that helps you trace migration patterns across different generations and family branches. The **most common places and family names** per branch show at a glance where your research is focused.
 
-In addition, it generates **generational statistics** and - provided geodata is available - a **map** that allows you to visualise migration patterns across different generations and family branches. A further section summarises the **most common places and family names** per family branch, showing at a glance where the bulk of your research data lies.
+The result is a single HTML file to view, print and pass on. Your data is not uploaded anywhere.
 
 ## Installation
 
