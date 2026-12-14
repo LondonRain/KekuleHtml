@@ -37,9 +37,9 @@
 
 **KekuleHtml** ist entstanden, um persönliche Ahnenforschungsdaten auszuwerten.
 
-Basierend auf einer [GEDCOM](https://de.wikipedia.org/wiki/Gedcom)-Datei erstellt es eine kompakte HTML-Ahnenliste nach [Kekule](https://de.wikipedia.org/wiki/Kekule-Nummer), die bspw. bei der Orientierung in den eigenen Daten und Verzeichnisstrukturen der Quellen helfen kann.
+Basierend auf einer [GEDCOM](https://de.wikipedia.org/wiki/Gedcom)-Datei erstellt es eine kompakte **HTML-Ahnenliste** nach [Kekule](https://de.wikipedia.org/wiki/Kekule-Nummer), die bspw. bei der Orientierung in den eigenen Daten und Verzeichnisstrukturen der Quellen helfen kann.
 
-Zusätzlich erstellt es eine Generationenstatistik und - so dafür Geodaten vorhanden sind - eine Karte, die es erlaubt Migrationsbewegungen über die verschiedenen Generationen und Familienzweige hinweg zu visualisieren. Ein weiterer Abschnitt fasst pro Familienzweig die häufigsten Orte und Familiennamen zusammen und zeigt so auf einen Blick, wo die eigenen Forschungsdaten schwerpunktmäßig liegen.
+Zusätzlich erstellt es eine **Generationenstatistik** und - so dafür Geodaten vorhanden sind - eine **Karte**, die es erlaubt Migrationsbewegungen über die verschiedenen Generationen und Familienzweige hinweg zu visualisieren. Ein weiterer Abschnitt fasst pro Familienzweig die **häufigsten Orte und Familiennamen** zusammen und zeigt so auf einen Blick, wo die eigenen Forschungsdaten schwerpunktmäßig liegen.
 
 ## Installation
 
@@ -69,9 +69,9 @@ Die `KekuleHtmlUi.exe` starten.
 
 ![Bedienoberfläche](docs/img/ui.png)
 
-1. Die GEDCOM-Datei über "Durchsuchen ..." auswählen oder auf das Fenster ziehen.
-2. Unter "Startperson auswählen ..." die Startperson festlegen, Tippen filtert die Liste. Unter "Generationen" lässt sich die Ausgabe begrenzen.
-3. "HTML-Datei erstellen" anklicken, auf Wunsch öffnet sich die Datei direkt im Browser. Ein Klick auf den Pfad unter "Ausgabe" öffnet ihren Ordner.
+1. Die GEDCOM-Datei über **Durchsuchen ...** auswählen oder auf das Fenster ziehen.
+2. Unter **Startperson auswählen ...** die Startperson festlegen, Tippen filtert die Liste. Unter **Generationen** lässt sich die Ausgabe begrenzen.
+3. **HTML-Datei erstellen** anklicken, auf Wunsch öffnet sich die Datei direkt im Browser. Ein Klick auf den Pfad unter **Ausgabe** öffnet ihren Ordner.
 
 Die HTML-Datei liegt neben der GEDCOM-Datei, ist nach der Startperson benannt, zum Beispiel `kekule_KENNEDY_John_Fitzgerald_1917.html`, und überschreibt eine vorhandene Datei gleichen Namens.
 
@@ -83,29 +83,29 @@ Für eine Integration in die Software [Ahnenblatt](https://www.ahnenblatt.de/) s
 
 ### Inhalt & Zeitliche Einordnung der Generationen
 
-Es wird ein Inhaltsverzeichnis mit Links zu jeder Generation ausgegeben.
+Es wird ein **Inhaltsverzeichnis** mit Links zu jeder Generation ausgegeben.
 
 ![Inhalt & Zeitliche Einordnung der Generationen](docs/img/toc.png)
 
-Außerdem wird ein Zeitleistendiagramm erzeugt, welches die Lebensspanne der einzelnen Generationen darstellt. Die grauen Balken gehen vom kleinsten Geburts- bis zum größten Sterbedatum. Gibt es in der Generation nicht bei jeder Person Sterbedaten und ist mindestens eines der Geburtsjahre 110 oder weniger Jahre her, wird angenommen, dass die Generation noch lebt und der Balken erstreckt sich bis ins aktuelle Jahr. Die blauen Balken stellen die jeweilige Zeitspanne vom Median der Geburts- und Sterbejahre dar. Die Balken sind ebenfalls klickbar und springen dann zur Auflistung der jeweiligen Generation.
+Außerdem wird ein **Zeitleistendiagramm** erzeugt, welches die Lebensspanne der einzelnen Generationen darstellt. Die grauen Balken gehen vom kleinsten Geburts- bis zum größten Sterbedatum. Gibt es in der Generation nicht bei jeder Person Sterbedaten und ist mindestens eines der Geburtsjahre 110 oder weniger Jahre her, wird angenommen, dass die Generation noch lebt und der Balken erstreckt sich bis ins aktuelle Jahr. Die blauen Balken stellen die jeweilige Zeitspanne vom Median der Geburts- und Sterbejahre dar. Die Balken sind ebenfalls klickbar und springen dann zur Auflistung der jeweiligen Generation.
 
 ### Geographische Verteilung der Ahnenlinien
 
-Haben die Orte [Koordinaten](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude), wird eine Karte ausgegeben. Aus den Ortsnamen selbst werden keine ermittelt.
+Haben die Orte [Koordinaten](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude), wird eine **Karte** ausgegeben. Aus den Ortsnamen selbst werden keine ermittelt.
 
 ![Karte der geographischen Verteilung der Ahnenlinien](docs/img/migration_map.png)
 
-Die Ereignisse werden nach Ort und Familienzweig zu Clustern zusammengefasst. Die Farben der vier Zweige, ausgehend von den Großeltern nach [Mary Hill](http://www.genrootsorganizer.com/p/13-steps.html), bleiben auch bei einer Rot-Grün-Sehschwäche unterscheidbar. Je größer ein Kreis, desto mehr Ereignisse haben dort stattgefunden. Je heller er ist, desto älter ist das erste davon.
+Die Ereignisse werden nach Ort und Familienzweig zu **Clustern** zusammengefasst. Die Farben der vier Zweige, ausgehend von den Großeltern nach [Mary Hill](http://www.genrootsorganizer.com/p/13-steps.html), bleiben auch bei einer Rot-Grün-Sehschwäche unterscheidbar. Je größer ein Kreis, desto mehr Ereignisse haben dort stattgefunden. Je heller er ist, desto älter ist das erste davon.
 
 Kreise mehrerer Familienzweige am selben Ort liegen leicht versetzt nebeneinander.
 
 ![Cluster mit Offset](docs/img/migration_map_offset.png)
 
-Einzelne Familienzweige lassen sich über das Ebenen-Symbol in der Karte oder mit einem Klick auf die Legende ausblenden. Gedruckt wird die Karte so, wie sie gerade angezeigt wird.
+Einzelne **Familienzweige** lassen sich über das Ebenen-Symbol in der Karte oder mit einem Klick auf die Legende ausblenden. Gedruckt wird die Karte so, wie sie gerade angezeigt wird.
 
-Der Schalter "Nur Geburtsorte" beschränkt die Karte und die Orte in den Kacheln auf die Geburten und zeigt so die Herkunft der Vorfahren. Fehlen bei einer Geburt Ort oder Jahr, zählt stattdessen die Taufe. Die Kreise haben dann einen größeren Maßstab, ihre Größen sind deshalb nur innerhalb einer Ansicht vergleichbar.
+Der Schalter **Nur Geburtsorte** beschränkt die Karte und die Orte in den Kacheln auf die Geburten und zeigt so die Herkunft der Vorfahren. Fehlen bei einer Geburt Ort oder Jahr, zählt stattdessen die Taufe. Die Kreise haben dann einen größeren Maßstab, ihre Größen sind deshalb nur innerhalb einer Ansicht vergleichbar.
 
-Ein Klick auf einen Kreis zeigt Ortsname, Anzahl und Zeitraum der Ereignisse, unter "Details" auch die Personen mit den Jahren.
+Ein Klick auf einen Kreis zeigt Ortsname, Anzahl und Zeitraum der Ereignisse, unter **Details** auch die Personen mit den Jahren.
 
 Die Karte zeigt die folgenden Ereignisse einer Person und ihrer Familie, sofern der Ort Koordinaten hat:
 
@@ -128,27 +128,27 @@ Die Karte zeigt die folgenden Ereignisse einer Person und ihrer Familie, sofern 
 
 ### Häufigste Orte und Familiennamen der Ahnenlinien
 
-Direkt unter der Karte zeigen Kacheln für die vier Familienzweige und eine Gesamtleiste, wo die eigenen Forschungsdaten schwerpunktmäßig liegen und welche Familiennamen am häufigsten vorkommen.
+Direkt unter der Karte zeigen **Kacheln** für die vier Familienzweige und eine Gesamtleiste, wo die eigenen Forschungsdaten schwerpunktmäßig liegen und welche Familiennamen am häufigsten vorkommen.
 
 ![Kacheln der häufigsten Orte und Familiennamen](docs/img/research_focus_cards.png)
 
-Orte werden nach Ereignissen gezählt, Familiennamen nach Personen. Anders als bei der Karte zählen auch Orte **ohne** Koordinaten, und Personen werden über [Ahnenschwund](https://de.wikipedia.org/wiki/Ahnenschwund) hinweg nur einmal gezählt.
+Orte werden nach Ereignissen gezählt, Familiennamen nach Personen. Anders als bei der Karte zählen auch Orte ohne Koordinaten, und Personen werden über [Ahnenschwund](https://de.wikipedia.org/wiki/Ahnenschwund) hinweg nur einmal gezählt.
 
-Der Kopieren-Knopf neben der Überschrift legt den Abschnitt als reinen Text in die Zwischenablage, etwa zum Teilen in einem Forum oder Chat.
+Der **Kopieren-Knopf** neben der Überschrift legt den Abschnitt als reinen Text in die Zwischenablage, etwa zum Teilen in einem Forum oder Chat.
 
 ### Kekule-Liste
 
-In der Ahnenliste stehen pro Generation alle Personen in kompakter Form, farbig nach Familienzweig, dazu der Zeitraum der Geburten und Todesfälle sowie Durchschnitt und Median der Lebensspanne.
+In der **Ahnenliste** stehen pro Generation alle Personen in kompakter Form, farbig nach Familienzweig, dazu der Zeitraum der Geburten und Todesfälle sowie Durchschnitt und Median der Lebensspanne.
 
 Fehlt das Geburts- oder Sterbedatum, tritt das Datum der Taufe (≈) oder der Bestattung (⚰︎) an seine Stelle, auch in Zeitleiste und Statistik.
 
-Der Schalter "Details anzeigen" rechts neben der Überschrift blendet unter jeder Person ihre Ereignisse, Berufe und Religion ein, mit denselben Zeichen wie in den [Popups der Karte](#geographische-verteilung-der-ahnenlinien).
+Der Schalter **Details anzeigen** rechts neben der Überschrift blendet unter jeder Person ihre Ereignisse, Berufe und Religion ein, mit denselben Zeichen wie in den [Popups der Karte](#geographische-verteilung-der-ahnenlinien).
 
 ![Ahnenliste](docs/img/kekule.png)
 
 ### Drucken
 
-Der Drucken-Knopf neben einer Überschrift druckt nur diesen Abschnitt, der an der obersten Überschrift das gesamte Dokument. Einzeln gedruckt kommen Zeitleiste und Karte im Querformat, die Karte im gerade sichtbaren Ausschnitt.
+Der **Drucken-Knopf** neben einer Überschrift druckt nur diesen Abschnitt, der an der obersten Überschrift das gesamte Dokument. Einzeln gedruckt kommen Zeitleiste und Karte im Querformat, die Karte im gerade sichtbaren Ausschnitt.
 
 ## Für Fortgeschrittene
 
@@ -180,7 +180,7 @@ Die Konsolenapplikation läuft grundsätzlich auch unter macOS und Linux. Eine B
 
 Vorausgesetzt wird die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Hier genügt die einfache Variante ".NET Runtime" in der zum Gerät passenden Architektur. Für Apple Silicon (M1 und neuer) ist das Arm64, für ältere Macs mit Intel-Prozessor x64.
 
-Dafür ist das Archiv mit dem Namenszusatz **`macOS-Linux-Console`** bestimmt, siehe [Installation](#installation).
+Das passende Archiv hat den Namenszusatz **`macOS-Linux-Console`**, siehe [Installation](#installation).
 
 Der Start erfolgt im Terminal über `dotnet`:
 
