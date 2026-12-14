@@ -17,7 +17,7 @@
 </p>
 
 1. [Beschreibung](#beschreibung)
-2. [Voraussetzungen](#voraussetzungen)
+2. [Installation](#installation)
 3. [Erste Schritte](#erste-schritte)
    - [Oberfläche](#oberfläche)
    - [Ahnenblatt](#ahnenblatt)
@@ -41,9 +41,25 @@ Basierend auf einer [GEDCOM](https://de.wikipedia.org/wiki/Gedcom)-Datei erstell
 
 Zusätzlich erstellt es eine Generationenstatistik und - so dafür Geodaten vorhanden sind - eine Karte, die es erlaubt Migrationsbewegungen über die verschiedenen Generationen und Familienzweige hinweg zu visualisieren. Ein weiterer Abschnitt fasst pro Familienzweig die häufigsten Orte und Familiennamen zusammen und zeigt so auf einen Blick, wo die eigenen Forschungsdaten schwerpunktmäßig liegen.
 
-## Voraussetzungen
+## Installation
 
-> ℹ️ Die Anwendung setzt die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) voraus. Für Windows wird üblicherweise die Variante **".NET Desktop Runtime für Windows x64"** von der .NET-Downloadseite benötigt. Zur Nutzung unter macOS siehe den Abschnitt ["macOS und Linux"](#macos-und-linux).
+Benötigt werden Windows ab Version 10 und die [.NET Desktop Runtime 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) für x64. Die Runtime muss nicht vorab installiert werden, bei Bedarf meldet sich das Programm beim ersten Start.
+
+1. Beim [neuesten Release](https://github.com/LondonRain/KekuleHtml/releases/latest) unter **Assets** das passende Archiv herunterladen:
+
+   | Archiv | Wofür |
+   |---|---|
+   | `KekuleHtml-v<Version>.zip` | Windows |
+   | `KekuleHtml-v<Version>-AhnenblattPlugin.zip` | [Plugin für Ahnenblatt](docs/ReadmeAB.md) |
+   | `KekuleHtml-v<Version>-macOS-Linux-Console.zip` | [macOS und Linux](#macos-und-linux) |
+
+2. Für Windows: Rechtsklick auf das Archiv und **Alle extrahieren** wählen.
+3. Im entpackten Ordner `KekuleHtmlUi.exe` doppelklicken.
+
+Beim ersten Start können zwei Meldungen erscheinen:
+
+- **"Der Computer wurde durch Windows geschützt"**: Das Programm ist nicht signiert. Auf **Weitere Informationen** und dann auf **Trotzdem ausführen** klicken.
+- **"You must install .NET Desktop Runtime to run this application."**: Auf **Download it now** klicken. Der Browser lädt dann von Microsoft die Datei `windowsdesktop-runtime-<Version>-win-x64.exe` herunter. Diese ausführen und KekuleHtml erneut starten.
 
 ## Erste Schritte
 
@@ -164,7 +180,7 @@ Die Konsolenapplikation läuft grundsätzlich auch unter macOS und Linux. Eine B
 
 Vorausgesetzt wird die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Hier genügt die einfache Variante ".NET Runtime" in der zum Gerät passenden Architektur. Für Apple Silicon (M1 und neuer) ist das Arm64, für ältere Macs mit Intel-Prozessor x64.
 
-Im [Release](https://github.com/LondonRain/KekuleHtml/releases/latest) liegt ein eigenes Archiv bereit, erkennbar am Namenszusatz **`macOS-Linux-Console`**. Die beiden anderen Archive sind reine Windows-Pakete und funktionieren auf einem Mac oder unter Linux nicht.
+Dafür ist das Archiv mit dem Namenszusatz **`macOS-Linux-Console`** bestimmt, siehe [Installation](#installation).
 
 Der Start erfolgt im Terminal über `dotnet`:
 
