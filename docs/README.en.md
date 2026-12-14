@@ -13,7 +13,7 @@
 [![Downloads](https://img.shields.io/github/downloads/LondonRain/KekuleHtml/total)](https://github.com/LondonRain/KekuleHtml/releases/latest)
 
 <p align="center">
-  <img src="img/KekuleHtmlBanner.png" width="640" />
+  <img src="img/KekuleHtmlBanner.png" />
 </p>
 
 1. [Description](#description)
