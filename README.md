@@ -67,7 +67,7 @@ Beim ersten Start können zwei Meldungen erscheinen:
 
 Die `KekuleHtmlUi.exe` starten.
 
-![Bedienoberfläche](docs/img/ui.png)
+<img src="docs/img/ui.png" width="450" alt="Bedienoberfläche" />
 
 1. Die GEDCOM-Datei über **Durchsuchen ...** auswählen oder auf das Fenster ziehen.
 2. Unter **Startperson auswählen ...** die Startperson festlegen, Tippen filtert die Liste. Unter **Generationen** lässt sich die Ausgabe begrenzen.
@@ -95,11 +95,7 @@ Haben die Orte [Koordinaten](https://gedcom.io/specifications/FamilySearchGEDCOM
 
 ![Karte der geographischen Verteilung der Ahnenlinien](docs/img/migration_map.png)
 
-Die Ereignisse werden nach Ort und Familienzweig zu **Clustern** zusammengefasst. Die Farben der vier Zweige, ausgehend von den Großeltern nach [Mary Hill](http://www.genrootsorganizer.com/p/13-steps.html), bleiben auch bei einer Rot-Grün-Sehschwäche unterscheidbar. Je größer ein Kreis, desto mehr Ereignisse haben dort stattgefunden. Je heller er ist, desto älter ist das erste davon.
-
-Kreise mehrerer Familienzweige am selben Ort liegen leicht versetzt nebeneinander.
-
-![Cluster mit Offset](docs/img/migration_map_offset.png)
+Die Ereignisse werden nach Ort und Familienzweig zu **Clustern** zusammengefasst. Die Farben der vier Zweige, ausgehend von den Großeltern nach [Mary Hill](http://www.genrootsorganizer.com/p/13-steps.html), bleiben auch bei einer Rot-Grün-Sehschwäche unterscheidbar. Je größer ein Kreis, desto mehr Ereignisse haben dort stattgefunden. Je heller er ist, desto älter ist das erste davon. Kreise mehrerer Familienzweige am selben Ort liegen leicht versetzt nebeneinander.
 
 Einzelne **Familienzweige** lassen sich über das Ebenen-Symbol in der Karte oder mit einem Klick auf die Legende ausblenden. Gedruckt wird die Karte so, wie sie gerade angezeigt wird.
 
@@ -142,9 +138,11 @@ In der **Ahnenliste** stehen pro Generation alle Personen in kompakter Form, far
 
 Fehlt das Geburts- oder Sterbedatum, tritt das Datum der Taufe (≈) oder der Bestattung (⚰︎) an seine Stelle, auch in Zeitleiste und Statistik.
 
+![Ahnenliste](docs/img/kekule.png)
+
 Der Schalter **Details anzeigen** rechts neben der Überschrift blendet unter jeder Person ihre Ereignisse, Berufe und Religion ein, mit denselben Zeichen wie in den [Popups der Karte](#geographische-verteilung-der-ahnenlinien).
 
-![Ahnenliste](docs/img/kekule.png)
+![Ahnenliste mit Details](docs/img/kekule_details.png)
 
 ### Drucken
 

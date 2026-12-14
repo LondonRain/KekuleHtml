@@ -136,8 +136,6 @@ Each coloured circle on the map represents one of these clusters. The larger the
 
 If event clusters from multiple family branches exist at a single location, they do not overlap but are displayed slightly offset from one another, as shown in the following screenshot.
 
-![Cluster with Offset](img/migration_map_offset.png)
-
 Clicking on one of the clusters opens a pop-up showing the place name, the number of events, and the time period of the events. Under "Details," you'll find an alphabetically sorted list of the people associated with that location, with the years of their events. The events of a person are in chronological order, with birth and baptism first and death and burial last:
 
 | Symbol | Event |
