@@ -23,7 +23,7 @@
 
   <!-- A locally built DLL can replace this package, see Directory.Build.targets. -->
   <ItemGroup Condition="'$(GeneGenieLocalDll)' == ''">
-    <PackageReference Include="GeneGenie.Gedcom" Version="2.1.1" />
+    <PackageReference Include="GeneGenie.Gedcom" Version="2.2.0" />
   </ItemGroup>
 
   <ItemGroup>
