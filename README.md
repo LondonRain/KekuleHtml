@@ -5,7 +5,7 @@
 
 [![Licence](https://img.shields.io/github/license/LondonRain/KekuleHtml)](licence.txt)
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
-[![Windows](https://img.shields.io/badge/Windows-10%2B-steelblue)](https://www.microsoft.com/windows)
+[![Windows](https://img.shields.io/badge/Windows-10%2B-steelblue)](#installation)
 [![macOS](https://img.shields.io/badge/macOS-lightsteelblue?logo=apple&logoColor=black)](#macos-und-linux)
 [![Linux](https://img.shields.io/badge/Linux-lightsteelblue?logo=linux&logoColor=black)](#macos-und-linux)
 [![Release](https://img.shields.io/github/v/release/LondonRain/KekuleHtml)](https://github.com/LondonRain/KekuleHtml/releases/latest)
@@ -43,7 +43,8 @@ Das Ergebnis ist eine einzige HTML-Datei zum Ansehen, Drucken und Weitergeben. D
 
 ## Installation
 
-Benötigt werden Windows ab Version 10 und die [.NET Desktop Runtime 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) für x64. Die Runtime muss nicht vorab installiert werden, bei Bedarf meldet sich das Programm beim ersten Start.
+> [!NOTE]
+> Benötigt werden Windows ab Version 10 und die [.NET Desktop Runtime 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) für x64. Die Runtime muss nicht vorab installiert werden, bei Bedarf meldet sich das Programm beim ersten Start.
 
 1. Beim [neuesten Release](https://github.com/LondonRain/KekuleHtml/releases/latest) unter **Assets** das passende Archiv herunterladen:
 
@@ -93,7 +94,7 @@ Außerdem wird ein **Zeitleistendiagramm** erzeugt, welches die Lebensspanne der
 
 Haben die Orte [Koordinaten](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude), wird eine **Karte** ausgegeben. Aus den Ortsnamen selbst werden keine ermittelt.
 
-![Karte der geographischen Verteilung der Ahnenlinien](docs/img/migration_map.png)
+<img src="docs/img/migration_map.png" width="838" alt="Karte der geographischen Verteilung der Ahnenlinien" />
 
 Die Ereignisse werden nach Ort und Familienzweig zu **Clustern** zusammengefasst. Die Farben der vier Zweige, ausgehend von den Großeltern nach [Mary Hill](http://www.genrootsorganizer.com/p/13-steps.html), bleiben auch bei einer Rot-Grün-Sehschwäche unterscheidbar. Je größer ein Kreis, desto mehr Ereignisse haben dort stattgefunden. Je heller er ist, desto älter ist das erste davon. Kreise mehrerer Familienzweige am selben Ort liegen leicht versetzt nebeneinander.
 
@@ -103,11 +104,13 @@ Der Schalter **Nur Geburtsorte** beschränkt die Karte und die Orte in den Kache
 
 Ein Klick auf einen Kreis zeigt Ortsname, Anzahl und Zeitraum der Ereignisse, unter **Details** auch die Personen mit den Jahren.
 
+<img src="docs/img/migration_map_details.png" width="400" alt="Cluster-Details" />
+
 Die Karte zeigt die folgenden Ereignisse einer Person und ihrer Familie, sofern der Ort Koordinaten hat:
 
 | Zeichen | Ereignis |
 |:---:|---|
-| `*` | Geburt |
+| \* | Geburt |
 | ≈ | Taufe |
 | ✦ | Konfirmation, Firmung, Erstkommunion, Bar oder Bat Mizwa |
 | ⚭ | Heirat, standesamtlich oder kirchlich |
@@ -120,13 +123,11 @@ Die Karte zeigt die folgenden Ereignisse einer Person und ihrer Familie, sofern 
 | † | Tod |
 | ⚰︎ | Bestattung |
 
-![Cluster-Details](docs/img/migration_map_details.png)
-
 ### Häufigste Orte und Familiennamen der Ahnenlinien
 
 Direkt unter der Karte zeigen **Kacheln** für die vier Familienzweige und eine Gesamtleiste, wo die eigenen Forschungsdaten schwerpunktmäßig liegen und welche Familiennamen am häufigsten vorkommen.
 
-![Kacheln der häufigsten Orte und Familiennamen](docs/img/research_focus_cards.png)
+<img src="docs/img/research_focus_cards.png" width="838" alt="Kacheln der häufigsten Orte und Familiennamen" />
 
 Orte werden nach Ereignissen gezählt, Familiennamen nach Personen. Anders als bei der Karte zählen auch Orte ohne Koordinaten, und Personen werden über [Ahnenschwund](https://de.wikipedia.org/wiki/Ahnenschwund) hinweg nur einmal gezählt.
 
@@ -176,7 +177,7 @@ Diese Parameter gelten für Konsole und Oberfläche.
 
 Die Konsolenapplikation läuft grundsätzlich auch unter macOS und Linux. Eine Bedienoberfläche gibt es hier allerdings nicht, da diese auf WPF basiert und ausschließlich unter Windows läuft. So richtet sich diese Version an erfahrenere Anwender, die wissen wie ein Terminal zu bedienen ist.
 
-Vorausgesetzt wird die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Hier genügt die einfache Variante ".NET Runtime" in der zum Gerät passenden Architektur. Für Apple Silicon (M1 und neuer) ist das Arm64, für ältere Macs mit Intel-Prozessor x64.
+Vorausgesetzt wird die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Hier genügt die einfache Variante ".NET Runtime" in der zum Gerät passenden Architektur.
 
 Das passende Archiv hat den Namenszusatz **`macOS-Linux-Console`**, siehe [Installation](#installation).
 
@@ -186,6 +187,6 @@ Der Start erfolgt im Terminal über `dotnet`:
 
 ## Lizenz und Dank
 
-Wie [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom) steht **KekuleHtml** unter der [AGPL 3.0](licence.txt).
+**KekuleHtml** liest GEDCOM-Dateien mit [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom) und steht deshalb ebenfalls unter der [AGPL 3.0](licence.txt).
 
 Herzlichen Dank an alle, deren [Bibliotheken und Daten](docs/THIRD-PARTY-NOTICES.md) KekuleHtml nutzt!

@@ -33,7 +33,8 @@ Die HTML-Datei wird im temporären Ordner `%TEMP%\KekuleHtml` erzeugt, den Windo
 ### Koordinaten für Kartenfunktionalität
 
 Damit die [Kartenfunktionalität](../README.md#geographische-verteilung-der-ahnenlinien) funktioniert, müssen Koordinaten erfasst worden sein. Dies funktioniert in Ahnenblatt über die Ortsverwaltung, die eine Suche nach dem Ortsnamen und die Übernahme der Koordinaten von einer Karte aus unterstützt:
-![Ortsverwaltung](img/ahnenblatt_coordinates.png)
+
+<img src="img/ahnenblatt_coordinates.png" width="838" alt="Ortsverwaltung" />
 
 ---
 
@@ -72,4 +73,5 @@ The HTML file is created in the temporary folder `%TEMP%\KekuleHtml`, which Wind
 ### Coordinates for map functionality
 
 For the [map functionality](README.en.md#geographic-distribution-of-the-ancestral-lines) to work, coordinates must have been entered. In Ahnenblatt, this is done via the manage places feature, which allows you to search for a place name and import coordinates from a map:
-![Manage places](img/ahnenblatt_coordinates.png)
+
+<img src="img/ahnenblatt_coordinates.png" width="838" alt="Manage places" />

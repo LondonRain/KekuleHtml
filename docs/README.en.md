@@ -5,7 +5,7 @@
 
 [![Licence](https://img.shields.io/github/license/LondonRain/KekuleHtml)](../licence.txt)
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
-[![Windows](https://img.shields.io/badge/Windows-10%2B-steelblue)](https://www.microsoft.com/windows)
+[![Windows](https://img.shields.io/badge/Windows-10%2B-steelblue)](#installation)
 [![macOS](https://img.shields.io/badge/macOS-lightsteelblue?logo=apple&logoColor=black)](#macos-and-linux)
 [![Linux](https://img.shields.io/badge/Linux-lightsteelblue?logo=linux&logoColor=black)](#macos-and-linux)
 [![Release](https://img.shields.io/github/v/release/LondonRain/KekuleHtml)](https://github.com/LondonRain/KekuleHtml/releases/latest)
@@ -43,7 +43,8 @@ The result is a single HTML file to view, print and pass on. Your data is not up
 
 ## Installation
 
-You need Windows 10 or later and the [.NET Desktop Runtime 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) for x64. The runtime does not have to be installed in advance. If it is missing, the program tells you when you first start it.
+> [!NOTE]
+> You need Windows 10 or later and the [.NET Desktop Runtime 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) for x64. The runtime does not have to be installed in advance. If it is missing, the program tells you when you first start it.
 
 1. Download the matching archive under **Assets** of the [latest release](https://github.com/LondonRain/KekuleHtml/releases/latest):
 
@@ -93,7 +94,7 @@ In addition, a **timeline chart** is generated that displays the lifespan of eac
 
 If the places have [coordinates](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude), a **map** is displayed. None are derived from the place names themselves.
 
-![Map of the geographic distribution of the ancestral lines](img/migration_map.png)
+<img src="img/migration_map.png" width="838" alt="Map of the geographic distribution of the ancestral lines" />
 
 The events are grouped into **clusters** by location and family branch. The colours of the four branches, starting from the grandparents according to [Mary Hill](http://www.genrootsorganizer.com/p/13-steps.html), remain distinguishable even with red-green colour vision deficiency. The larger a circle, the more events have taken place there. The lighter it is, the older the first of them. Circles of several family branches at the same location lie slightly offset next to each other.
 
@@ -103,11 +104,13 @@ The **Birthplaces only** switch limits the map and the places in the cards to bi
 
 Clicking a circle shows the place name, the number of events and their period, and under **Details** also the people with the years.
 
+<img src="img/migration_map_details.png" width="400" alt="Cluster Details" />
+
 The map shows the following events of a person and their family, provided the place has coordinates:
 
 | Symbol | Event |
 |:---:|---|
-| `*` | Birth |
+| \* | Birth |
 | ≈ | Baptism |
 | ✦ | Confirmation, Catholic confirmation, first communion, bar or bat mitzvah |
 | ⚭ | Marriage, civil or religious |
@@ -120,13 +123,11 @@ The map shows the following events of a person and their family, provided the pl
 | † | Death |
 | ⚰︎ | Burial |
 
-![Cluster Details](img/migration_map_details.png)
-
 ### Most Common Places and Family Names of the Ancestral Lines
 
 Directly below the map, **cards** for the four family branches and a summary bar show where the bulk of your research data lies and which family names occur most frequently.
 
-![Cards with the most common places and family names](img/research_focus_cards.png)
+<img src="img/research_focus_cards.png" width="838" alt="Cards with the most common places and family names" />
 
 Places are counted by events, family names by persons. Unlike on the map, places without coordinates count too, and persons are counted only once, even across [pedigree collapse](https://en.wikipedia.org/wiki/Pedigree_collapse).
 
@@ -176,7 +177,7 @@ These parameters apply to the console and the user interface.
 
 The console application generally runs on macOS and Linux as well. There is no user interface here, however, as it is based on WPF and runs exclusively on Windows. This version is therefore aimed at more experienced users who know how to use a terminal.
 
-The [.NET 10 runtime environment](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) is required. The plain ".NET Runtime" in the architecture matching your device is sufficient. For Apple Silicon (M1 and newer) this is Arm64, and for older Macs with an Intel processor x64.
+The [.NET 10 runtime environment](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) is required. The plain ".NET Runtime" in the architecture matching your device is sufficient.
 
 The matching archive has the name suffix **`macOS-Linux-Console`**, see [Installation](#installation).
 
@@ -186,6 +187,6 @@ It is started from the terminal through `dotnet`:
 
 ## Licence and Thanks
 
-Like [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom), **KekuleHtml** is licensed under the [AGPL 3.0](../licence.txt).
+**KekuleHtml** reads GEDCOM files with [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom) and is therefore also licensed under the [AGPL 3.0](../licence.txt).
 
 Many thanks to everyone whose [libraries and data](THIRD-PARTY-NOTICES.md) KekuleHtml uses!
