@@ -12,7 +12,7 @@ version: 2
 updates:
   # NuGet packages of all projects in the solution.
   - package-ecosystem: "nuget"
-    directory: "/"
+    directory: "/src"
     target-branch: "dev"
     schedule:
       interval: "weekly"
@@ -21,7 +21,7 @@ updates:
   # The URLs and integrity hashes in Assets/html/externals.html have to be adjusted by hand, and ExternalDependencyTests
   # fails until that is done.
   - package-ecosystem: "npm"
-    directory: "/KekuleHtml/Externals"
+    directory: "/src/KekuleHtml/Externals"
     target-branch: "dev"
     schedule:
       interval: "monthly"

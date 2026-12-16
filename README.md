@@ -1,11 +1,11 @@
 # Einleitung
 
-[![en](https://img.shields.io/badge/lang-en-red.svg)](README.en.md)
+[![en](https://img.shields.io/badge/lang-en-red.svg)](docs/README.en.md)
 [![de](https://img.shields.io/badge/lang-de-green.svg)](README.md)
 
 [![Licence](https://img.shields.io/github/license/LondonRain/KekuleHtml)](licence.txt)
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
-[![Windows](https://img.shields.io/badge/Windows-10%2B-steelblue)](https://www.microsoft.com/windows)
+[![Windows](https://img.shields.io/badge/Windows-10%2B-steelblue)](#installation)
 [![macOS](https://img.shields.io/badge/macOS-lightsteelblue?logo=apple&logoColor=black)](#macos-und-linux)
 [![Linux](https://img.shields.io/badge/Linux-lightsteelblue?logo=linux&logoColor=black)](#macos-und-linux)
 [![Release](https://img.shields.io/github/v/release/LondonRain/KekuleHtml)](https://github.com/LondonRain/KekuleHtml/releases/latest)
@@ -13,15 +13,13 @@
 [![Downloads](https://img.shields.io/github/downloads/LondonRain/KekuleHtml/total)](https://github.com/LondonRain/KekuleHtml/releases/latest)
 
 <p align="center">
-  <img src="img/KekuleHtmlBanner.png" />
+  <img src="docs/img/KekuleHtmlBanner.png" />
 </p>
 
 1. [Beschreibung](#beschreibung)
-2. [Voraussetzungen](#voraussetzungen)
-3. [Aufruf](#aufruf)
+2. [Installation](#installation)
+3. [Erste Schritte](#erste-schritte)
    - [Oberfläche](#oberfläche)
-   - [macOS und Linux](#macos-und-linux)
-   - [Parameter](#parameter)
    - [Ahnenblatt](#ahnenblatt)
 4. [Funktionen](#funktionen)
    - [Inhalt & Zeitliche Einordnung der Generationen](#inhalt--zeitliche-einordnung-der-generationen)
@@ -29,193 +27,166 @@
    - [Häufigste Orte und Familiennamen der Ahnenlinien](#häufigste-orte-und-familiennamen-der-ahnenlinien)
    - [Kekule-Liste](#kekule-liste)
    - [Drucken](#drucken)
-5. [Abhängigkeiten](#abhängigkeiten)
-   - [Lizenz](#lizenz)
+5. [Für Fortgeschrittene](#für-fortgeschrittene)
+   - [Konsole](#konsole)
+   - [Parameter](#parameter)
+   - [macOS und Linux](#macos-und-linux)
+6. [Lizenz und Dank](#lizenz-und-dank)
 
 ## Beschreibung
 
-**KekuleHtml** ist entstanden, um persönliche Ahnenforschungsdaten auszuwerten.
+**KekuleHtml** wertet die eigene Ahnenforschung aus. Aus einer GEDCOM-Datei erstellt es eine kompakte **HTML-Ahnenliste** nach [Kekule](https://de.wikipedia.org/wiki/Kekule-Nummer). Sie erleichtert die Orientierung in den eigenen Daten und zeigt auf Wunsch zu jeder Person **Ereignisse, Berufe und Religion**.
 
-Basierend auf einer [GEDCOM](https://de.wikipedia.org/wiki/Gedcom)-Datei erstellt es eine kompakte HTML-Ahnenliste nach [Kekule](https://de.wikipedia.org/wiki/Kekule-Nummer), die bspw. bei der Orientierung in den eigenen Daten und Verzeichnisstrukturen der Quellen helfen kann.
+Dazu kommen eine **Generationenstatistik** und, sofern Geodaten vorhanden sind, eine **Karte**, mit der sich Migrationsbewegungen über die verschiedenen Generationen und Familienzweige hinweg nachvollziehen lassen. Die **häufigsten Orte und Familiennamen** je Zweig zeigen auf einen Blick, wo die Schwerpunkte der Forschung liegen.
 
-Zusätzlich erstellt es eine Generationenstatistik und - so dafür Geodaten vorhanden sind - eine Karte, die es erlaubt Migrationsbewegungen über die verschiedenen Generationen und Familienzweige hinweg zu visualisieren. Ein weiterer Abschnitt fasst pro Familienzweig die häufigsten Orte und Familiennamen zusammen und zeigt so auf einen Blick, wo die eigenen Forschungsdaten schwerpunktmäßig liegen.
+Das Ergebnis ist eine einzige HTML-Datei zum Ansehen, Drucken und Weitergeben. Die Daten werden dabei nirgends hochgeladen.
 
-## Voraussetzungen
+## Installation
 
-- > ℹ️ Die Anwendung setzt die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) voraus. Für Windows wird üblicherweise die Variante **".NET Desktop Runtime für Windows x64"** von der .NET-Downloadseite benötigt. Zur Nutzung unter macOS siehe den Abschnitt ["macOS und Linux"](#macos-und-linux).
-- Für die Kartenfunktionalität müssen die Orte georeferenziert worden sein. Eine eigene Georeferenzierung auf Basis der Ortsnamen findet nicht statt. Siehe Abschnitt ["Geographische Verteilung der Ahnenlinien"](#geographische-verteilung-der-ahnenlinien).
+> [!NOTE]
+> Benötigt werden Windows ab Version 10 und die [.NET Desktop Runtime 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) für x64. Die Runtime muss nicht vorab installiert werden, bei Bedarf meldet sich das Programm beim ersten Start.
 
-## Aufruf
+1. Beim [neuesten Release](https://github.com/LondonRain/KekuleHtml/releases/latest) unter **Assets** das passende Archiv herunterladen:
+
+   | Archiv | Wofür |
+   |---|---|
+   | `KekuleHtml-v<Version>.zip` | Windows |
+   | `KekuleHtml-v<Version>-AhnenblattPlugin.zip` | [Plugin für Ahnenblatt](docs/ReadmeAB.md) |
+   | `KekuleHtml-v<Version>-macOS-Linux-Console.zip` | [macOS und Linux](#macos-und-linux) |
+
+2. Für Windows: Rechtsklick auf das Archiv und **Alle extrahieren** wählen.
+3. Im entpackten Ordner `KekuleHtmlUi.exe` doppelklicken.
+
+Beim ersten Start können zwei Meldungen erscheinen:
+
+- **"Der Computer wurde durch Windows geschützt"**: Das Programm ist nicht signiert. Auf **Weitere Informationen** und dann auf **Trotzdem ausführen** klicken.
+- **"You must install .NET Desktop Runtime to run this application."**: Auf **Download it now** klicken. Der Browser lädt dann von Microsoft die Datei `windowsdesktop-runtime-<Version>-win-x64.exe` herunter. Diese ausführen und KekuleHtml erneut starten.
+
+## Erste Schritte
+
+### Oberfläche
+
+Die `KekuleHtmlUi.exe` starten.
+
+<img src="docs/img/ui.png" width="450" alt="Bedienoberfläche" />
+
+1. Die GEDCOM-Datei über **Durchsuchen ...** auswählen oder auf das Fenster ziehen.
+2. Unter **Startperson auswählen ...** die Startperson festlegen, Tippen filtert die Liste. Unter **Generationen** lässt sich die Ausgabe begrenzen.
+3. **HTML-Datei erstellen** anklicken, auf Wunsch öffnet sich die Datei direkt im Browser. Ein Klick auf den Pfad unter **Ausgabe** öffnet ihren Ordner.
+
+Die HTML-Datei liegt neben der GEDCOM-Datei, ist nach der Startperson benannt, zum Beispiel `kekule_KENNEDY_John_Fitzgerald_1917.html`, und überschreibt eine vorhandene Datei gleichen Namens.
+
+### Ahnenblatt
+
+Für eine Integration in die Software [Ahnenblatt](https://www.ahnenblatt.de/) siehe [hier](docs/ReadmeAB.md).
+
+## Funktionen
+
+### Inhalt & Zeitliche Einordnung der Generationen
+
+Es wird ein **Inhaltsverzeichnis** mit Links zu jeder Generation ausgegeben.
+
+![Inhalt & Zeitliche Einordnung der Generationen](docs/img/toc.png)
+
+Außerdem wird ein **Zeitleistendiagramm** erzeugt, welches die Lebensspanne der einzelnen Generationen darstellt. Die grauen Balken gehen vom kleinsten Geburts- bis zum größten Sterbedatum. Gibt es in der Generation nicht bei jeder Person Sterbedaten und ist mindestens eines der Geburtsjahre 110 oder weniger Jahre her, wird angenommen, dass die Generation noch lebt und der Balken erstreckt sich bis ins aktuelle Jahr. Die blauen Balken stellen die jeweilige Zeitspanne vom Median der Geburts- und Sterbejahre dar. Die Balken sind ebenfalls klickbar und springen dann zur Auflistung der jeweiligen Generation.
+
+### Geographische Verteilung der Ahnenlinien
+
+Haben die Orte [Koordinaten](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude), wird eine **Karte** ausgegeben. Aus den Ortsnamen selbst werden keine ermittelt.
+
+<img src="docs/img/migration_map.png" width="838" alt="Karte der geographischen Verteilung der Ahnenlinien" />
+
+Die Ereignisse werden nach Ort und Familienzweig zu **Clustern** zusammengefasst. Die Farben der vier Zweige, ausgehend von den Großeltern nach [Mary Hill](http://www.genrootsorganizer.com/p/13-steps.html), bleiben auch bei einer Rot-Grün-Sehschwäche unterscheidbar. Je größer ein Kreis, desto mehr Ereignisse haben dort stattgefunden. Je heller er ist, desto älter ist das erste davon. Kreise mehrerer Familienzweige am selben Ort liegen leicht versetzt nebeneinander.
+
+Einzelne **Familienzweige** lassen sich über das Ebenen-Symbol in der Karte oder mit einem Klick auf die Legende ausblenden. Gedruckt wird die Karte so, wie sie gerade angezeigt wird.
+
+Der Schalter **Nur Geburtsorte** beschränkt die Karte und die Orte in den Kacheln auf die Geburten und zeigt so die Herkunft der Vorfahren. Fehlen bei einer Geburt Ort oder Jahr, zählt stattdessen die Taufe. Die Kreise haben dann einen größeren Maßstab, ihre Größen sind deshalb nur innerhalb einer Ansicht vergleichbar.
+
+Ein Klick auf einen Kreis zeigt Ortsname, Anzahl und Zeitraum der Ereignisse, unter **Details** auch die Personen mit den Jahren.
+
+<img src="docs/img/migration_map_details.png" width="400" alt="Cluster-Details" />
+
+Die Karte zeigt die folgenden Ereignisse einer Person und ihrer Familie, sofern der Ort Koordinaten hat:
+
+| Zeichen | Ereignis |
+|:---:|---|
+| \* | Geburt |
+| ≈ | Taufe |
+| ✦ | Konfirmation, Firmung, Erstkommunion, Bar oder Bat Mizwa |
+| ⚭ | Heirat, standesamtlich oder kirchlich |
+| ⚮ | Scheidung |
+| ⌂ | Wohnort oder Volkszählung |
+| → | Auswanderung |
+| ← | Einwanderung |
+| ⚒︎ | Beruf |
+| ✦ | Religionszugehörigkeit |
+| † | Tod |
+| ⚰︎ | Bestattung |
+
+### Häufigste Orte und Familiennamen der Ahnenlinien
+
+Direkt unter der Karte zeigen **Kacheln** für die vier Familienzweige und eine Gesamtleiste, wo die eigenen Forschungsdaten schwerpunktmäßig liegen und welche Familiennamen am häufigsten vorkommen.
+
+<img src="docs/img/research_focus_cards.png" width="838" alt="Kacheln der häufigsten Orte und Familiennamen" />
+
+Orte werden nach Ereignissen gezählt, Familiennamen nach Personen. Anders als bei der Karte zählen auch Orte ohne Koordinaten, und Personen werden über [Ahnenschwund](https://de.wikipedia.org/wiki/Ahnenschwund) hinweg nur einmal gezählt.
+
+Der **Kopieren-Knopf** neben der Überschrift legt den Abschnitt als reinen Text in die Zwischenablage, etwa zum Teilen in einem Forum oder Chat.
+
+### Kekule-Liste
+
+In der **Ahnenliste** stehen pro Generation alle Personen in kompakter Form, farbig nach Familienzweig, dazu der Zeitraum der Geburten und Todesfälle sowie Durchschnitt und Median der Lebensspanne.
+
+Fehlt das Geburts- oder Sterbedatum, tritt das Datum der Taufe (≈) oder der Bestattung (⚰︎) an seine Stelle, auch in Zeitleiste und Statistik.
+
+![Ahnenliste](docs/img/kekule.png)
+
+Der Schalter **Details anzeigen** rechts neben der Überschrift blendet unter jeder Person ihre Ereignisse, Berufe und Religion ein, mit denselben Zeichen wie in den [Popups der Karte](#geographische-verteilung-der-ahnenlinien).
+
+![Ahnenliste mit Details](docs/img/kekule_details.png)
+
+### Drucken
+
+Der **Drucken-Knopf** neben einer Überschrift druckt nur diesen Abschnitt, der an der obersten Überschrift das gesamte Dokument. Einzeln gedruckt kommen Zeitleiste und Karte im Querformat, die Karte im gerade sichtbaren Ausschnitt.
+
+## Für Fortgeschrittene
+
+### Konsole
 
 Als Kommandozeilenparameter muss die eigene GEDCOM-Datei angegeben werden:
 `KekuleHtml.exe kennedy.ged`
 
 Eine alphabetisch sortierte Liste aller in der Datei existierenden Personen wird ausgegeben. Die Startperson (Kekule-Nummer 0) muss durch Eingabe ihrer vorstehenden Nummer ausgewählt werden.
 
-![Startperson auswählen](img/select_start_person.png)
+![Startperson auswählen](docs/img/select_start_person.png)
 
-Anschließend wird im selben Verzeichnis wie die GEDCOM-Datei eine HTML-Datei erzeugt. Diese wird nicht automatisch im Browser geöffnet.
+Anschließend wird die HTML-Datei erzeugt, wie unter ["Oberfläche"](#oberfläche) beschrieben. Sie wird nicht automatisch im Browser geöffnet.
 
-Der Dateiname setzt sich aus Nachname, Vornamen und Geburtsjahr der Startperson zusammen, zum Beispiel `kekule_KENNEDY_John_Fitzgerald_1917.html`. Ohne Geburtsjahr zählt das Taufjahr, und fehlt beides, entfällt die Jahreszahl. Leerzeichen und Sonderzeichen werden durch `_` ersetzt und sehr lange Namen gekürzt. Hat die Startperson keinen Namen, heißt die Datei `kekule.html`. Eine vorhandene Datei mit demselben Namen wird überschrieben.
+### Parameter
 
-### Oberfläche
+Diese Parameter gelten für Konsole und Oberfläche.
 
-Es gibt aber auch eine Bedienoberfläche. Dazu die `KekuleHtmlUi.exe` starten.
-
-![Bedienoberfläche](img/ui.png)
-
-Über "Durchsuchen ..." kann eine GEDCOM-Datei ausgewählt werden. Alternativ lässt sich diese per Drag and Drop (etwa aus dem Windows Explorer heraus) auf das Fenster ziehen und so öffnen. Unter "Startperson auswählen ..." lässt sich eine Auswahlliste öffnen, um diese festzulegen. Wenn man in das Textfeld tippt, wird die Auswahlliste entsprechend gefiltert. Unter "Generationen" lässt sich die Ausgabe auf eine festgelegte Anzahl an Generationen begrenzen. Über ein Häkchen lässt sich festlegen, ob die nach einem Klick auf "HTML-Datei erstellen" generierte Datei direkt geöffnet werden soll. Unter "Ausgabe" steht danach der Pfad der Datei. Ein Klick darauf öffnet den Ordner im Windows Explorer und markiert die Datei.
+| Parameter&nbsp;(mit&nbsp;Beispiel) | Beschreibung |
+| ------------------------ | ------------ |
+| `kennedy.ged` | Pfad zur GEDCOM-Datei. Die Oberfläche lädt sie direkt. |
+| `-filterNames kennedy` | Zeigt nur Personen, deren Name den Suchbegriff enthält. Groß- und Kleinschreibung sind egal. Mehrere Wörter gehören in Anführungszeichen, etwa `-filterNames "John Kennedy"`. Dann müssen alle Wörter im Namen vorkommen. |
+| `-maxGenerations 12` | Anzahl der Generationen. Standard ist 20, höchstens 63. |
+| `-lang en` | Sprache, `de` oder `en`. Ohne oder bei unbekannter Angabe gilt die Systemsprache. |
 
 ### macOS und Linux
 
 Die Konsolenapplikation läuft grundsätzlich auch unter macOS und Linux. Eine Bedienoberfläche gibt es hier allerdings nicht, da diese auf WPF basiert und ausschließlich unter Windows läuft. So richtet sich diese Version an erfahrenere Anwender, die wissen wie ein Terminal zu bedienen ist.
 
-Vorausgesetzt wird die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Hier genügt die einfache Variante ".NET Runtime" in der zum Gerät passenden Architektur. Für Apple Silicon (M1 und neuer) ist das Arm64, für ältere Macs mit Intel-Prozessor x64.
+Vorausgesetzt wird die [.NET-10-Laufzeitumgebung](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Hier genügt die einfache Variante ".NET Runtime" in der zum Gerät passenden Architektur.
 
-Im [Release](https://github.com/LondonRain/KekuleHtml/releases/latest) liegt ein eigenes Archiv bereit, erkennbar am Namenszusatz **`macOS-Linux-Console`**. Die beiden anderen Archive sind reine Windows-Pakete und funktionieren auf einem Mac oder unter Linux nicht.
+Das passende Archiv hat den Namenszusatz **`macOS-Linux-Console`**, siehe [Installation](#installation).
 
 Der Start erfolgt im Terminal über `dotnet`:
 
 `dotnet KekuleHtml.dll kennedy.ged`
 
-Das Archiv enthält bewusst keine direkt ausführbare Datei. Eine solche wäre nicht bei Apple signiert und müsste unter macOS je nach Systemeinstellung erst manuell freigegeben werden. Der Start über `dotnet` erspart diesen Schritt. Davon abgesehen verhält sich das Programm wie unter Windows.
+## Lizenz und Dank
 
-### Parameter
+**KekuleHtml** liest GEDCOM-Dateien mit [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom) und steht deshalb ebenfalls unter der [AGPL 3.0](licence.txt).
 
-Sowohl die Konsolenapplikation als auch die Anwendung mit Bedienoberfläche unterstützen folgende Kommandozeilenparameter.
-
-| Parameter (mit Beispiel) | Beschreibung |
-| ------------------------ | ------------ |
-| kennedy.ged | Ein relativer oder absoluter Pfad zu einer Gedcomdatei. In der Oberfläche wird diese dann direkt geladen. Üblicherweise ist es aber bequemer die Datei selber über die Oberfläche auszuwählen. |
-| -filterNames kennedy | Filtert die Namensliste. In der Konsole wird nur die gefilterte Auswahl ausgegeben. In der Oberfläche wird das Filterfeld der Auswahlliste vorbelegt. Mehrere Suchbegriffe müssen alle im Namen vorkommen. Die Suche unterscheidet nicht zwischen Groß- und Kleinschreibung. Enthält der Filter Leerzeichen, muss er in Anführungszeichen stehen, etwa -filterNames "John Kennedy". |
-| -maxGenerations 12 | Anzahl an in die Ausgabe aufgenommenen Generationen. 20 ist der Standardwert, wenn dieser Parameter nicht gesetzt wird. Maximal sind 63 möglich. |
-| -lang en | Erzwingt die angegebene Sprache. Zurzeit werden `de` (Deutsch) und `en` (Englisch) unterstützt. Wird keine Sprache per Parameter angegeben oder ist diese unbekannt, wird die Systemsprache verwendet. |
-
-### Ahnenblatt
-
-Für eine Integration in die Software [Ahnenblatt](https://www.ahnenblatt.de/) siehe [hier](AhnenblattPlugin/ReadmeAB.md).
-
-## Funktionen
-
-### Inhalt & Zeitliche Einordnung der Generationen
-
-Es wird ein Inhaltsverzeichnis mit Links zu jeder Generation ausgegeben.
-
-![Inhalt & Zeitliche Einordnung der Generationen](img/toc.png)
-
-Außerdem wird ein Zeitleistendiagramm erzeugt, welches die Lebensspanne der einzelnen Generationen darstellt. Die grauen Balken gehen vom kleinsten Geburts- bis zum größten Sterbedatum. Gibt es in der Generation nicht bei jeder Person Sterbedaten und ist mindestens eines der Geburtsjahre 110 oder weniger Jahre her, wird angenommen, dass die Generation noch lebt und der Balken erstreckt sich bis ins aktuelle Jahr. Die blauen Balken stellen die jeweilige Zeitspanne vom Median der Geburts- und Sterbejahre dar. Die Balken sind ebenfalls klickbar und springen dann zur Auflistung der jeweiligen Generation.
-
-### Geographische Verteilung der Ahnenlinien
-
-Liegen für Personen geolokalisierte Orte vor ([LATI- und LONG-Tag](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude) in GEDCOM), so wird eine Karte ausgegeben.
-
-![Karte der geographischen Verteilung der Ahnenlinien](img/migration_map.png)
-
-#### Datengrundlage
-
-Als Grundlage der Karte werden für jede Person folgende Ereignisse samt Name, Zeitpunkt, Familienzweig und Ort eingesammelt - wenn ein Ort mit Koordinaten vorhanden ist:
-- Geburtsort
-- Taufort
-- Orte von Konfirmation, Firmung, Erstkommunion, Bar und Bat Mizwa
-- Heiratsorte
-- Scheidungsorte
-- Sterbeort
-- Bestattungsort
-- Wohnorte und Volkszählungen einer Person
-- Wohnorte und Volkszählungen einer Heirat/Familie
-- Orte der Aus- und Einwanderung
-- Orte eines Berufs oder einer Religionszugehörigkeit
-
-#### Cluster
-
-Diese Punkte werden gesammelt und in Cluster nach Ort und Familienzweig aufgeteilt. Dabei wird von den vier Großeltern aus die Farbkodierung der jeweiligen Familienlinien nach [Mary Hill](http://www.genrootsorganizer.com/p/13-steps.html) verwendet.
-
-> ℹ️ Die vier Farbwerte sind so gewählt, dass sie auch bei einer Rot-Grün-Sehschwäche (Deuteranopie und Protanopie) unterscheidbar bleiben. Deshalb ist das Grün türkisstichig. Bei diesen Sehschwächen fällt die Rot-Grün-Achse aus, während die Blau-Gelb-Achse erhalten bleibt. Ein Grün mit Blauanteil bleibt dadurch von Rot unterscheidbar.
-
-Jeder farbige Kreis auf der Karte stellt eines dieser Cluster dar. Je größer der Kreis, desto mehr Ereignisse haben an dem Ort stattgefunden. Der Durchmesser eines Kreises wird nicht kleiner als 14 und nicht größer als 100 Pixel. Je heller der Kreis, desto älter ist das erste dortige Ereignis, je dunkler, desto neuer. Die Schattierung nach Ereignisalter ist relativ für jeden der 4 Familienzweige.
-
-Existieren an einem Ort Ereignis-Cluster mehrerer Familienzweige, überlagern sich diese nicht, sondern werden leicht zueinander versetzt dargestellt, wie in folgendem Screenshot ersichtlich.
-
-![Cluster mit Offset](img/migration_map_offset.png)
-
-Ein Klick auf eines der Cluster öffnet ein Popup mit dem Ortsnamen, der Ereignisanzahl und dem Ereigniszeitraum. Unter Details findet sich eine alphabetisch sortierte Liste der dort vorkommenden Personen mit den Jahren ihrer Ereignisse. Die Ereignisse einer Person stehen in zeitlicher Reihenfolge, Geburt und Taufe vorn, Tod und Bestattung hinten:
-
-| Zeichen | Ereignis |
-|:---:|---|
-| `*` | Geburt |
-| ≈ | Taufe |
-| ✦ | Konfirmation, Firmung, Erstkommunion, Bar oder Bat Mizwa, benannt in Klammern |
-| ⚭ | Heirat, mit "standesamtlich" oder "kirchlich", wenn die Datei die Art nennt |
-| ⚮ | Scheidung |
-| ⌂ | Wohnort oder Volkszählung, zusammengefasst zu einer Zeitspanne |
-| → | Auswanderung |
-| ← | Einwanderung |
-| ⚒ | Beruf, mit Bezeichnung |
-| ✦ | Religionszugehörigkeit, wie sie in der Datei steht |
-| † | Tod |
-| ⚰ | Bestattung |
-
-![Cluster-Details](img/migration_map_details.png)
-
-#### Familienzweige ein- und ausblenden
-
-Einzelne Familienzweige lassen sich auf der Karte ein- und ausblenden. Das geht über das Ebenen-Symbol oben rechts in der Karte, das auch im Vollbildmodus zur Verfügung steht, oder mit einem Klick auf den jeweiligen Eintrag der Legende über der Karte. Ausgeblendete Zweige erscheinen in der Legende blasser. Der Kartenausschnitt bleibt dabei unverändert. Beim Drucken wird die Karte so ausgegeben, wie sie gerade angezeigt wird. Ausgeblendete Zweige fehlen dann auch in der gedruckten Legende. Beim Öffnen der Seite sind immer alle Familienzweige sichtbar.
-
-#### Nur Geburtsorte
-
-Mit dem Schalter "Nur Geburtsorte" zeigt die Karte statt aller Ereignisse nur die Geburtsorte, also die Herkunft der Vorfahren. Kreisgrößen, Schattierung und Popups gelten dann allein für die Geburten, sodass die Größe eines Kreises für die Zahl der dort geborenen Personen eines Familienzweigs steht. Die Kreise haben dort einen eigenen, größeren Maßstab, damit sie trotz der wenigeren Ereignisse nicht klein ausfallen. Ihre Größen lassen sich deshalb nur innerhalb einer Ansicht vergleichen. Fehlen bei der Geburt Ort oder Jahr, zählt stattdessen die Taufe mit ihrem eigenen Ort und Jahr. Der Schalter steht rechts in der Legende über der Karte und im Menü hinter dem Ebenen-Symbol, also auch im Vollbildmodus. Beim Umschalten bleiben die ausgeblendeten Familienzweige und der Kartenausschnitt erhalten. Der Schalter gilt zugleich für die Kacheln unter der Karte.
-
-Beim Öffnen der Seite ist der Schalter ausgeschaltet. Er erscheint nur, wenn mindestens ein Geburtsort mit Koordinaten vorhanden ist. Beim Drucken ist er nur zu sehen, wenn er eingeschaltet ist.
-
-### Häufigste Orte und Familiennamen der Ahnenlinien
-
-Direkt unter der Karte fasst ein Dashboard zusammen, wo die eigenen Forschungsdaten schwerpunktmäßig liegen und welche Familiennamen am häufigsten vorkommen. Für jeden der vier Familienzweige nach Mary Hill gibt es eine Kachel, darüber eine schmale Gesamtleiste über alle Zweige hinweg.
-
-![Kacheln der häufigsten Orte und Familiennamen](img/research_focus_cards.png)
-
-Jede Kachel zeigt in der Kopfzeile einen farbigen Punkt des Familienzweigs sowie den Familiennamen des jeweiligen Großelternteils. Darunter stehen drei Kennzahlen und zwei Ranglisten:
-
-- **Kennzahlen:** Anzahl der verschiedenen Orte, Familiennamen und Personen des Familienzweigs.
-- **Top-Orte (Ereignisse):** die häufigsten Orte, gezählt nach Ereignissen (wie bei der Karte), so dass eine Person an einem Ort mehrfach vorkommen kann.
-- **Top-Familiennamen (Personen):** die häufigsten Familiennamen, gezählt nach Personen - jede Person genau einmal.
-
-Beide Ranglisten zeigen bis zu fünf Einträge.
-
-Anders als bei der Karte fließen hier auch Orte **ohne** Koordinaten in die Zählung ein - es zählt allein der Ortsname. Personen werden über [Ahnenschwund](https://de.wikipedia.org/wiki/Ahnenschwund) hinweg nur einmal gezählt. Übliche Platzhalter für unbekannte Familiennamen werden ausgelassen.
-
-Rechts neben der Überschrift gibt es einen Kopieren-Knopf. Er kopiert den gesamten Abschnitt (die Gesamtleiste und alle vier Kacheln) als reinen Text in die Zwischenablage. So lassen sich die eigenen Forschungsschwerpunkte etwa in einem Forum, einer Mail oder einem Chat teilen, ohne einen Screenshot verschicken zu müssen.
-
-Auch hier gibt es einen Schalter "Nur Geburtsorte", rechts in der Gesamtleiste. Er ist mit dem der Karte gekoppelt, beide zeigen also immer dieselbe Auswahl. Eingeschaltet zählen die Ortszahlen und die Top-Orte nur die Geburten, die Familiennamen und Personen bleiben gleich. Der Kopieren-Knopf kopiert dann diese Ansicht und kennzeichnet die Orts-Ranglisten mit "Nur Geburtsorte". Der Schalter erscheint, sobald mindestens ein Geburtsort vorhanden ist, auch ohne Koordinaten.
-
-### Kekule-Liste
-
-In der eigentlichen Ahnenliste werden pro Generation alle vorhandenen Personen in einer kompakten Form ausgegeben. Auch hier findet die farbliche Kodierung nach Mary Hill Anwendung.
-
-Fehlt bei einer Person das Geburtsdatum, steht stattdessen das Taufdatum mit einer doppelten Tilde (≈) da, auch bei der Auswahl der Startperson. Zeitleiste und Statistik rechnen dann mit dem Taufjahr. Ebenso steht ohne Sterbedatum das Datum der Bestattung mit einem Sarg (⚰) da, und Zeitleiste und Statistik rechnen mit dem Jahr der Bestattung.
-
-Mit dem Schalter "Details anzeigen" rechts neben der Überschrift stehen unter jeder Person ihre Ereignisse mit Datum und Ort, dazu Berufe und Religionszugehörigkeit. Zeichen und Reihenfolge entsprechen den [Popups der Karte](#cluster). Als Ort erscheint der Kurzname, wenn die Datei einen hat, etwa aus der Ortsverwaltung von Ahnenblatt, sonst der Teil vor dem ersten Komma.
-
-Pro Generation wird der Zeitraum der vorkommenden Geburten und Todesfälle ausgegeben, außerdem wird jeweils der Durchschnitt und Median der Lebensspanne der Generation berechnet.
-
-![Ahnenliste](img/kekule.png)
-
-### Drucken
-
-Rechts neben jeder Abschnittsüberschrift gibt es einen Drucken-Knopf. Er druckt nur diesen einen Abschnitt, zum Beispiel die Karte oder eine einzelne Generation. Über die Überschrift "Ahnenliste nach Generationen" lassen sich alle Generationen zusammen drucken.
-
-Druckt man die Zeitleiste oder die Karte einzeln, kommen sie im Querformat aufs Papier. Die Karte zeigt dabei den Ausschnitt, der gerade auf dem Bildschirm zu sehen ist.
-
-Der Drucken-Knopf an der obersten Überschrift druckt das gesamte Dokument.
-
-## Abhängigkeiten
-
-- **KekuleHtml** nutzt [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom) zum Parsen der GEDCOM-Datei.
-- [Leaflet](https://leafletjs.com/) wird mit [OpenStreetMap.de](https://www.openstreetmap.de/)-Daten zur Kartendarstellung verwendet.
-- [Leaflet Control FullScreen](https://github.com/brunob/leaflet.fullscreen) ergänzt einen Vollbildknopf für die Karte.
-- Die [Kennedy Family](https://github.com/D-Jeffrey/gedcom-samples/tree/main#kennedy)-Beispiel-GEDCOM-Datei von [gedcom-samples](https://github.com/D-Jeffrey/gedcom-samples) wurde zum Erstellen der Dokumentation genutzt.
-
-Herzlichen Dank an alle!
-
-### Lizenz
-
-Wie [GeneGenie.Gedcom](https://github.com/TheGeneGenieProject/GeneGenie.Gedcom) steht **KekuleHtml** unter der [AGPL 3.0](licence.txt).
+Herzlichen Dank an alle, deren [Bibliotheken und Daten](docs/THIRD-PARTY-NOTICES.md) KekuleHtml nutzt!

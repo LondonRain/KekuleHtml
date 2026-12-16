@@ -27,7 +27,7 @@ artifacts/
 publish/
 *.pubxml
 # ...but the release profile is part of the repo.
-!KekuleHtmlUi/Properties/PublishProfiles/*.pubxml
+!src/KekuleHtmlUi/Properties/PublishProfiles/*.pubxml
 
 ### Windows
 # Windows thumbnail cache files
@@ -80,7 +80,7 @@ x86/
 *.bak
 *.html
 # except the HTML fragments the report is put together from
-!KekuleHtml/Assets/**/*.html
+!src/KekuleHtml/Assets/**/*.html
 
 # Claude
 .claude

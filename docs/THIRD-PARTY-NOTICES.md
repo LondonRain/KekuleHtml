@@ -28,6 +28,19 @@ https://github.com/brunob/leaflet.fullscreen
 License:
 MIT
 
+OpenStreetMap
+-------------
+Map data © OpenStreetMap contributors
+
+Website:
+https://www.openstreetmap.org/copyright
+
+License:
+ODbL 1.0
+
+Usage:
+The report loads map tiles from https://www.openstreetmap.de/ when it is opened, not part of the released application.
+
 MSTest
 ------
 Copyright (©) Microsoft Corporation. All rights reserved.
@@ -40,3 +53,14 @@ MIT
 
 Usage:
 Unit tests only, not part of the released application.
+
+gedcom-samples (Kennedy Family)
+-------------------------------
+Repository:
+https://github.com/D-Jeffrey/gedcom-samples
+
+License:
+CC0 1.0
+
+Usage:
+Sample data for the documentation screenshots, not part of the released application.
