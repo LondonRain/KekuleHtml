@@ -259,6 +259,33 @@ namespace KekuleHtml {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Adoption.
+        /// </summary>
+        internal static string HtmlEventAdoption {
+            get {
+                return ResourceManager.GetString("HtmlEventAdoption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adult christening.
+        /// </summary>
+        internal static string HtmlEventAdultChristening {
+            get {
+                return ResourceManager.GetString("HtmlEventAdultChristening", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Annulment.
+        /// </summary>
+        internal static string HtmlEventAnnulment {
+            get {
+                return ResourceManager.GetString("HtmlEventAnnulment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Bar mitzvah.
         /// </summary>
         internal static string HtmlEventBarMitzvah {
@@ -273,6 +300,15 @@ namespace KekuleHtml {
         internal static string HtmlEventBatMitzvah {
             get {
                 return ResourceManager.GetString("HtmlEventBatMitzvah", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Blessing.
+        /// </summary>
+        internal static string HtmlEventBlessing {
+            get {
+                return ResourceManager.GetString("HtmlEventBlessing", resourceCulture);
             }
         }
         
@@ -304,11 +340,38 @@ namespace KekuleHtml {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Divorce filed.
+        /// </summary>
+        internal static string HtmlEventDivorceFiled {
+            get {
+                return ResourceManager.GetString("HtmlEventDivorceFiled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Education.
+        /// </summary>
+        internal static string HtmlEventEducation {
+            get {
+                return ResourceManager.GetString("HtmlEventEducation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Emigration.
         /// </summary>
         internal static string HtmlEventEmigration {
             get {
                 return ResourceManager.GetString("HtmlEventEmigration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Engagement.
+        /// </summary>
+        internal static string HtmlEventEngagement {
+            get {
+                return ResourceManager.GetString("HtmlEventEngagement", resourceCulture);
             }
         }
         
@@ -322,6 +385,15 @@ namespace KekuleHtml {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Graduation.
+        /// </summary>
+        internal static string HtmlEventGraduation {
+            get {
+                return ResourceManager.GetString("HtmlEventGraduation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Immigration.
         /// </summary>
         internal static string HtmlEventImmigration {
@@ -331,11 +403,74 @@ namespace KekuleHtml {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Marriage banns.
+        /// </summary>
+        internal static string HtmlEventMarriageBanns {
+            get {
+                return ResourceManager.GetString("HtmlEventMarriageBanns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Marriage contract.
+        /// </summary>
+        internal static string HtmlEventMarriageContract {
+            get {
+                return ResourceManager.GetString("HtmlEventMarriageContract", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Marriage licence.
+        /// </summary>
+        internal static string HtmlEventMarriageLicence {
+            get {
+                return ResourceManager.GetString("HtmlEventMarriageLicence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Marriage settlement.
+        /// </summary>
+        internal static string HtmlEventMarriageSettlement {
+            get {
+                return ResourceManager.GetString("HtmlEventMarriageSettlement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Naturalisation.
+        /// </summary>
+        internal static string HtmlEventNaturalisation {
+            get {
+                return ResourceManager.GetString("HtmlEventNaturalisation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ordination.
+        /// </summary>
+        internal static string HtmlEventOrdination {
+            get {
+                return ResourceManager.GetString("HtmlEventOrdination", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to in {0}.
         /// </summary>
         internal static string HtmlEventPlace {
             get {
                 return ResourceManager.GetString("HtmlEventPlace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Probate.
+        /// </summary>
+        internal static string HtmlEventProbate {
+            get {
+                return ResourceManager.GetString("HtmlEventProbate", resourceCulture);
             }
         }
         
@@ -358,11 +493,29 @@ namespace KekuleHtml {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Retirement.
+        /// </summary>
+        internal static string HtmlEventRetirement {
+            get {
+                return ResourceManager.GetString("HtmlEventRetirement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Places.
         /// </summary>
         internal static string HtmlFocusPlaces {
             get {
                 return ResourceManager.GetString("HtmlFocusPlaces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Will.
+        /// </summary>
+        internal static string HtmlEventWill {
+            get {
+                return ResourceManager.GetString("HtmlEventWill", resourceCulture);
             }
         }
         

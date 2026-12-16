@@ -60,14 +60,92 @@ public enum PointOrigin
     BatMitzvah,
 
     /// <summary>
+    /// The christening of the person as an adult.
+    /// </summary>
+    /// <remarks>
+    /// It says nothing about the birth, so it never stands in for it.
+    /// </remarks>
+    AdultChristening,
+
+    /// <summary>
+    /// A blessing of the person.
+    /// </summary>
+    /// <remarks>
+    /// A religious wish for God's favour, which is no baptism.
+    /// </remarks>
+    Blessing,
+
+    /// <summary>
+    /// The ordination of the person.
+    /// </summary>
+    /// <remarks>
+    /// Being admitted to a religious office, for example as a priest or a pastor.
+    /// </remarks>
+    Ordination,
+
+    /// <summary>
+    /// An engagement of the person.
+    /// </summary>
+    Engagement,
+
+    /// <summary>
+    /// The banns of a marriage of the person.
+    /// </summary>
+    /// <remarks>
+    /// The public announcement before the wedding, so that objections can be raised.
+    /// </remarks>
+    MarriageBanns,
+
+    /// <summary>
+    /// The licence to marry which the person was given.
+    /// </summary>
+    MarriageLicence,
+
+    /// <summary>
+    /// A marriage contract of the person.
+    /// </summary>
+    MarriageContract,
+
+    /// <summary>
     /// A marriage of the person, taken from the family in which the person is a spouse.
     /// </summary>
     Marriage,
 
     /// <summary>
+    /// A marriage settlement of the person.
+    /// </summary>
+    /// <remarks>
+    /// An agreement on property made for a marriage.
+    /// </remarks>
+    MarriageSettlement,
+
+    /// <summary>
+    /// The filing for a divorce of the person.
+    /// </summary>
+    DivorceFiled,
+
+    /// <summary>
     /// A divorce of the person, taken from the family in which the person is a spouse.
     /// </summary>
     Divorce,
+
+    /// <summary>
+    /// The annulment of a marriage of the person.
+    /// </summary>
+    /// <remarks>
+    /// The marriage is declared to have never been valid.
+    /// </remarks>
+    Annulment,
+
+    /// <summary>
+    /// An education of the person.
+    /// </summary>
+    Education,
+
+    /// <summary>
+    /// A graduation of the person.
+    /// </summary>
+    Graduation,
 
     /// <summary>
     /// A residence or census of the person, either of the person alone or of a family in which the person is a spouse.
@@ -85,14 +163,47 @@ public enum PointOrigin
     Immigration,
 
     /// <summary>
+    /// The naturalisation of the person.
+    /// </summary>
+    Naturalisation,
+
+    /// <summary>
     /// An occupation of the person.
     /// </summary>
     Occupation,
 
     /// <summary>
+    /// The retirement of the person.
+    /// </summary>
+    Retirement,
+
+    /// <summary>
     /// The religion of the person.
     /// </summary>
     Religion,
+
+    /// <summary>
+    /// The adoption of the person.
+    /// </summary>
+    Adoption,
+
+    /// <summary>
+    /// An event the file describes itself (EVEN), of the person or of a family in which the person is a spouse.
+    /// </summary>
+    FreeEvent,
+
+    /// <summary>
+    /// A will of the person.
+    /// </summary>
+    Will,
+
+    /// <summary>
+    /// The probate of the estate of the person.
+    /// </summary>
+    /// <remarks>
+    /// A court proves the will and settles what the person left behind.
+    /// </remarks>
+    Probate,
 
     /// <summary>
     /// The death of the person.
@@ -102,5 +213,10 @@ public enum PointOrigin
     /// <summary>
     /// The burial of the person.
     /// </summary>
-    Burial
+    Burial,
+
+    /// <summary>
+    /// The cremation of the person.
+    /// </summary>
+    Cremation
 }

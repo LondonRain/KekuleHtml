@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
 using GeneGenie.Gedcom;
+using GeneGenie.Gedcom.Enums;
 using System.Diagnostics;
 using System.Globalization;
 
@@ -103,10 +104,34 @@ public class MigrationCollector(GedcomAdapter adapter)
 
             // an event of a family will be added for both partners with a different colour
             if (family != null)
-                events.AddRange(family.Events);
+                events.AddRange(WithoutRepeatedMarriage(family.Events));
         }
 
         return events;
+    }
+
+    /// <summary>
+    /// The <paramref name="familyEvents"/> without a marriage which only repeats the civil one: a file may note it both as MRCI and as a
+    /// MARR.
+    /// </summary>
+    private static IEnumerable<GedcomEvent> WithoutRepeatedMarriage(IEnumerable<GedcomFamilyEvent> familyEvents)
+    {
+        var civilMarriages = familyEvents.Where(e => e.EventType == GedcomEventType.MRCI).ToList();
+
+        return familyEvents.Where(evt => !civilMarriages.Any(civilMarriage => Repeats(evt, civilMarriage)));
+    }
+
+    /// <summary>
+    /// Whether <paramref name="evt"/> is the <paramref name="civilMarriage"/> noted a second time.
+    /// </summary>
+    private static bool Repeats(GedcomEvent evt, GedcomEvent civilMarriage)
+    {
+        // only a MARR can repeat it, and only one which does not say that it is of another kind, like a religious one
+        if (evt.EventType != GedcomEventType.MARR || !EventVocabulary.MayBeCivilMarriage(evt))
+            return false;
+
+        // the same day at the same place
+        return evt.Date?.DateString == civilMarriage.Date?.DateString && evt.Place?.Name == civilMarriage.Place?.Name;
     }
 
     /// <summary>

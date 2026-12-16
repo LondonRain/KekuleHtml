@@ -243,12 +243,24 @@
     <value>Where there is no birthplace, the place of baptism counts.</value>
     <comment>Tooltip of that switch.</comment>
   </data>
+  <data name="HtmlEventAdoption" xml:space="preserve">
+    <value>Adoption</value>
+  </data>
+  <data name="HtmlEventAdultChristening" xml:space="preserve">
+    <value>Adult christening</value>
+  </data>
+  <data name="HtmlEventAnnulment" xml:space="preserve">
+    <value>Annulment</value>
+  </data>
   <data name="HtmlEventBarMitzvah" xml:space="preserve">
     <value>Bar mitzvah</value>
     <comment>Told about an event in a map popup and in the ancestor list, like the other HtmlEvent entries.</comment>
   </data>
   <data name="HtmlEventBatMitzvah" xml:space="preserve">
     <value>Bat mitzvah</value>
+  </data>
+  <data name="HtmlEventBlessing" xml:space="preserve">
+    <value>Blessing</value>
   </data>
   <data name="HtmlEventCatholicConfirmation" xml:space="preserve">
     <value>Catholic confirmation</value>
@@ -259,21 +271,60 @@
   <data name="HtmlEventConfirmation" xml:space="preserve">
     <value>Confirmation</value>
   </data>
+  <data name="HtmlEventDivorceFiled" xml:space="preserve">
+    <value>Divorce filed</value>
+  </data>
+  <data name="HtmlEventEducation" xml:space="preserve">
+    <value>Education</value>
+  </data>
   <data name="HtmlEventEmigration" xml:space="preserve">
     <value>Emigration</value>
+  </data>
+  <data name="HtmlEventEngagement" xml:space="preserve">
+    <value>Engagement</value>
   </data>
   <data name="HtmlEventFirstCommunion" xml:space="preserve">
     <value>First communion</value>
   </data>
+  <data name="HtmlEventGraduation" xml:space="preserve">
+    <value>Graduation</value>
+  </data>
   <data name="HtmlEventImmigration" xml:space="preserve">
     <value>Immigration</value>
+  </data>
+  <data name="HtmlEventMarriageBanns" xml:space="preserve">
+    <value>Marriage banns</value>
+  </data>
+  <data name="HtmlEventMarriageContract" xml:space="preserve">
+    <value>Marriage contract</value>
+  </data>
+  <data name="HtmlEventMarriageLicence" xml:space="preserve">
+    <value>Marriage licence</value>
+  </data>
+  <data name="HtmlEventMarriageSettlement" xml:space="preserve">
+    <value>Marriage settlement</value>
+  </data>
+  <data name="HtmlEventNaturalisation" xml:space="preserve">
+    <value>Naturalisation</value>
+  </data>
+  <data name="HtmlEventOrdination" xml:space="preserve">
+    <value>Ordination</value>
   </data>
   <data name="HtmlEventPlace" xml:space="preserve">
     <value>in {0}</value>
     <comment>{0} = name of the place of an event in the details of the ancestor list.</comment>
   </data>
+  <data name="HtmlEventProbate" xml:space="preserve">
+    <value>Probate</value>
+  </data>
   <data name="HtmlEventReligiousMarriage" xml:space="preserve">
     <value>religious</value>
+  </data>
+  <data name="HtmlEventRetirement" xml:space="preserve">
+    <value>Retirement</value>
+  </data>
+  <data name="HtmlEventWill" xml:space="preserve">
+    <value>Will</value>
   </data>
   <data name="HtmlSectionPrint" xml:space="preserve">
     <value>Print</value>

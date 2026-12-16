@@ -104,6 +104,11 @@ public static class KekuleConsts
         public const string Religious = "✦";
 
         /// <summary>
+        /// The genealogical symbol of an engagement, a small circle (U+26AC).
+        /// </summary>
+        public const string Engagement = "⚬";
+
+        /// <summary>
         /// The genealogical symbol of a marriage, two interlocked rings (U+26AD).
         /// </summary>
         public const string Marriage = "⚭";
@@ -119,6 +124,21 @@ public static class KekuleConsts
         public const string Residence = "⌂";
 
         /// <summary>
+        /// The symbol of an education or graduation, a graduation cap (U+1F393). The variation selector (U+FE0E) asks for text instead of a colourful emoji.
+        /// </summary>
+        public const string Education = "\U0001F393\uFE0E";
+
+        /// <summary>
+        /// The symbol of an act of law like a naturalisation or a marriage licence, the section sign (U+00A7). No genealogical standard.
+        /// </summary>
+        public const string Legal = "§";
+
+        /// <summary>
+        /// The symbol of an event the file describes itself, a bullet (U+2022).
+        /// </summary>
+        public const string FreeEvent = "•";
+
+        /// <summary>
         /// The symbol of an emigration, an arrow away (U+2192).
         /// </summary>
         public const string Emigration = "→";
@@ -129,7 +149,7 @@ public static class KekuleConsts
         public const string Immigration = "←";
 
         /// <summary>
-        /// The symbol of an occupation, hammer and pick (U+2692). The variation selector (U+FE0E) asks for text instead of a colourful emoji.
+        /// The symbol of an occupation and of a retirement, hammer and pick (U+2692). The variation selector (U+FE0E) asks for text instead of a colourful emoji.
         /// </summary>
         public const string Occupation = "\u2692\uFE0E";
 
@@ -142,6 +162,11 @@ public static class KekuleConsts
         /// The genealogical symbol of a burial, a coffin (U+26B0). The variation selector (U+FE0E) asks for text instead of a colourful emoji.
         /// </summary>
         public const string Burial = "\u26B0\uFE0E";
+
+        /// <summary>
+        /// The genealogical symbol of a cremation, a funeral urn (U+26B1). The variation selector (U+FE0E) asks for text instead of a colourful emoji.
+        /// </summary>
+        public const string Cremation = "\u26B1\uFE0E";
     }
 
     #endregion

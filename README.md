@@ -112,16 +112,21 @@ Die Karte zeigt die folgenden Ereignisse einer Person und ihrer Familie, sofern 
 |:---:|---|
 | \* | Geburt |
 | ≈ | Taufe |
-| ✦ | Konfirmation, Firmung, Erstkommunion, Bar oder Bat Mizwa |
+| ✦ | Konfirmation, Firmung, Erstkommunion, Bar oder Bat Mizwa, Erwachsenentaufe, Segnung, Ordination |
+| ⚬ | Verlobung |
 | ⚭ | Heirat, standesamtlich oder kirchlich |
 | ⚮ | Scheidung |
+| § | Aufgebot, Heiratserlaubnis, Ehevertrag, Ehevergleich, Scheidungsantrag, Annullierung, Einbürgerung, Adoption, Testament, Nachlass |
+| 🎓︎ | Ausbildung oder Abschluss |
 | ⌂ | Wohnort oder Volkszählung |
 | → | Auswanderung |
 | ← | Einwanderung |
-| ⚒︎ | Beruf |
+| ⚒︎ | Beruf oder Ruhestand |
 | ✦ | Religionszugehörigkeit |
+| • | Selbst angelegte Ereignisse |
 | † | Tod |
 | ⚰︎ | Bestattung |
+| ⚱︎ | Einäscherung |
 
 ### Häufigste Orte und Familiennamen der Ahnenlinien
 

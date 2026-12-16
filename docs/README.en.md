@@ -112,16 +112,21 @@ The map shows the following events of a person and their family, provided the pl
 |:---:|---|
 | \* | Birth |
 | ≈ | Baptism |
-| ✦ | Confirmation, Catholic confirmation, first communion, bar or bat mitzvah |
+| ✦ | Confirmation, Catholic confirmation, first communion, bar or bat mitzvah, adult christening, blessing, ordination |
+| ⚬ | Engagement |
 | ⚭ | Marriage, civil or religious |
 | ⚮ | Divorce |
+| § | Marriage banns, marriage licence, marriage contract, marriage settlement, filing for divorce, annulment, naturalisation, adoption, will, probate |
+| 🎓︎ | Education or graduation |
 | ⌂ | Residence or census |
 | → | Emigration |
 | ← | Immigration |
-| ⚒︎ | Occupation |
+| ⚒︎ | Occupation or retirement |
 | ✦ | Religion |
+| • | Custom events |
 | † | Death |
 | ⚰︎ | Burial |
+| ⚱︎ | Cremation |
 
 ### Most Common Places and Family Names of the Ancestral Lines
 

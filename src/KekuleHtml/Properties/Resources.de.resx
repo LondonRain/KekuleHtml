@@ -216,11 +216,23 @@
   <data name="HtmlBirthplacesOnlyHint" xml:space="preserve">
     <value>Ohne Geburtsort zählt der Taufort.</value>
   </data>
+  <data name="HtmlEventAdoption" xml:space="preserve">
+    <value>Adoption</value>
+  </data>
+  <data name="HtmlEventAdultChristening" xml:space="preserve">
+    <value>Erwachsenentaufe</value>
+  </data>
+  <data name="HtmlEventAnnulment" xml:space="preserve">
+    <value>Annullierung</value>
+  </data>
   <data name="HtmlEventBarMitzvah" xml:space="preserve">
     <value>Bar Mizwa</value>
   </data>
   <data name="HtmlEventBatMitzvah" xml:space="preserve">
     <value>Bat Mizwa</value>
+  </data>
+  <data name="HtmlEventBlessing" xml:space="preserve">
+    <value>Segnung</value>
   </data>
   <data name="HtmlEventCatholicConfirmation" xml:space="preserve">
     <value>Firmung</value>
@@ -231,20 +243,59 @@
   <data name="HtmlEventConfirmation" xml:space="preserve">
     <value>Konfirmation</value>
   </data>
+  <data name="HtmlEventDivorceFiled" xml:space="preserve">
+    <value>Scheidungsantrag</value>
+  </data>
+  <data name="HtmlEventEducation" xml:space="preserve">
+    <value>Ausbildung</value>
+  </data>
   <data name="HtmlEventEmigration" xml:space="preserve">
     <value>Auswanderung</value>
+  </data>
+  <data name="HtmlEventEngagement" xml:space="preserve">
+    <value>Verlobung</value>
   </data>
   <data name="HtmlEventFirstCommunion" xml:space="preserve">
     <value>Erstkommunion</value>
   </data>
+  <data name="HtmlEventGraduation" xml:space="preserve">
+    <value>Abschluss</value>
+  </data>
   <data name="HtmlEventImmigration" xml:space="preserve">
     <value>Einwanderung</value>
+  </data>
+  <data name="HtmlEventMarriageBanns" xml:space="preserve">
+    <value>Aufgebot</value>
+  </data>
+  <data name="HtmlEventMarriageContract" xml:space="preserve">
+    <value>Ehevertrag</value>
+  </data>
+  <data name="HtmlEventMarriageLicence" xml:space="preserve">
+    <value>Heiratserlaubnis</value>
+  </data>
+  <data name="HtmlEventMarriageSettlement" xml:space="preserve">
+    <value>Ehevergleich</value>
+  </data>
+  <data name="HtmlEventNaturalisation" xml:space="preserve">
+    <value>Einbürgerung</value>
+  </data>
+  <data name="HtmlEventOrdination" xml:space="preserve">
+    <value>Ordination</value>
   </data>
   <data name="HtmlEventPlace" xml:space="preserve">
     <value>in {0}</value>
   </data>
+  <data name="HtmlEventProbate" xml:space="preserve">
+    <value>Nachlass</value>
+  </data>
   <data name="HtmlEventReligiousMarriage" xml:space="preserve">
     <value>kirchlich</value>
+  </data>
+  <data name="HtmlEventRetirement" xml:space="preserve">
+    <value>Ruhestand</value>
+  </data>
+  <data name="HtmlEventWill" xml:space="preserve">
+    <value>Testament</value>
   </data>
   <data name="HtmlSectionPrint" xml:space="preserve">
     <value>Drucken</value>

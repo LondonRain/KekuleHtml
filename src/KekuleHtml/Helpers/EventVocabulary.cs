@@ -97,17 +97,90 @@ internal sealed class EventVocabulary
         Describe = _ => Resources.HtmlEventBatMitzvah
     };
 
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.AdultChristening"/>
+    public static readonly EventVocabulary AdultChristening = new(PointOrigin.AdultChristening, KekuleConsts.Symbols.Religious, GedcomEventType.CHRA)
+    {
+        Describe = _ => Resources.HtmlEventAdultChristening
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Blessing"/>
+    public static readonly EventVocabulary Blessing = new(PointOrigin.Blessing, KekuleConsts.Symbols.Religious, GedcomEventType.BLES)
+    {
+        Describe = _ => Resources.HtmlEventBlessing
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Ordination"/>
+    public static readonly EventVocabulary Ordination = new(PointOrigin.Ordination, KekuleConsts.Symbols.Religious, GedcomEventType.ORDN)
+    {
+        Describe = _ => Resources.HtmlEventOrdination
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Engagement"/>
+    public static readonly EventVocabulary Engagement = new(PointOrigin.Engagement, KekuleConsts.Symbols.Engagement, GedcomEventType.ENGA)
+    {
+        Describe = _ => Resources.HtmlEventEngagement
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.MarriageBanns"/>
+    public static readonly EventVocabulary MarriageBanns = new(PointOrigin.MarriageBanns, KekuleConsts.Symbols.Legal, GedcomEventType.MARB)
+    {
+        Describe = _ => Resources.HtmlEventMarriageBanns
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.MarriageLicence"/>
+    public static readonly EventVocabulary MarriageLicence = new(PointOrigin.MarriageLicence, KekuleConsts.Symbols.Legal, GedcomEventType.MARL)
+    {
+        Describe = _ => Resources.HtmlEventMarriageLicence
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.MarriageContract"/>
+    public static readonly EventVocabulary MarriageContract = new(PointOrigin.MarriageContract, KekuleConsts.Symbols.Legal, GedcomEventType.MARC)
+    {
+        Describe = _ => Resources.HtmlEventMarriageContract
+    };
+
     /// <inheritdoc cref="KekuleHtml.PointOrigin.Marriage"/>
     /// <remarks>
-    /// Its kind is told in parentheses, if the file knows it.
+    /// Its kind is told, if the file knows it. MRCI is the civil marriage as MacFamilyTree writes it.
     /// </remarks>
-    public static readonly EventVocabulary Marriage = new(PointOrigin.Marriage, KekuleConsts.Symbols.Marriage, GedcomEventType.MARR)
+    public static readonly EventVocabulary Marriage = new(PointOrigin.Marriage, KekuleConsts.Symbols.Marriage, GedcomEventType.MRCI, GedcomEventType.MARR)
     {
         Describe = DescribeMarriage
     };
 
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.MarriageSettlement"/>
+    public static readonly EventVocabulary MarriageSettlement = new(PointOrigin.MarriageSettlement, KekuleConsts.Symbols.Legal, GedcomEventType.MARS)
+    {
+        Describe = _ => Resources.HtmlEventMarriageSettlement
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.DivorceFiled"/>
+    public static readonly EventVocabulary DivorceFiled = new(PointOrigin.DivorceFiled, KekuleConsts.Symbols.Legal, GedcomEventType.DIVF)
+    {
+        Describe = _ => Resources.HtmlEventDivorceFiled
+    };
+
     /// <inheritdoc cref="KekuleHtml.PointOrigin.Divorce"/>
     public static readonly EventVocabulary Divorce = new(PointOrigin.Divorce, KekuleConsts.Symbols.Divorce, GedcomEventType.DIV);
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Annulment"/>
+    public static readonly EventVocabulary Annulment = new(PointOrigin.Annulment, KekuleConsts.Symbols.Legal, GedcomEventType.ANUL)
+    {
+        Describe = _ => Resources.HtmlEventAnnulment
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Education"/>
+    public static readonly EventVocabulary Education = new(PointOrigin.Education, KekuleConsts.Symbols.Education, GedcomEventType.EDUCFact)
+    {
+        HasPeriod = true,
+        Describe = DescribeEducation
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Graduation"/>
+    public static readonly EventVocabulary Graduation = new(PointOrigin.Graduation, KekuleConsts.Symbols.Education, GedcomEventType.GRAD)
+    {
+        Describe = _ => Resources.HtmlEventGraduation
+    };
 
     /// <inheritdoc cref="KekuleHtml.PointOrigin.Residence"/>
     /// <remarks>
@@ -131,20 +204,59 @@ internal sealed class EventVocabulary
         Describe = _ => Resources.HtmlEventImmigration
     };
 
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Naturalisation"/>
+    public static readonly EventVocabulary Naturalisation = new(PointOrigin.Naturalisation, KekuleConsts.Symbols.Legal, GedcomEventType.NATU)
+    {
+        Describe = _ => Resources.HtmlEventNaturalisation
+    };
+
     /// <inheritdoc cref="KekuleHtml.PointOrigin.Occupation"/>
     public static readonly EventVocabulary Occupation = new(PointOrigin.Occupation, KekuleConsts.Symbols.Occupation, GedcomEventType.OCCUFact)
     {
         HasPeriod = true,
-        IsDetailSubject = true,
         Describe = GetName
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Retirement"/>
+    public static readonly EventVocabulary Retirement = new(PointOrigin.Retirement, KekuleConsts.Symbols.Occupation, GedcomEventType.RETI)
+    {
+        Describe = _ => Resources.HtmlEventRetirement
     };
 
     /// <inheritdoc cref="KekuleHtml.PointOrigin.Religion"/>
     public static readonly EventVocabulary Religion = new(PointOrigin.Religion, KekuleConsts.Symbols.Religious, GedcomEventType.RELIFact)
     {
         HasPeriod = true,
-        IsDetailSubject = true,
         Describe = GetName
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Adoption"/>
+    public static readonly EventVocabulary Adoption = new(PointOrigin.Adoption, KekuleConsts.Symbols.Legal, GedcomEventType.ADOP)
+    {
+        Describe = _ => Resources.HtmlEventAdoption
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.FreeEvent"/>
+    /// <remarks>
+    /// All but the Catholic confirmation of Ahnenblatt, which has its own vocabulary.
+    /// </remarks>
+    public static readonly EventVocabulary FreeEvent = new(PointOrigin.FreeEvent, KekuleConsts.Symbols.FreeEvent, GedcomEventType.GenericEvent)
+    {
+        ExceptTypeText = FIRMUNG_TYPE,
+        HasPeriod = true,
+        Describe = DescribeFreeEvent
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Will"/>
+    public static readonly EventVocabulary Will = new(PointOrigin.Will, KekuleConsts.Symbols.Legal, GedcomEventType.WILL)
+    {
+        Describe = _ => Resources.HtmlEventWill
+    };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Probate"/>
+    public static readonly EventVocabulary Probate = new(PointOrigin.Probate, KekuleConsts.Symbols.Legal, GedcomEventType.PROB)
+    {
+        Describe = _ => Resources.HtmlEventProbate
     };
 
     /// <inheritdoc cref="KekuleHtml.PointOrigin.Death"/>
@@ -152,6 +264,12 @@ internal sealed class EventVocabulary
 
     /// <inheritdoc cref="KekuleHtml.PointOrigin.Burial"/>
     public static readonly EventVocabulary Burial = new(PointOrigin.Burial, KekuleConsts.Symbols.Burial, GedcomEventType.BURI) { IsSingle = true };
+
+    /// <inheritdoc cref="KekuleHtml.PointOrigin.Cremation"/>
+    /// <remarks>
+    /// Unlike the burial it does not stand in for a missing date of death.
+    /// </remarks>
+    public static readonly EventVocabulary Cremation = new(PointOrigin.Cremation, KekuleConsts.Symbols.Cremation, GedcomEventType.CREM);
 
     /// <summary>
     /// All evaluated kinds of events. The events of a person are shown by time, see <see cref="EventHtmlBuilder"/>: this order only
@@ -166,15 +284,34 @@ internal sealed class EventVocabulary
         FirstCommunion,
         BarMitzvah,
         BatMitzvah,
+        AdultChristening,
+        Blessing,
+        Ordination,
+        Engagement,
+        MarriageBanns,
+        MarriageLicence,
+        MarriageContract,
         Marriage,
+        MarriageSettlement,
+        DivorceFiled,
         Divorce,
+        Annulment,
+        Education,
+        Graduation,
         Residence,
         Emigration,
         Immigration,
+        Naturalisation,
         Occupation,
+        Retirement,
         Religion,
+        Adoption,
+        FreeEvent,
+        Will,
+        Probate,
         Death,
-        Burial
+        Burial,
+        Cremation
     ];
 
     #endregion
@@ -202,6 +339,11 @@ internal sealed class EventVocabulary
     public string? TypeText { get; private init; }
 
     /// <summary>
+    /// The TYPE with which an event does not count, because another vocabulary takes it. <see langword="null"/> for none.
+    /// </summary>
+    public string? ExceptTypeText { get; private init; }
+
+    /// <summary>
     /// What is told about an event besides its date and place, <see langword="null"/> or blank for nothing.
     /// </summary>
     public Func<GedcomEvent, string?> Describe { get; private init; } = _ => null;
@@ -220,11 +362,6 @@ internal sealed class EventVocabulary
     /// Whether all these events of a person at a place are shown as one span of years.
     /// </summary>
     public bool MergesYears { get; private init; }
-
-    /// <summary>
-    /// Whether the detail is what an event is about, like the name of an occupation. It then stands without parentheses.
-    /// </summary>
-    public bool IsDetailSubject { get; private init; }
 
     /// <summary>
     /// The text the debugger shows for this vocabulary.
@@ -249,29 +386,72 @@ internal sealed class EventVocabulary
         // the order of the types is their priority, so look for one type after the other
         var matches = Types
             .SelectMany(type => events.Where(e => e.EventType == type))
-            .Where(e => TypeText == null || string.Equals(e.Classification?.Trim(), TypeText, StringComparison.OrdinalIgnoreCase));
+            .Where(e => TypeText == null || HasType(e, TypeText))
+            .Where(e => ExceptTypeText == null || !HasType(e, ExceptTypeText));
 
         return IsSingle ? matches.Take(1) : matches;
     }
+
+    /// <summary>
+    /// Whether the TYPE of <paramref name="marriage"/> allows that it is a civil one: it says so or it says nothing.
+    /// </summary>
+    public static bool MayBeCivilMarriage(GedcomEvent marriage) =>
+        string.IsNullOrWhiteSpace(marriage.Classification) || HasType(marriage, CIVIL_MARRIAGE_TYPE);
 
     #endregion
 
     #region Helpers
 
     /// <summary>
-    /// The name of the attribute, e.g. of an occupation or a religion, as written in its line.
+    /// Whether the TYPE of <paramref name="evt"/> is <paramref name="type"/>, no matter how it is capitalised.
     /// </summary>
-    private static string? GetName(GedcomEvent attribute) => (attribute as GedcomIndividualEvent)?.EventName;
+    private static bool HasType(GedcomEvent evt, string type) => string.Equals(evt.Classification?.Trim(), type, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
-    /// The kind of <paramref name="marriage"/> by its TYPE: civil or religious. <see langword="null"/> for any other.
+    /// The text written in the line of <paramref name="evt"/>, e.g. the name of an occupation or of a religion.
     /// </summary>
-    private static string? DescribeMarriage(GedcomEvent marriage) => marriage.Classification?.Trim().ToUpperInvariant() switch
+    private static string? GetName(GedcomEvent evt) => (evt as GedcomIndividualEvent)?.EventName ?? (evt as GedcomFamilyEvent)?.EventName;
+
+    /// <summary>
+    /// What the file says about the <paramref name="education"/>, like the name of a school, else just that it is one.
+    /// </summary>
+    private static string DescribeEducation(GedcomEvent education)
     {
-        CIVIL_MARRIAGE_TYPE => Resources.HtmlEventCivilMarriage,
-        RELIGIOUS_MARRIAGE_TYPE => Resources.HtmlEventReligiousMarriage,
-        _ => null
-    };
+        var name = GetName(education);
+
+        return string.IsNullOrWhiteSpace(name) ? Resources.HtmlEventEducation : name;
+    }
+
+    /// <summary>
+    /// The text and the TYPE the file gives <paramref name="freeEvent"/>: both as "text (type)", else the one there is.
+    /// The parentheses keep the two apart, both being free text.
+    /// </summary>
+    private static string? DescribeFreeEvent(GedcomEvent freeEvent)
+    {
+        var text = GetName(freeEvent)?.Trim();
+        var type = freeEvent.Classification?.Trim();
+
+        if (string.IsNullOrEmpty(text))
+            return type;
+
+        return string.IsNullOrEmpty(type) ? text : $"{text} ({type})";
+    }
+
+    /// <summary>
+    /// The kind of <paramref name="marriage"/> by its tag or TYPE: civil or religious. <see langword="null"/> for any other.
+    /// </summary>
+    private static string? DescribeMarriage(GedcomEvent marriage)
+    {
+        if (marriage.EventType == GedcomEventType.MRCI)
+            return Resources.HtmlEventCivilMarriage;
+
+        return marriage.Classification?.Trim().ToUpperInvariant() switch
+        {
+            CIVIL_MARRIAGE_TYPE => Resources.HtmlEventCivilMarriage,
+            RELIGIOUS_MARRIAGE_TYPE => Resources.HtmlEventReligiousMarriage,
+            _ => null
+        };
+    }
 
     #endregion
 }

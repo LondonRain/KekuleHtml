@@ -5,7 +5,7 @@ using GeneGenie.Gedcom;
 namespace KekuleHtml;
 
 /// <summary>
-/// Turns the <see cref="PersonEvent"/>s of a person into the html of their entries, like "⚭ 1915 (civil)", for the popups of the map
+/// Turns the <see cref="PersonEvent"/>s of a person into the html of their entries, like "⚭ 1915 civil", for the popups of the map
 /// and the details of the ancestor list. Both come from here, so they agree on the order, on what is merged and on how an entry reads.
 /// </summary>
 internal static class EventHtmlBuilder
@@ -45,8 +45,8 @@ internal static class EventHtmlBuilder
     #region Helpers
 
     /// <summary>
-    /// Makes the entries of the <paramref name="events"/> of one person and puts them in order: birth and baptism first, death and
-    /// burial last. In between the entries without a date come first, then the others by their date. Entries which tell nothing are left out.
+    /// Makes the entries of the <paramref name="events"/> of one person and puts them in order: birth and baptism first, death,
+    /// burial and what follows it last. In between the entries without a date come first, then the others by their date. Entries which tell nothing are left out.
     /// </summary>
     private static IEnumerable<string> Build(
         IEnumerable<PersonEvent> events,
@@ -106,7 +106,7 @@ internal static class EventHtmlBuilder
     }
 
     /// <summary>
-    /// The html of one entry, like "⚭ 1915 (civil) in Bonn" or "⚒ 1920 Baker", <see langword="null"/> if there is nothing to tell.
+    /// The html of one entry, like "⚭ 1915 civil in Bonn" or "⚒ 1920 Baker", <see langword="null"/> if there is nothing to tell.
     /// What comes from the GEDCOM file is escaped. <paramref name="isDatedAbove"/> says that the reader finds the date above,
     /// so it is left out of <paramref name="dates"/>.
     /// </summary>
@@ -117,9 +117,8 @@ internal static class EventHtmlBuilder
         if (!string.IsNullOrWhiteSpace(dates))
             parts.Add(HtmlHelper.Escape(dates));
 
-        // a detail is an addition in parentheses behind a date, unless it is what the entry is about, like the name of an occupation
         if (detail != null)
-            parts.Add(kind.IsDetailSubject || parts.Count == 0 ? HtmlHelper.Escape(detail) : $"({HtmlHelper.Escape(detail)})");
+            parts.Add(HtmlHelper.Escape(detail));
 
         // "in" needs something in front of it: the date or the detail here, or the date above
         if (place != null)
@@ -158,14 +157,15 @@ internal static class EventHtmlBuilder
 
     /// <summary>
     /// Where the events of the <paramref name="origin"/> stand, no matter what their date is: a life starts with birth and baptism
-    /// and ends with death and burial.
+    /// and ends with death, burial or cremation and the probate of the estate.
     /// </summary>
     private static int GetRank(PointOrigin origin) => origin switch
     {
         PointOrigin.Birth => 0,
         PointOrigin.Baptism => 1,
         PointOrigin.Death => 3,
-        PointOrigin.Burial => 4,
+        PointOrigin.Burial or PointOrigin.Cremation => 4,
+        PointOrigin.Probate => 5,
         _ => 2
     };
 
