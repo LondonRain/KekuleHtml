@@ -568,18 +568,23 @@ public static class HtmlWriter
         // without a single place of birth there is nothing to switch to
         var hasBirthplaces = birthCards.Any(c => c.PlaceCount > 0);
 
-        // Size the (shared) name column to the longest place/surname label so it fits without truncation on wide cards
+        // Size the (shared) name column to the widest place/surname label so it fits without truncation on wide cards
         // On narrow ones the bar's minmax minimum wins and the name truncates.
+        // the width is estimated per character, in em of the bar font. digits, spaces and the like count as lowercase letters.
+        const double uppercaseWidth = 0.7;
+        const double lowercaseWidth = 0.52;
+        const double padding = 0.5;
+
         // a place may rank among the births only, so both sets of cards count
-        var maxLabelLength = cards
+        var maxLabelWidth = cards
             .Concat(birthCards)
             .SelectMany(c => c.TopPlaces.Concat(c.TopSurnames))
-            .Select(i => i.Label.Length)
+            .Select(i => i.Label.Sum(c => char.IsUpper(c) ? uppercaseWidth : lowercaseWidth))
             .DefaultIfEmpty(0)
             .Max();
 
-        // ~0.45em per character (relative to the bar font) plus a little padding; capped in CSS
-        var nameColEm = (maxLabelLength * 0.45 + 0.4).ToString("F1", CultureInfo.InvariantCulture);
+        // capped in CSS
+        var nameColEm = (maxLabelWidth + padding).ToString("F1", CultureInfo.InvariantCulture);
 
         html.AppendLine($"<section id=\"placesAndNames\" style=\"--name-col: {nameColEm}em\">");
 
