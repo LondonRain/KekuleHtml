@@ -1,5 +1,7 @@
 ﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Tim
+using System.Text;
+
 namespace KekuleHtml;
 
 /// <summary>
@@ -13,6 +15,9 @@ public static class Program
     /// </summary>
     private static void Main(string[] args)
     {
+        // the codepage of a windows console, like 850, has no dagger and would print it as ┼
+        Console.OutputEncoding = Encoding.UTF8;
+
         // check params
         var options = CommandLineParser.Parse(args);
 
