@@ -62,7 +62,7 @@ public sealed class MigrationEventTests
             Count = points.Count,
             MinYear = 0,
             MaxYear = 0,
-            PlaceName = "A"
+            PlaceShortName = "A"
         };
 
         var description = points.Count == 0 ? string.Empty : $"<ul><li>Test, Anna: {expected.Replace("\u00A0", "&nbsp;")}</li></ul>";

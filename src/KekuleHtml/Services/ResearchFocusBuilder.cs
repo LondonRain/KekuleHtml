@@ -62,8 +62,9 @@ public static class ResearchFocusBuilder
 
         if (!isTotalCard)
         {
+            // different places may share a short name, so they are counted by the name as written in the file
             topPlaces = points.GroupBy(p => p.PlaceName)
-                              .Select(g => new CountedItem(g.Key, g.Count())) // events per place
+                              .Select(g => new CountedItem(g.First().PlaceShortName, g.First().PlaceLongName, g.Count())) // events per place
                               .OrderByDescending(i => i.Count)
                               .ThenBy(i => i.Label)
                               .Take(topListLength)
@@ -71,7 +72,7 @@ public static class ResearchFocusBuilder
 
             topSurnames = persons.Where(p => !IsUnknownSurname(p.Surname))
                                  .GroupBy(p => p.Surname)
-                                 .Select(g => new CountedItem(g.Key, g.Count())) // persons per surname
+                                 .Select(g => new CountedItem(g.Key, g.Key, g.Count())) // persons per surname
                                  .OrderByDescending(i => i.Count)
                                  .ThenBy(i => i.Label)
                                  .Take(topListLength)

@@ -12,9 +12,19 @@ namespace KekuleHtml;
 public class MigrationPoint : PersonEvent
 {
     /// <summary>
-    /// The name of the place as written in the GEDCOM file.
+    /// The name of the place as written in the GEDCOM file. Places are told apart by it, shown is the <see cref="PlaceShortName"/>.
     /// </summary>
     public required string PlaceName { get; init; }
+
+    /// <summary>
+    /// The name of the place as the report shows it, see <see cref="GedcomRecordExtensions.GetShortName"/>.
+    /// </summary>
+    public string PlaceShortName => Place.GetShortName() ?? PlaceName;
+
+    /// <summary>
+    /// The whole name of the place without its empty parts, see <see cref="GedcomRecordExtensions.GetLongName"/>.
+    /// </summary>
+    public string PlaceLongName => Place.GetLongName() ?? PlaceName;
 
     /// <summary>
     /// The year of the event, or the first year of a residence or occupation.

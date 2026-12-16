@@ -189,7 +189,7 @@ public static partial class GedcomRecordExtensions
     private const string ABBREVIATION_TAG = "ABBR";
 
     /// <summary>
-    /// The name of <paramref name="place"/> for the ancestor list: the short name of its location record, else what stands before
+    /// The name the report shows for <paramref name="place"/>: the short name of its location record, else what stands before
     /// the first comma, leaving out empty parts. <see langword="null"/> if there is no name.
     /// </summary>
     public static string? GetShortName(this GedcomPlace? place)
@@ -202,9 +202,27 @@ public static partial class GedcomRecordExtensions
         if (!string.IsNullOrEmpty(abbreviation))
             return abbreviation;
 
-        // jurisdictions are separated by commas, unknown ones are left empty, like ", , , Ireland"
-        return place.Name.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+        return GetJurisdictions(place.Name).FirstOrDefault();
     }
+
+    /// <summary>
+    /// The whole name of <paramref name="place"/> without its empty parts, to tell places with the same short name apart.
+    /// <see langword="null"/> if there is no name.
+    /// </summary>
+    public static string? GetLongName(this GedcomPlace? place)
+    {
+        if (place == null || string.IsNullOrWhiteSpace(place.Name))
+            return null;
+
+        var jurisdictions = GetJurisdictions(place.Name);
+
+        return jurisdictions.Length == 0 ? null : string.Join(", ", jurisdictions);
+    }
+
+    /// <summary>
+    /// The parts of <paramref name="placeName"/>. They are separated by commas, unknown ones are left empty, like ", , , Ireland", and left out here.
+    /// </summary>
+    private static string[] GetJurisdictions(string placeName) => placeName.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
 
     #endregion
 

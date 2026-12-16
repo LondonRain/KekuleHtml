@@ -259,10 +259,10 @@ public class MigrationCollector(GedcomAdapter adapter)
                     Count = g.Count(),
                     MinYear = g.Min(x => x.YearFrom),
                     MaxYear = Math.Max(g.Max(x => x.YearFrom), g.Max(x => x.YearTo).GetValueOrDefault()),
-                    PlaceName = first.PlaceName
+                    PlaceShortName = first.PlaceShortName
                 };
             })
-            .OrderBy(c => c.PlaceName)
+            .OrderBy(c => c.PlaceShortName)
             .ThenByDescending(x => x.Count)
             .ToList();
 

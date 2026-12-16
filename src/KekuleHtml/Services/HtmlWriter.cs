@@ -508,7 +508,7 @@ public static class HtmlWriter
             // place and person names come straight from the gedcom file, so they are escaped for that second step here,
             // and in DescriptionHtml. quotes or line breaks in them are left to the json.
             var popup = string.Concat(
-                $"{HtmlHelper.Escape(cluster.PlaceName)}<br/>",
+                $"{HtmlHelper.Escape(cluster.PlaceShortName)}<br/>",
                 $"{string.Format(Resources.HtmlPopupEvents, cluster.Count)}<br/>",
                 $"{string.Format(Resources.HtmlPopupPeriod, cluster.MinYear, cluster.MaxYear)}<br/><br/>",
                 "<details>",
@@ -702,12 +702,13 @@ public static class HtmlWriter
                 // keep a minimum width so a single event/person stays visible
                 var percent = max == 0 ? 0 : Math.Max(4, (int)Math.Round(item.Count / (double)max * 100));
 
-                // truncated in a narrow column; the full name is kept in the tooltip
+                // truncated in a narrow column; the tooltip keeps the full name and tells places with the same short name apart
                 var label = HtmlHelper.Escape(item.Label);
+                var tooltip = HtmlHelper.Escape(item.LongLabel);
 
                 html.AppendLine(
                     "<div class=\"barRow\">" +
-                    $"<span class=\"barLabel\" title=\"{label}\">{label}</span>" +
+                    $"<span class=\"barLabel\" title=\"{tooltip}\">{label}</span>" +
                     $"<span class=\"barTrack\"><span class=\"barFill\" style=\"width:{percent}%;background:{colour}\"></span></span>" +
                     $"<span class=\"barValue\">{item.Count}</span>" +
                     "</div>");

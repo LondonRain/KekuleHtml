@@ -45,9 +45,9 @@ public sealed class MigrationCluster
     public required int MaxYear { get; init; }
 
     /// <summary>
-    /// The name of the place as written in the GEDCOM file, taken from the first event.
+    /// The name of the place as the report shows it, taken from the first event.
     /// </summary>
-    public required string PlaceName { get; init; }
+    public required string PlaceShortName { get; init; }
 
     #endregion
 
@@ -92,7 +92,7 @@ public sealed class MigrationCluster
     /// The text the debugger shows for this cluster.
     /// </summary>
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    public string DebuggerDisplay => $"{PlaceName}, Count: {Count}, {MaryHillColour}, {MinYear}-{MaxYear}";
+    public string DebuggerDisplay => $"{PlaceShortName}, Count: {Count}, {MaryHillColour}, {MinYear}-{MaxYear}";
 
     #endregion
 }

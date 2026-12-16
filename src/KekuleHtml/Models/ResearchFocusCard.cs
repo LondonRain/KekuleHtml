@@ -5,8 +5,9 @@ namespace KekuleHtml;
 
 /// <summary>
 /// A label with its count, used for the ranked "top places" / "top surnames" lists.
+/// The <paramref name="LongLabel"/> tells items with the same label apart.
 /// </summary>
-public sealed record CountedItem(string Label, int Count);
+public sealed record CountedItem(string Label, string LongLabel, int Count);
 
 /// <summary>
 /// One "research focus" card: the key figures of a single Mary-Hill line plus its ranked top lists.
