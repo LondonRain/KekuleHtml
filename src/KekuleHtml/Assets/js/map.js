@@ -45,7 +45,20 @@ function createMigrationMarker(cluster)
             fillOpacity: cluster.opacity,
             weight: 1
         })
-        .bindPopup(content, {minWidth: 240, maxWidth: 800});
+        .bindPopup(content, {minWidth: 240, maxWidth: 800})
+        // beside the circle instead of on top of it, on either side
+        .bindTooltip(cluster.tooltip, {offset: [cluster.radius, 0], opacity: 1});
+
+    // leaflet opens the tooltip on a click as well. the popup starts with the same line, so the tooltip stays away while it is open.
+    marker.on('tooltipopen', function()
+    {
+        if (marker.isPopupOpen())
+            marker.closeTooltip();
+    });
+
+    // leaflet listens for the focus of a circle with a tooltip, which lets the browser focus it on a click. that would draw a
+    // frame around the circle and take the keys from the map, like the arrows or escape to close the popup.
+    marker.on('mousedown', function(e) { e.originalEvent.preventDefault(); });
 
     // the popup gets wider when the details are opened. re-run leaflet's layout so the tip stays on the
     // circle and the grown popup is panned back into view.

@@ -484,6 +484,37 @@ button.legendItem[aria-pressed="false"]
     display: block;
     padding: calc(50% - 0.625rem);
 }
+/* a slim label with the outline of the panels instead of leaflet's bulky box with an arrow. leaflet shows it at once,
+   here it waits a moment, so nothing flickers while the mouse just crosses the circles. */
+.leaflet-tooltip
+{
+    padding: 3px 8px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 15%);
+
+    animation: tooltipFadeIn 0.15s ease 0.4s backwards;
+}
+.leaflet-tooltip::before
+{
+    display: none;
+}
+@keyframes tooltipFadeIn
+{
+    from
+    {
+        opacity: 0;
+    }
+}
+/* tooltip and popup name the branch within their text, so the dot follows the size of the letters */
+.leaflet-tooltip .legendColor,
+.leaflet-popup-content .legendColor
+{
+    width: 0.75em;
+    height: 0.75em;
+    vertical-align: -0.05em;
+}
 /* the popup width follows its content up to maxWidth. beyond that lines wrap,
    so a single overlong name or place must not be able to spill out of the popup sideways. */
 .leaflet-popup-content

@@ -126,7 +126,7 @@ Einzelne **Familienzweige** lassen sich über das Ebenen-Symbol in der Karte ode
 
 Der Schalter **Nur Geburtsorte** beschränkt die Karte und die Orte in den Kacheln auf die Geburten und zeigt so die Herkunft der Vorfahren. Fehlen bei einer Geburt Ort oder Jahr, zählt stattdessen die Taufe. Die Kreise haben dann einen größeren Maßstab, ihre Größen sind deshalb nur innerhalb einer Ansicht vergleichbar.
 
-Ein Klick auf einen Kreis zeigt Ortsname, Anzahl und Zeitraum der [Ereignisse](#ereignisse), unter **Details** auch die Personen mit den Jahren.
+Ein Klick auf einen Kreis zeigt Ortsname, Familienzweig, Anzahl und Zeitraum der [Ereignisse](#ereignisse), unter **Details** auch die Personen mit den Jahren.
 
 <img src="docs/img/migration_map_details.png" width="400" alt="Cluster-Details" />
 

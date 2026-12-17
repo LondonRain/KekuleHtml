@@ -126,7 +126,7 @@ Individual **family branches** can be hidden using the layers icon on the map or
 
 The **Birthplaces only** switch limits the map and the places in the cards to births and thus shows where your ancestors came from. Where a birth lacks a place or a year, the baptism counts instead. The circles are then drawn to a larger scale, so their sizes can only be compared within one view.
 
-Clicking a circle shows the place name, the number of [events](#events) and their period, and under **Details** also the people with the years.
+Clicking a circle shows the place name, the family branch, the number of [events](#events) and their period, and under **Details** also the people with the years.
 
 <img src="img/migration_map_details.png" width="400" alt="Cluster Details" />
 

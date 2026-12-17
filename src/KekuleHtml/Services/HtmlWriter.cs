@@ -417,19 +417,19 @@ public static class HtmlWriter
         <div id="migrationMap"></div>
         """);
 
-        // the layers in the order of the legend, each listed in the layer control with the legend's dot and surname.
+        // the legend's dot and surname name a branch on the map as well: in the layer control and at each circle.
         // leaflet inserts the label as html, hence the surname is escaped for html.
+        var branchLabels = branches.ToDictionary(
+            b => b.Colour,
+            b => $"<span class=\"legendColor {GetColourName(b.Colour)}\"></span> {HtmlHelper.Escape(b.Surname)}");
+
+        // the layers in the order of the legend
         var branchData = branches
             .Where(b => shownColours.Contains(b.Colour))
-            .Select(b =>
+            .Select(b => new
             {
-                var name = GetColourName(b.Colour);
-
-                return new
-                {
-                    colour = name,
-                    label = $"<span class=\"legendColor {name}\"></span> {HtmlHelper.Escape(b.Surname)}"
-                };
+                colour = GetColourName(b.Colour),
+                label = branchLabels[b.Colour]
             })
             .ToList();
 
@@ -440,11 +440,11 @@ public static class HtmlWriter
             toggleTitle = Resources.HtmlMapToggleBranches,
             toggleIcon = AssetHelper.Read("layers-icon.svg"),
             branches = branchData,
-            clusters = BuildClusterData(migrationClusters),
+            clusters = BuildClusterData(migrationClusters, branchLabels),
 
             // the entry of the births only in the layer control. leaflet inserts its label as html like those of the branches.
             birthLabel = $"<span class=\"birthEntry\" title=\"{HtmlHelper.Escape(Resources.HtmlBirthplacesOnlyHint)}\">{HtmlHelper.Escape(Resources.HtmlBirthplacesOnly)}</span>",
-            birthClusters = BuildClusterData(birthClusters, KekuleConsts.Parameters.BirthCircleScale)
+            birthClusters = BuildClusterData(birthClusters, branchLabels, KekuleConsts.Parameters.BirthCircleScale)
         };
 
         html.AppendLine("<script type=\"application/json\" id=\"migrationData\">");
@@ -458,9 +458,10 @@ public static class HtmlWriter
     /// <summary>
     /// Gets what <c>map.js</c> needs to draw the circles of <paramref name="clusters"/>, the biggest first. Opacity and offset are
     /// relative to these clusters only, so all events and the births only are each drawn like a map of their own.
+    /// Tooltip and popup name the branch by its html from <paramref name="branchLabels"/>.
     /// Every event beyond the first counts <paramref name="circleScale"/> times for the size of a circle.
     /// </summary>
-    private static List<object> BuildClusterData(IEnumerable<MigrationCluster> clusters, int circleScale = 1)
+    private static List<object> BuildClusterData(IEnumerable<MigrationCluster> clusters, IReadOnlyDictionary<MaryHillColour, string> branchLabels, int circleScale = 1)
     {
         var clusterData = new List<object>();
 
@@ -504,11 +505,13 @@ public static class HtmlWriter
                 }
             }
 
-            // the popup is read twice: the json carries it into the script, then map.js inserts it as html.
+            // tooltip and popup are read twice: the json carries them into the script, then map.js inserts them as html.
             // place and person names come straight from the gedcom file, so they are escaped for that second step here,
             // and in DescriptionHtml. quotes or line breaks in them are left to the json.
+            var tooltip = $"{HtmlHelper.Escape(cluster.PlaceShortName)} {branchLabels[cluster.MaryHillColour]}";
+
             var popup = string.Concat(
-                $"{HtmlHelper.Escape(cluster.PlaceShortName)}<br/>",
+                $"{tooltip}<br/>",
                 $"{string.Format(Resources.HtmlPopupEvents, cluster.Count)}<br/>",
                 $"{string.Format(Resources.HtmlPopupPeriod, cluster.MinYear, cluster.MaxYear)}<br/><br/>",
                 "<details>",
@@ -524,6 +527,7 @@ public static class HtmlWriter
                 longitude,
                 radius,
                 opacity,
+                tooltip,
                 popup
             });
         }
