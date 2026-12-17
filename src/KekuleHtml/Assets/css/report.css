@@ -233,6 +233,15 @@ body > .sectionHeading
 
     font-size: var(--text-size-small);
     cursor: pointer;
+
+    transition: opacity 0.15s ease;
+}
+/* the label of the print button is wide enough to cover an icon next to it, but only the end of a switch.
+   so the switch fades out while the label is shown, and keeps its room. */
+.switch:has(+ .iconButton:hover),
+.switch:has(+ .iconButton:focus-visible)
+{
+    opacity: 0;
 }
 /* a native checkbox drawn as a switch, here and in leaflet's layer control. the knob is a part of the background,
    which moves from the left to the right, as not every browser draws pseudo elements on a checkbox. */
