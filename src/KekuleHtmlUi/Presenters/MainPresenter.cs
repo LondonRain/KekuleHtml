@@ -81,7 +81,8 @@ public class MainPresenter : BindableBase
 
     /// <summary>
     /// Filter text (from the <c>-filterNames</c> command-line option) that pre-fills <see cref="Text"/>
-    /// the first time a GEDCOM file is loaded. Cleared afterwards so later file changes start empty.
+    /// the first time a GEDCOM file is loaded. If only one person matches, it is selected as well.
+    /// Cleared afterwards so later file changes start empty.
     /// </summary>
     public string? InitialFilterNames { get; set; }
 
@@ -229,6 +230,7 @@ public class MainPresenter : BindableBase
             {
                 // Pre-fill the person filter once, then forget it so later file changes start with an empty filter.
                 Text = InitialFilterNames;
+                SelectedPerson = GetSingleMatch(InitialFilterNames);
                 InitialFilterNames = null;
             }
             else
@@ -246,6 +248,20 @@ public class MainPresenter : BindableBase
         {
             IsBusy = false;
         }
+    }
+
+    /// <summary>
+    /// Returns the person matching <paramref name="filterNames"/> if there is exactly one,
+    /// otherwise or without a filter <see langword="null"/>.
+    /// </summary>
+    private PersonPresenter? GetSingleMatch(string filterNames)
+    {
+        if (string.IsNullOrWhiteSpace(filterNames))
+            return null;
+
+        var matches = Persons.Where(person => FilterHelper.Matches(person.DisplayName, filterNames)).ToList();
+
+        return matches.Count == 1 ? matches[0] : null;
     }
 
     /// <summary>
