@@ -159,10 +159,6 @@
   <data name="StatusGeneratingHtml" xml:space="preserve">
     <value>Generating HTML file ...</value>
   </data>
-  <data name="StatusHtmlGenerated" xml:space="preserve">
-    <value>HTML file generated:</value>
-    <comment>Followed by the path of the file as a link.</comment>
-  </data>
   <data name="StatusOutputPathToolTip" xml:space="preserve">
     <value>Show in folder</value>
   </data>

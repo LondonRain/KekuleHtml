@@ -280,7 +280,7 @@ public class MainPresenter : BindableBase
 
             var outputPath = await ReportGenerator.CreateAsync(person.Person, MaxGenerations, GedcomFilePath, _GedcomAdapter);
 
-            SetStatus(Resources.StatusHtmlGenerated);
+            SetStatus(CommonResources.HtmlFileGenerated);
             OutputPath = outputPath;
 
             if (OpenFileAfterGeneration && File.Exists(outputPath))

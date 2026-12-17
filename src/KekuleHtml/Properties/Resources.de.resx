@@ -123,9 +123,6 @@
   <data name="ConsolePromptSelectStartPerson" xml:space="preserve">
     <value>Bitte Startperson auswählen. "0" zum Beenden.</value>
   </data>
-  <data name="ConsoleReportCreated" xml:space="preserve">
-    <value>Für "{0}" wurde in "{1}" eine Kekule-Liste erzeugt.</value>
-  </data>
   <data name="ConsoleUsageGedcomPathRequired" xml:space="preserve">
     <value>Bitte den Pfad zu einer GEDCOM-Datei als ersten Parameter angeben.</value>
   </data>
@@ -347,9 +344,6 @@
   </data>
   <data name="HtmlTimelinePeriod" xml:space="preserve">
     <value>Zeitraum: {0}-{1}</value>
-  </data>
-  <data name="HtmlTitle" xml:space="preserve">
-    <value>Kekule-Liste</value>
   </data>
   <data name="NameUnknown" xml:space="preserve">
     <value>(unbekannt)</value>

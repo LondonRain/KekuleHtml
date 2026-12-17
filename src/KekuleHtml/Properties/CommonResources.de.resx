@@ -132,4 +132,7 @@
   <data name="ErrorReadingGedcom" xml:space="preserve">
     <value>Fehler beim Einlesen der GEDCOM-Datei: {0}</value>
   </data>
+  <data name="HtmlFileGenerated" xml:space="preserve">
+    <value>HTML-Datei erzeugt:</value>
+  </data>
 </root>

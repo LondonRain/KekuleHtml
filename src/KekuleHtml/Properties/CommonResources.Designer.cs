@@ -104,5 +104,14 @@ namespace KekuleHtml {
                 return ResourceManager.GetString("ErrorReadingGedcom", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to HTML file generated:.
+        /// </summary>
+        public static string HtmlFileGenerated {
+            get {
+                return ResourceManager.GetString("HtmlFileGenerated", resourceCulture);
+            }
+        }
     }
 }

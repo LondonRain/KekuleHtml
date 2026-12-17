@@ -8,6 +8,16 @@ namespace KekuleHtml;
 /// </summary>
 public static class KekuleConsts
 {
+    #region Program name
+
+    /// <summary>
+    /// The name of the program. The report names it as its generator, and it is what the program calls itself towards the GitHub API,
+    /// which rejects requests without a user agent.
+    /// </summary>
+    public const string ProgramName = "KekuleHtml";
+
+    #endregion
+
     #region File extensions
 
     /// <summary>
@@ -31,7 +41,7 @@ public static class KekuleConsts
     #region GitHub
 
     /// <summary>
-    /// The addresses of the project on GitHub and what its API asks for.
+    /// The addresses of the project on GitHub.
     /// </summary>
     public static class GitHub
     {
@@ -49,11 +59,6 @@ public static class KekuleConsts
         /// The latest release as JSON, without drafts and pre-releases. Needs no login, 60 requests per hour are allowed for each IP address.
         /// </summary>
         public const string LatestReleaseApiUrl = "https://api.github.com/repos/LondonRain/KekuleHtml/releases/latest";
-
-        /// <summary>
-        /// The name this program gives itself towards the API, which rejects requests without a user agent. The report names it as its generator, too.
-        /// </summary>
-        public const string UserAgent = "KekuleHtml";
     }
 
     #endregion

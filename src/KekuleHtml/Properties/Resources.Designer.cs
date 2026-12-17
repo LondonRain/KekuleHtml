@@ -79,15 +79,6 @@ namespace KekuleHtml {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A Kekule list for &quot;{0}&quot; was created in &quot;{1}&quot;..
-        /// </summary>
-        internal static string ConsoleReportCreated {
-            get {
-                return ResourceManager.GetString("ConsoleReportCreated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Please pass the path to a GEDCOM file as the first parameter..
         /// </summary>
         internal static string ConsoleUsageGedcomPathRequired {
@@ -572,7 +563,7 @@ namespace KekuleHtml {
                 return ResourceManager.GetString("HtmlHeadingKekuleListFor", resourceCulture);
             }
         }
-        
+
         /// <summary>
         ///   Looks up a localized string similar to Geographic distribution of the ancestral lines.
         /// </summary>
@@ -750,15 +741,6 @@ namespace KekuleHtml {
         internal static string HtmlTimelinePeriod {
             get {
                 return ResourceManager.GetString("HtmlTimelinePeriod", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Kekule list.
-        /// </summary>
-        internal static string HtmlTitle {
-            get {
-                return ResourceManager.GetString("HtmlTitle", resourceCulture);
             }
         }
         

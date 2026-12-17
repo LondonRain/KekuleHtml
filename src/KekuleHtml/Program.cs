@@ -99,7 +99,7 @@ public static class Program
             string outputPath = ReportGenerator.CreateAsync(rootPerson, options.MaxGenerations, path, adapter).GetAwaiter().GetResult();
 
             Console.WriteLine();
-            Console.WriteLine(string.Format(Resources.ConsoleReportCreated, rootPerson.GetFormattedNameWithDates(), outputPath));
+            Console.WriteLine($"{CommonResources.HtmlFileGenerated} {outputPath}");
         }
         catch (Exception ex)
         {

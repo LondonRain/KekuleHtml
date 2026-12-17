@@ -19,7 +19,7 @@ public static class UpdateHelper
     public static async Task<string?> GetNewerVersionAsync()
     {
         using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd(KekuleConsts.GitHub.UserAgent);
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(KekuleConsts.ProgramName);
 
         var release = await client.GetFromJsonAsync<JsonElement>(KekuleConsts.GitHub.LatestReleaseApiUrl);
 

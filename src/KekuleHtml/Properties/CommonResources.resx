@@ -136,4 +136,8 @@
     <value>Error reading the GEDCOM file: {0}</value>
     <comment>{0} = the messages of the exception, with or without the stack traces, see ExceptionHelper.</comment>
   </data>
+  <data name="HtmlFileGenerated" xml:space="preserve">
+    <value>HTML file generated:</value>
+    <comment>Followed by the path of the file: after a space in the console, as a link in the window.</comment>
+  </data>
 </root>

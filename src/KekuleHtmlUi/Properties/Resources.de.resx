@@ -159,9 +159,6 @@
   <data name="StatusGeneratingHtml" xml:space="preserve">
     <value>Erzeuge HTML-Datei ...</value>
   </data>
-  <data name="StatusHtmlGenerated" xml:space="preserve">
-    <value>HTML-Datei erzeugt:</value>
-  </data>
   <data name="StatusOutputPathToolTip" xml:space="preserve">
     <value>Im Ordner anzeigen</value>
   </data>

@@ -71,16 +71,19 @@ public static class HtmlWriter
     {
         var html = new StringBuilder();
 
+        // the heading of the document and the title of the browser window are the same text
+        var heading = string.Format(Resources.HtmlHeadingKekuleListFor, rootPerson.GetFormattedName());
+
         html.AppendLine($"""
         <!DOCTYPE html>
         <html lang="{Resources.HtmlLangCode}">
         <head>
         <meta charset="utf-8"/>
-        <meta name="generator" content="{KekuleConsts.GitHub.UserAgent} {AppOptions.Version}"/>
+        <meta name="generator" content="{KekuleConsts.ProgramName} {AppOptions.Version}"/>
         <meta name="kekulehtml:url" content="{KekuleConsts.GitHub.RepositoryUrl}"/>
         <meta name="kekulehtml:version" content="{AppOptions.Version}"/>
         <meta name="kekulehtml:generated" content="{DateTime.Now.ToString("s")}"/>
-        <title>{Resources.HtmlTitle}</title>
+        <title>{HtmlHelper.Escape(heading)}</title>
         """);
 
         // the external libraries come first, as the scripts below need them
@@ -98,7 +101,7 @@ public static class HtmlWriter
         WriteScript(html, AssetHelper.Read("print.js"));
 
         // the main heading carries the print button for the whole document, which does just what ctrl+p does
-        WriteSectionHeading(html, "h1", string.Format(Resources.HtmlHeadingKekuleListFor, rootPerson.GetFormattedName()));
+        WriteSectionHeading(html, "h1", heading);
 
         WriteTableOfContents(html, familyTree, HasTimeline(familyTree), migrationClusters.Any(), researchFocusCards.Any());
 
