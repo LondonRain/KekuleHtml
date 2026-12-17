@@ -187,6 +187,15 @@ namespace KekuleHtmlUi {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Check for updates.
+        /// </summary>
+        public static string MenuCheckForUpdates {
+            get {
+                return ResourceManager.GetString("MenuCheckForUpdates", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Help.
         /// </summary>
         public static string MenuHelpHeader {
@@ -300,6 +309,33 @@ namespace KekuleHtmlUi {
         public static string StatusReadingFile {
             get {
                 return ResourceManager.GetString("StatusReadingFile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0} is available, {1} is installed. Open the download page?.
+        /// </summary>
+        public static string UpdateAvailable {
+            get {
+                return ResourceManager.GetString("UpdateAvailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The check for updates failed: {0}.
+        /// </summary>
+        public static string UpdateCheckFailed {
+            get {
+                return ResourceManager.GetString("UpdateCheckFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to KekuleHtml is up to date ({0})..
+        /// </summary>
+        public static string UpdateNotAvailable {
+            get {
+                return ResourceManager.GetString("UpdateNotAvailable", resourceCulture);
             }
         }
     }

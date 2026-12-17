@@ -28,6 +28,36 @@ public static class KekuleConsts
 
     #endregion
 
+    #region GitHub
+
+    /// <summary>
+    /// The addresses of the project on GitHub and what its API asks for.
+    /// </summary>
+    public static class GitHub
+    {
+        /// <summary>
+        /// The repository of the project.
+        /// </summary>
+        public const string RepositoryUrl = "https://github.com/LondonRain/KekuleHtml";
+
+        /// <summary>
+        /// The downloads of the latest release, always redirects to the current one.
+        /// </summary>
+        public const string LatestReleaseUrl = RepositoryUrl + "/releases/latest";
+
+        /// <summary>
+        /// The latest release as JSON, without drafts and pre-releases. Needs no login, 60 requests per hour are allowed for each IP address.
+        /// </summary>
+        public const string LatestReleaseApiUrl = "https://api.github.com/repos/LondonRain/KekuleHtml/releases/latest";
+
+        /// <summary>
+        /// The name this program gives itself towards the API, which rejects requests without a user agent. The report names it as its generator, too.
+        /// </summary>
+        public const string UserAgent = "KekuleHtml";
+    }
+
+    #endregion
+
     #region Parameters
 
     /// <summary>

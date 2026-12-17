@@ -76,8 +76,8 @@ public static class HtmlWriter
         <html lang="{Resources.HtmlLangCode}">
         <head>
         <meta charset="utf-8"/>
-        <meta name="generator" content="KekuleHtml {AppOptions.Version}"/>
-        <meta name="kekulehtml:url" content="https://github.com/LondonRain/KekuleHtml"/>
+        <meta name="generator" content="{KekuleConsts.GitHub.UserAgent} {AppOptions.Version}"/>
+        <meta name="kekulehtml:url" content="{KekuleConsts.GitHub.RepositoryUrl}"/>
         <meta name="kekulehtml:version" content="{AppOptions.Version}"/>
         <meta name="kekulehtml:generated" content="{DateTime.Now.ToString("s")}"/>
         <title>{Resources.HtmlTitle}</title>

@@ -175,6 +175,9 @@
   <data name="MenuHelpHeader" xml:space="preserve">
     <value>Help</value>
   </data>
+  <data name="MenuCheckForUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
   <data name="AboutWindowTitle" xml:space="preserve">
     <value>About KekuleHtml</value>
   </data>
@@ -198,5 +201,14 @@
   </data>
   <data name="AboutCloseButton" xml:space="preserve">
     <value>Close</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Version {0} is available, {1} is installed. Open the download page?</value>
+  </data>
+  <data name="UpdateNotAvailable" xml:space="preserve">
+    <value>KekuleHtml is up to date ({0}).</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>The check for updates failed: {0}</value>
   </data>
 </root>

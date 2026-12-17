@@ -77,6 +77,8 @@ Die `KekuleHtmlUi.exe` starten.
 
 Die HTML-Datei liegt neben der GEDCOM-Datei, ist nach der Startperson benannt, zum Beispiel `kekule_KENNEDY_John_Fitzgerald_1917.html`, und überschreibt eine vorhandene Datei gleichen Namens.
 
+Über **Hilfe** und **Nach Updates suchen** lässt sich prüfen, ob es eine neuere Version gibt.
+
 ### Ahnenblatt
 
 Für eine Integration in die Software [Ahnenblatt](https://www.ahnenblatt.de/) siehe [hier](docs/ReadmeAB.md).

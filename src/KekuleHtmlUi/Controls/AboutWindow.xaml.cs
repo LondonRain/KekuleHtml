@@ -15,23 +15,20 @@ public partial class AboutWindow : Window
 {
     #region Constants
 
-    /// <summary>Base URL of the project on GitHub; every link below is derived from it.</summary>
-    private const string RepoBaseUrl = "https://github.com/LondonRain/KekuleHtml";
-
     /// <summary>The licence of the project.</summary>
-    private const string LicenseUrl = RepoBaseUrl + "/blob/main/licence.txt";
+    private const string LicenseUrl = KekuleConsts.GitHub.RepositoryUrl + "/blob/main/licence.txt";
 
     /// <summary>The licences of the libraries the project uses.</summary>
-    private const string ThirdPartyUrl = RepoBaseUrl + "/blob/main/docs/THIRD-PARTY-NOTICES.md";
+    private const string ThirdPartyUrl = KekuleConsts.GitHub.RepositoryUrl + "/blob/main/docs/THIRD-PARTY-NOTICES.md";
 
     /// <summary>The downloads of all versions.</summary>
-    private const string ReleasesUrl = RepoBaseUrl + "/releases";
+    private const string ReleasesUrl = KekuleConsts.GitHub.RepositoryUrl + "/releases";
 
     /// <summary>The German documentation.</summary>
-    private const string DocumentationUrlDe = RepoBaseUrl + "/blob/main/README.md";
+    private const string DocumentationUrlDe = KekuleConsts.GitHub.RepositoryUrl + "/blob/main/README.md";
 
     /// <summary>The English documentation.</summary>
-    private const string DocumentationUrlEn = RepoBaseUrl + "/blob/main/docs/README.en.md";
+    private const string DocumentationUrlEn = KekuleConsts.GitHub.RepositoryUrl + "/blob/main/docs/README.en.md";
 
     #endregion
 

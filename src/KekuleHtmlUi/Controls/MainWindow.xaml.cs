@@ -127,6 +127,56 @@ public partial class MainWindow : Window
     #region Menu
 
     /// <summary>
+    /// Looks for a newer version, shows the result and offers to open the download page if there is one.
+    /// </summary>
+    private async void CheckForUpdatesMenuItem_Click(object sender, RoutedEventArgs e)
+    {
+        CheckForUpdatesMenuItem.IsEnabled = false;
+
+        try
+        {
+            var newerVersion = await UpdateHelper.GetNewerVersionAsync();
+
+            // already up to date: only say so
+            if (newerVersion is null)
+            {
+                var upToDate = string.Format(KekuleHtmlUi.Resources.UpdateNotAvailable, AppOptions.Version);
+                MessageBox.Show(this, upToDate, Title, MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            // newer version available: the user decides whether to open the download page, nothing is downloaded or installed here
+            var question = string.Format(KekuleHtmlUi.Resources.UpdateAvailable, newerVersion, AppOptions.Version);
+            if (MessageBox.Show(this, question, Title, MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+                OpenDownloadPage();
+        }
+        catch (Exception ex)
+        {
+            // check failed, e.g. no connection or no answer in time: the user asked for the result, so this is not kept silent
+            MessageBox.Show(this, string.Format(KekuleHtmlUi.Resources.UpdateCheckFailed, ex.Message), Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+        finally
+        {
+            CheckForUpdatesMenuItem.IsEnabled = true;
+        }
+    }
+
+    /// <summary>
+    /// Opens the page of the latest release in the user's default browser.
+    /// </summary>
+    private void OpenDownloadPage()
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo(KekuleConsts.GitHub.LatestReleaseUrl) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    /// <summary>
     /// Shows the info window with copyright, version and project links.
     /// </summary>
     private void AboutMenuItem_Click(object sender, RoutedEventArgs e)
