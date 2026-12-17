@@ -23,6 +23,7 @@
    - [Ahnenblatt](#ahnenblatt)
 4. [Features](#features)
    - [Contents & Generations over Time](#contents--generations-over-time)
+   - [Events](#events)
    - [Geographic Distribution of the Ancestral Lines](#geographic-distribution-of-the-ancestral-lines)
    - [Most Common Places and Family Names of the Ancestral Lines](#most-common-places-and-family-names-of-the-ancestral-lines)
    - [Kekule List](#kekule-list)
@@ -90,6 +91,29 @@ A **table of contents** with links to each generation is displayed.
 
 In addition, a **timeline chart** is generated that displays the lifespan of each generation. The grey bars extend from the earliest birth date to the latest death date. If not every person in the generation has a death date recorded and at least one of the birth years occurred 110 years ago or less, it is assumed that the generation is still alive, and the bar extends into the current year. The blue bars represent the respective time span between the median birth and death years. The bars are also clickable and will take you to the list for the respective generation.
 
+### Events
+
+The map, the cards and the ancestor list are based on the same **events** of a person and their family. For this, the [map](#geographic-distribution-of-the-ancestral-lines) needs a place, a year and coordinates, the [cards](#most-common-places-and-family-names-of-the-ancestral-lines) a place and a year. The [ancestor list](#kekule-list) also shows events that lack a place or a year.
+
+| Symbol | Event |
+|:---:|---|
+| \* | Birth |
+| ≈ | Baptism |
+| ✦ | Confirmation, Catholic confirmation, first communion, bar or bat mitzvah, adult christening, blessing, ordination, religion |
+| ⚬ | Engagement |
+| ⚭ | Marriage, civil or religious |
+| ⚮ | Divorce |
+| § | Marriage banns, marriage licence, marriage contract, marriage settlement, filing for divorce, annulment, naturalisation, adoption, will, probate |
+| 🎓︎ | Education or graduation |
+| ⌂ | Residence or census |
+| → | Emigration |
+| ← | Immigration |
+| ⚒︎ | Occupation or retirement |
+| • | Custom events |
+| † | Death |
+| ⚰︎ | Burial |
+| ⚱︎ | Cremation |
+
 ### Geographic Distribution of the Ancestral Lines
 
 If the places have [coordinates](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude), a **map** is displayed. None are derived from the place names themselves.
@@ -102,31 +126,9 @@ Individual **family branches** can be hidden using the layers icon on the map or
 
 The **Birthplaces only** switch limits the map and the places in the cards to births and thus shows where your ancestors came from. Where a birth lacks a place or a year, the baptism counts instead. The circles are then drawn to a larger scale, so their sizes can only be compared within one view.
 
-Clicking a circle shows the place name, the number of events and their period, and under **Details** also the people with the years.
+Clicking a circle shows the place name, the number of [events](#events) and their period, and under **Details** also the people with the years.
 
 <img src="img/migration_map_details.png" width="400" alt="Cluster Details" />
-
-The map shows the following events of a person and their family, provided the place has coordinates:
-
-| Symbol | Event |
-|:---:|---|
-| \* | Birth |
-| ≈ | Baptism |
-| ✦ | Confirmation, Catholic confirmation, first communion, bar or bat mitzvah, adult christening, blessing, ordination |
-| ⚬ | Engagement |
-| ⚭ | Marriage, civil or religious |
-| ⚮ | Divorce |
-| § | Marriage banns, marriage licence, marriage contract, marriage settlement, filing for divorce, annulment, naturalisation, adoption, will, probate |
-| 🎓︎ | Education or graduation |
-| ⌂ | Residence or census |
-| → | Emigration |
-| ← | Immigration |
-| ⚒︎ | Occupation or retirement |
-| ✦ | Religion |
-| • | Custom events |
-| † | Death |
-| ⚰︎ | Burial |
-| ⚱︎ | Cremation |
 
 ### Most Common Places and Family Names of the Ancestral Lines
 
@@ -134,7 +136,7 @@ Directly below the map, **cards** for the four family branches and a summary bar
 
 <img src="img/research_focus_cards.png" width="838" alt="Cards with the most common places and family names" />
 
-Places are counted by events, family names by persons. Unlike on the map, places without coordinates count too, and persons are counted only once, even across [pedigree collapse](https://en.wikipedia.org/wiki/Pedigree_collapse).
+Places are counted by [events](#events), family names by persons. Unlike on the map, places without coordinates count too, and persons are counted only once, even across [pedigree collapse](https://en.wikipedia.org/wiki/Pedigree_collapse).
 
 The **Copy button** next to the heading puts the section on the clipboard as plain text, for example to share it in a forum or a chat.
 
@@ -146,7 +148,7 @@ Where the date of birth or death is missing, the date of baptism (≈) or of bur
 
 ![Ancestor List](img/kekule.png)
 
-The **Show details** switch to the right of the heading adds each person's events, occupations and religion below their name, with the same symbols as in the [pop-ups of the map](#geographic-distribution-of-the-ancestral-lines).
+The **Show details** switch to the right of the heading adds each person's [events](#events) below their name.
 
 ![Ancestor List with Details](img/kekule_details.png)
 

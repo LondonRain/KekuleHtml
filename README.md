@@ -23,6 +23,7 @@
    - [Ahnenblatt](#ahnenblatt)
 4. [Funktionen](#funktionen)
    - [Inhalt & Zeitliche Einordnung der Generationen](#inhalt--zeitliche-einordnung-der-generationen)
+   - [Ereignisse](#ereignisse)
    - [Geographische Verteilung der Ahnenlinien](#geographische-verteilung-der-ahnenlinien)
    - [Häufigste Orte und Familiennamen der Ahnenlinien](#häufigste-orte-und-familiennamen-der-ahnenlinien)
    - [Kekule-Liste](#kekule-liste)
@@ -90,6 +91,29 @@ Es wird ein **Inhaltsverzeichnis** mit Links zu jeder Generation ausgegeben.
 
 Außerdem wird ein **Zeitleistendiagramm** erzeugt, welches die Lebensspanne der einzelnen Generationen darstellt. Die grauen Balken gehen vom kleinsten Geburts- bis zum größten Sterbedatum. Gibt es in der Generation nicht bei jeder Person Sterbedaten und ist mindestens eines der Geburtsjahre 110 oder weniger Jahre her, wird angenommen, dass die Generation noch lebt und der Balken erstreckt sich bis ins aktuelle Jahr. Die blauen Balken stellen die jeweilige Zeitspanne vom Median der Geburts- und Sterbejahre dar. Die Balken sind ebenfalls klickbar und springen dann zur Auflistung der jeweiligen Generation.
 
+### Ereignisse
+
+Karte, Kacheln und Ahnenliste beruhen auf denselben **Ereignissen** einer Person und ihrer Familie. Die [Karte](#geographische-verteilung-der-ahnenlinien) braucht dafür Ort, Jahr und Koordinaten, die [Kacheln](#häufigste-orte-und-familiennamen-der-ahnenlinien) Ort und Jahr. Die [Ahnenliste](#kekule-liste) zeigt auch Ereignisse, denen Ort oder Jahr fehlt.
+
+| Zeichen | Ereignis |
+|:---:|---|
+| \* | Geburt |
+| ≈ | Taufe |
+| ✦ | Konfirmation, Firmung, Erstkommunion, Bar oder Bat Mizwa, Erwachsenentaufe, Segnung, Ordination, Religionszugehörigkeit |
+| ⚬ | Verlobung |
+| ⚭ | Heirat, standesamtlich oder kirchlich |
+| ⚮ | Scheidung |
+| § | Aufgebot, Heiratserlaubnis, Ehevertrag, Ehevergleich, Scheidungsantrag, Annullierung, Einbürgerung, Adoption, Testament, Nachlass |
+| 🎓︎ | Ausbildung oder Abschluss |
+| ⌂ | Wohnort oder Volkszählung |
+| → | Auswanderung |
+| ← | Einwanderung |
+| ⚒︎ | Beruf oder Ruhestand |
+| • | Selbst angelegte Ereignisse |
+| † | Tod |
+| ⚰︎ | Bestattung |
+| ⚱︎ | Einäscherung |
+
 ### Geographische Verteilung der Ahnenlinien
 
 Haben die Orte [Koordinaten](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#latitude), wird eine **Karte** ausgegeben. Aus den Ortsnamen selbst werden keine ermittelt.
@@ -102,31 +126,9 @@ Einzelne **Familienzweige** lassen sich über das Ebenen-Symbol in der Karte ode
 
 Der Schalter **Nur Geburtsorte** beschränkt die Karte und die Orte in den Kacheln auf die Geburten und zeigt so die Herkunft der Vorfahren. Fehlen bei einer Geburt Ort oder Jahr, zählt stattdessen die Taufe. Die Kreise haben dann einen größeren Maßstab, ihre Größen sind deshalb nur innerhalb einer Ansicht vergleichbar.
 
-Ein Klick auf einen Kreis zeigt Ortsname, Anzahl und Zeitraum der Ereignisse, unter **Details** auch die Personen mit den Jahren.
+Ein Klick auf einen Kreis zeigt Ortsname, Anzahl und Zeitraum der [Ereignisse](#ereignisse), unter **Details** auch die Personen mit den Jahren.
 
 <img src="docs/img/migration_map_details.png" width="400" alt="Cluster-Details" />
-
-Die Karte zeigt die folgenden Ereignisse einer Person und ihrer Familie, sofern der Ort Koordinaten hat:
-
-| Zeichen | Ereignis |
-|:---:|---|
-| \* | Geburt |
-| ≈ | Taufe |
-| ✦ | Konfirmation, Firmung, Erstkommunion, Bar oder Bat Mizwa, Erwachsenentaufe, Segnung, Ordination |
-| ⚬ | Verlobung |
-| ⚭ | Heirat, standesamtlich oder kirchlich |
-| ⚮ | Scheidung |
-| § | Aufgebot, Heiratserlaubnis, Ehevertrag, Ehevergleich, Scheidungsantrag, Annullierung, Einbürgerung, Adoption, Testament, Nachlass |
-| 🎓︎ | Ausbildung oder Abschluss |
-| ⌂ | Wohnort oder Volkszählung |
-| → | Auswanderung |
-| ← | Einwanderung |
-| ⚒︎ | Beruf oder Ruhestand |
-| ✦ | Religionszugehörigkeit |
-| • | Selbst angelegte Ereignisse |
-| † | Tod |
-| ⚰︎ | Bestattung |
-| ⚱︎ | Einäscherung |
 
 ### Häufigste Orte und Familiennamen der Ahnenlinien
 
@@ -134,7 +136,7 @@ Direkt unter der Karte zeigen **Kacheln** für die vier Familienzweige und eine 
 
 <img src="docs/img/research_focus_cards.png" width="838" alt="Kacheln der häufigsten Orte und Familiennamen" />
 
-Orte werden nach Ereignissen gezählt, Familiennamen nach Personen. Anders als bei der Karte zählen auch Orte ohne Koordinaten, und Personen werden über [Ahnenschwund](https://de.wikipedia.org/wiki/Ahnenschwund) hinweg nur einmal gezählt.
+Orte werden nach [Ereignissen](#ereignisse) gezählt, Familiennamen nach Personen. Anders als bei der Karte zählen auch Orte ohne Koordinaten, und Personen werden über [Ahnenschwund](https://de.wikipedia.org/wiki/Ahnenschwund) hinweg nur einmal gezählt.
 
 Der **Kopieren-Knopf** neben der Überschrift legt den Abschnitt als reinen Text in die Zwischenablage, etwa zum Teilen in einem Forum oder Chat.
 
@@ -146,7 +148,7 @@ Fehlt das Geburts- oder Sterbedatum, tritt das Datum der Taufe (≈) oder der Be
 
 ![Ahnenliste](docs/img/kekule.png)
 
-Der Schalter **Details anzeigen** rechts neben der Überschrift blendet unter jeder Person ihre Ereignisse, Berufe und Religion ein, mit denselben Zeichen wie in den [Popups der Karte](#geographische-verteilung-der-ahnenlinien).
+Der Schalter **Details anzeigen** rechts neben der Überschrift blendet unter jeder Person ihre [Ereignisse](#ereignisse) ein.
 
 ![Ahnenliste mit Details](docs/img/kekule_details.png)
 
