@@ -835,8 +835,7 @@ public static class HtmlWriter
     }
 
     /// <summary>
-    /// Gets the html of the details of every person who has any, see <see cref="EventHtmlBuilder"/>. Dates which the line of the person
-    /// shows already are not repeated.
+    /// Gets the html of the details of every person who has any, see <see cref="EventHtmlBuilder"/>.
     /// </summary>
     private static Dictionary<Person, string> BuildDetails(IEnumerable<PersonEvent> personEvents)
     {
@@ -850,7 +849,7 @@ public static class HtmlWriter
             .Select(g => new
             {
                 Person = g.Key,
-                Entries = EventHtmlBuilder.ForList(g, g.Key.GedcomRecord.GetOriginsOfFormattedDates()).ToList()
+                Entries = EventHtmlBuilder.ForList(g).ToList()
             })
             .Where(d => d.Entries.Count > 0)
             .ToDictionary(d => d.Person, d => $"{start}{string.Join($"{dot}{end} {start}", d.Entries)}{end}");

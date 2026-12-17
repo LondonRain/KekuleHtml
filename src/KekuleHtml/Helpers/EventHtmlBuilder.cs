@@ -27,18 +27,15 @@ internal static class EventHtmlBuilder
     public static IEnumerable<string> ForPopup(IEnumerable<PersonEvent> events) => Build(
         events,
         (kind, e) => GetYears(kind, e) is (var from, var to) ? FormatYears(from, to) : null,
-        _ => null,
-        new HashSet<PointOrigin>());
+        _ => null);
 
     /// <summary>
     /// The entries of the ancestor list for all <paramref name="events"/> of one person: with full dates and the places.
-    /// The dates of the kinds in <paramref name="datedAbove"/> are left out.
     /// </summary>
-    public static IEnumerable<string> ForList(IEnumerable<PersonEvent> events, IReadOnlySet<PointOrigin> datedAbove) => Build(
+    public static IEnumerable<string> ForList(IEnumerable<PersonEvent> events) => Build(
         events,
         (_, e) => GedcomRecordExtensions.FormatDate(e.Date),
-        e => e.Place,
-        datedAbove);
+        e => e.Place);
 
     #endregion
 
@@ -51,8 +48,7 @@ internal static class EventHtmlBuilder
     private static IEnumerable<string> Build(
         IEnumerable<PersonEvent> events,
         Func<EventVocabulary, PersonEvent, string?> describeDates,
-        Func<PersonEvent, GedcomPlace?> selectPlace,
-        IReadOnlySet<PointOrigin> datedAbove)
+        Func<PersonEvent, GedcomPlace?> selectPlace)
     {
         var entries = new List<(PointOrigin Origin, int DateKey, string? Html)>();
 
@@ -73,13 +69,7 @@ internal static class EventHtmlBuilder
 
             // every other event gets an entry of its own, e.g. a civil and a religious marriage of the same year
             entries.AddRange(ofKind.Select(e =>
-            {
-                var isDatedAbove = datedAbove.Contains(kind.Origin);
-                var dates = isDatedAbove ? null : describeDates(kind, e);
-                var html = BuildEntry(kind, dates, e.Detail, selectPlace(e).GetShortName(), isDatedAbove);
-
-                return (kind.Origin, GetDateKey(e.Date), html);
-            }));
+                (kind.Origin, GetDateKey(e.Date), BuildEntry(kind, describeDates(kind, e), e.Detail, selectPlace(e).GetShortName()))));
         }
 
         // the ordering is stable, so entries of the same date keep the order of their kinds and of the file
@@ -102,15 +92,14 @@ internal static class EventHtmlBuilder
 
         var dateKey = events.Select(e => GetDateKey(e.Date)).Where(key => key > 0).DefaultIfEmpty(0).Min();
 
-        return (kind.Origin, dateKey, BuildEntry(kind, dates, detail: null, place, isDatedAbove: false));
+        return (kind.Origin, dateKey, BuildEntry(kind, dates, detail: null, place));
     }
 
     /// <summary>
     /// The html of one entry, like "⚭ 1915 civil in Bonn" or "⚒ 1920 Baker", <see langword="null"/> if there is nothing to tell.
-    /// What comes from the GEDCOM file is escaped. <paramref name="isDatedAbove"/> says that the reader finds the date above,
-    /// so it is left out of <paramref name="dates"/>.
+    /// What comes from the GEDCOM file is escaped.
     /// </summary>
-    private static string? BuildEntry(EventVocabulary kind, string? dates, string? detail, string? place, bool isDatedAbove)
+    private static string? BuildEntry(EventVocabulary kind, string? dates, string? detail, string? place)
     {
         var parts = new List<string>();
 
@@ -120,9 +109,9 @@ internal static class EventHtmlBuilder
         if (detail != null)
             parts.Add(HtmlHelper.Escape(detail));
 
-        // "in" needs something in front of it: the date or the detail here, or the date above
+        // "in" needs something in front of it: the date or the detail
         if (place != null)
-            parts.Add(HtmlHelper.Escape(parts.Count > 0 || isDatedAbove ? string.Format(Resources.HtmlEventPlace, place) : place));
+            parts.Add(HtmlHelper.Escape(parts.Count > 0 ? string.Format(Resources.HtmlEventPlace, place) : place));
 
         if (parts.Count == 0)
             return null;

@@ -95,26 +95,6 @@ public static partial class GedcomRecordExtensions
     }
 
     /// <summary>
-    /// The kinds of the events whose dates <see cref="GetFormattedDates"/> shows for <paramref name="person"/>.
-    /// </summary>
-    public static IReadOnlySet<PointOrigin> GetOriginsOfFormattedDates(this GedcomIndividualRecord person)
-    {
-        var origins = new HashSet<PointOrigin>();
-
-        if (!string.IsNullOrWhiteSpace(FormatDate(person.Birth?.Date)))
-            origins.Add(PointOrigin.Birth);
-        else if (!string.IsNullOrWhiteSpace(FormatDate(person.Baptism?.Date)))
-            origins.Add(PointOrigin.Baptism);
-
-        if (!string.IsNullOrWhiteSpace(FormatDate(person.Death?.Date)))
-            origins.Add(PointOrigin.Death);
-        else if (!string.IsNullOrWhiteSpace(FormatDate(person.Burial?.Date)))
-            origins.Add(PointOrigin.Burial);
-
-        return origins;
-    }
-
-    /// <summary>
     /// Puts the formatted birth and death date together as "* birth – † death", with "~" for a date of baptism and a coffin for a date of burial.
     /// Either one may be missing.
     /// </summary>
