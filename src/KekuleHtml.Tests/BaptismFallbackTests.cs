@@ -101,7 +101,7 @@ public sealed class BaptismFallbackTests
         var familyTree = UnitTestHelper.CreateFamilyTree((await UnitTestHelper.ReadAdapterAsync(events)).Individuals.Single());
         var collector = new MigrationCollector(await UnitTestHelper.ReadAdapterAsync(events));
 
-        var points = collector.GetMigrationPoints(familyTree);
+        var points = collector.GetMigrationPoints(collector.GetPersonEvents(familyTree));
         var birthplaces = MigrationCollector.SelectBirthplaces(points);
 
         var described = points.Select(p => $"{p.PointOrigin} {p.YearFrom} {p.PlaceName}{(birthplaces.Contains(p) ? " [birthplace]" : string.Empty)}");

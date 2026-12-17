@@ -53,11 +53,6 @@ public class MigrationCollector(GedcomAdapter adapter)
     }
 
     /// <summary>
-    /// Gets the <see cref="MigrationPoint"/>s of the persons in <paramref name="familyTree"/>, see <see cref="GetPersonEvents"/>.
-    /// </summary>
-    public IReadOnlyList<MigrationPoint> GetMigrationPoints(FamilyTree familyTree) => GetMigrationPoints(GetPersonEvents(familyTree));
-
-    /// <summary>
     /// Makes points of those of <paramref name="personEvents"/> which have a year and a place name, sorted by line, year and place.
     /// Those with coordinates are <see cref="MigrationPointWithCoordinates"/>.
     /// </summary>
@@ -140,7 +135,7 @@ public class MigrationCollector(GedcomAdapter adapter)
     /// </summary>
     private void AddPoint(IList<MigrationPoint> points, PersonEvent personEvent)
     {
-        if (personEvent.Date?.TryGetYear1(out var year1) != true)
+        if (EventVocabulary.Of(personEvent.PointOrigin).GetYears(personEvent.Date) is not (var yearFrom, var lastYear))
             return;
 
         // a place name is the minimum needed to attribute the event to a location
@@ -149,14 +144,8 @@ public class MigrationCollector(GedcomAdapter adapter)
         if (place == null || string.IsNullOrWhiteSpace(place.Name))
             return;
 
-        // a second date is optional, and one in the same year adds nothing
-        int? year2 = null;
-
-        if (EventVocabulary.Of(personEvent.PointOrigin).HasPeriod)
-            _ = personEvent.Date.TryGetYear2(out year2);
-
-        if (year2 == year1)
-            year2 = null;
+        // a last year which is the first one as well adds nothing
+        int? yearTo = lastYear == yearFrom ? null : lastYear;
 
         // points with a georeference can be drawn on the map. the others still count towards the research focus lists.
         var latitudeString = place.Latitude;
@@ -192,8 +181,8 @@ public class MigrationCollector(GedcomAdapter adapter)
                     Place = place,
                     Detail = personEvent.Detail,
                     PlaceName = place.Name,
-                    YearFrom = year1!.Value,
-                    YearTo = year2,
+                    YearFrom = yearFrom,
+                    YearTo = yearTo,
                     Latitude = latitude,
                     Longitude = longitude
                 });
@@ -209,8 +198,8 @@ public class MigrationCollector(GedcomAdapter adapter)
                     Place = place,
                     Detail = personEvent.Detail,
                     PlaceName = place.Name,
-                    YearFrom = year1!.Value,
-                    YearTo = year2
+                    YearFrom = yearFrom,
+                    YearTo = yearTo
                 });
         }
     }

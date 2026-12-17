@@ -67,7 +67,8 @@ public sealed class MigrationEventTests
     {
         var adapter = await UnitTestHelper.ReadAdapterAsync(individualEvents, familyEvents);
         var familyTree = UnitTestHelper.CreateFamilyTree(adapter.Individuals.Single());
-        var points = new MigrationCollector(adapter).GetMigrationPoints(familyTree);
+        var collector = new MigrationCollector(adapter);
+        var points = collector.GetMigrationPoints(collector.GetPersonEvents(familyTree));
 
         var cluster = new MigrationCluster
         {

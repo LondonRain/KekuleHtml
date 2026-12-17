@@ -26,7 +26,7 @@ internal static class EventHtmlBuilder
     /// </summary>
     public static IEnumerable<string> ForPopup(IEnumerable<PersonEvent> events) => Build(
         events,
-        (kind, e) => GetYears(kind, e) is (var from, var to) ? FormatYears(from, to) : null,
+        (kind, e) => kind.GetYears(e.Date) is (var from, var to) ? FormatYears(from, to) : null,
         _ => null);
 
     /// <summary>
@@ -85,7 +85,7 @@ internal static class EventHtmlBuilder
     /// </summary>
     private static (PointOrigin Origin, int DateKey, string? Html) BuildMerged(EventVocabulary kind, IReadOnlyList<PersonEvent> events, string? place)
     {
-        var years = events.Select(e => GetYears(kind, e)).OfType<(int From, int To)>().ToList();
+        var years = events.Select(e => kind.GetYears(e.Date)).OfType<(int From, int To)>().ToList();
 
         // an event which lasts several years counts with its last year as well
         var dates = years.Count == 0 ? null : FormatYears(years.Min(y => y.From), years.Max(y => Math.Max(y.From, y.To)));
@@ -120,23 +120,6 @@ internal static class EventHtmlBuilder
         var symbol = HtmlHelper.Escape($"{kind.Symbol}{KekuleConsts.Symbols.NoBreakSpace}");
 
         return symbol + string.Join(" ", parts);
-    }
-
-    /// <summary>
-    /// The first and the last year of <paramref name="personEvent"/>, both the same unless events of the <paramref name="kind"/>
-    /// may last. <see langword="null"/> without a year.
-    /// </summary>
-    private static (int From, int To)? GetYears(EventVocabulary kind, PersonEvent personEvent)
-    {
-        if (personEvent.Date?.TryGetYear1(out var from) != true)
-            return null;
-
-        var to = from;
-
-        if (kind.HasPeriod && personEvent.Date.TryGetYear2(out var last))
-            to = last;
-
-        return (from!.Value, to!.Value);
     }
 
     /// <summary>

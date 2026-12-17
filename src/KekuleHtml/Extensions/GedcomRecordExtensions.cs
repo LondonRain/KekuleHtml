@@ -94,7 +94,7 @@ public static partial class GedcomRecordExtensions
     }
 
     /// <summary>
-    /// Puts the formatted birth and death date together as "* birth – † death", with "~" for a date of baptism and a coffin for a date of burial.
+    /// Puts the formatted birth and death date together as "* birth – † death", with "≈" for a date of baptism and a coffin for a date of burial.
     /// Either one may be missing.
     /// </summary>
     internal static string JoinBirthAndDeath(string? birth, string? death, bool isBaptism = false, bool isBurial = false)

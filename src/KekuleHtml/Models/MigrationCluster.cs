@@ -78,7 +78,7 @@ public sealed class MigrationCluster
 
     /// <summary>
     /// The list item of the popup for <paramref name="person"/>: the name followed by the entries of the <paramref name="points"/>,
-    /// like "Doe, Jane: * 1890, ⚭ 1915 (civil), † 1969", see <see cref="EventHtmlBuilder"/>.
+    /// like "Doe, Jane: * 1890, ⚭ 1915 civil, † 1969", see <see cref="EventHtmlBuilder"/>.
     /// </summary>
     private static string DescribePerson(Person person, IEnumerable<MigrationPoint> points)
     {

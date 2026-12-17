@@ -393,6 +393,23 @@ internal sealed class EventVocabulary
     }
 
     /// <summary>
+    /// The first and the last year of an event of this kind with the <paramref name="date"/>, both the same unless these events
+    /// may last, see <see cref="HasPeriod"/>. <see langword="null"/> without a year.
+    /// </summary>
+    public (int From, int To)? GetYears(GedcomDate? date)
+    {
+        if (date?.TryGetYear1(out var from) != true)
+            return null;
+
+        var to = from;
+
+        if (HasPeriod && date.TryGetYear2(out var last))
+            to = last;
+
+        return (from!.Value, to!.Value);
+    }
+
+    /// <summary>
     /// Whether the TYPE of <paramref name="marriage"/> allows that it is a civil one: it says so or it says nothing.
     /// </summary>
     public static bool MayBeCivilMarriage(GedcomEvent marriage) =>
