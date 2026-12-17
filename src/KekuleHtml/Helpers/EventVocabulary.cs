@@ -386,8 +386,8 @@ internal sealed class EventVocabulary
         // the order of the types is their priority, so look for one type after the other
         var matches = Types
             .SelectMany(type => events.Where(e => e.EventType == type))
-            .Where(e => TypeText == null || HasType(e, TypeText))
-            .Where(e => ExceptTypeText == null || !HasType(e, ExceptTypeText));
+            .Where(e => (TypeText == null || HasType(e, TypeText))
+                     && (ExceptTypeText == null || !HasType(e, ExceptTypeText)));
 
         return IsSingle ? matches.Take(1) : matches;
     }

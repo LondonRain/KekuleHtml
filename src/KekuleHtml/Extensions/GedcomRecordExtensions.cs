@@ -16,7 +16,6 @@ public static partial class GedcomRecordExtensions
     /// <summary>
     /// The events GeneGenie has no property for, next to its own <see cref="GedcomIndividualRecord.Birth"/> and <see cref="GedcomIndividualRecord.Death"/>.
     /// </summary>
-    /// <param name="person">The person whose events are looked up.</param>
     extension(GedcomIndividualRecord person)
     {
         /// <summary>

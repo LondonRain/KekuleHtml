@@ -39,6 +39,7 @@
       IDE rules come with the .NET SDK.
         CA1826  use indexing instead of LINQ methods like Last()
         CA1859  use concrete types, wrong for WPF callbacks that must return object
+        CA1860  use Count or Length instead of Any()
         IDE0037 use inferred member names
         S1066   merge nested if statements
         S1075   no hardcoded absolute paths or URIs
@@ -49,7 +50,7 @@
         RCS1246 use element access instead of LINQ methods like Last()
     -->
     <PropertyGroup>
-        <NoWarn>$(NoWarn);CA1826;CA1859;IDE0037;S1066;S1075;S6444;S6562;S6608;RCS1123;RCS1246</NoWarn>
+        <NoWarn>$(NoWarn);CA1826;CA1859;CA1860;IDE0037;S1066;S1075;S6444;S6562;S6608;RCS1123;RCS1246</NoWarn>
     </PropertyGroup>
 
     <!--
