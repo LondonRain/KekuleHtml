@@ -42,6 +42,10 @@ It also provides **generational statistics** and, if geodata is available, a **m
 
 The result is a single HTML file to view, print and pass on. Your data is not uploaded anywhere.
 
+https://github.com/user-attachments/assets/49f4d2fc-cb64-41e7-9494-76ca027ab4a1
+
+<sub>The video and the screenshots are in German. The program is also available in English and follows the system language.</sub>
+
 ## Installation
 
 > [!NOTE]

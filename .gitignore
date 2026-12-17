@@ -82,6 +82,9 @@ x86/
 # except the HTML fragments the report is put together from
 !src/KekuleHtml/Assets/**/*.html
 
+# Video for the readme
+brag-output/
+
 # Claude
 .claude
 .mcp.json

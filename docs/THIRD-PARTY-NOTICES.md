@@ -63,4 +63,17 @@ License:
 CC0 1.0
 
 Usage:
-Sample data for the documentation screenshots, not part of the released application.
+Sample data for the documentation screenshots and video, not part of the released application.
+
+brag
+----
+Copyright (©) 2026 Shunit Haviv Hakimi
+
+Repository:
+https://github.com/latent-spaces/brag
+
+License:
+MIT
+
+Usage:
+Creation of the documentation video, not part of the released application.
