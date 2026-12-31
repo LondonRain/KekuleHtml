@@ -1,0 +1,98 @@
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Tim
+using System.Diagnostics;
+using System.Text;
+
+namespace KekuleHtml;
+
+/// <summary>
+/// A cluster of several <see cref="MigrationPoints"/>.
+/// </summary>
+[DebuggerDisplay("{DebuggerDisplay}")]
+public sealed class MigrationCluster
+{
+    #region Properties
+
+    /// <summary>
+    /// The events at this place in this line, sorted by person and year.
+    /// </summary>
+    public required IReadOnlyList<MigrationPoint> MigrationPoints { get; init; }
+
+    /// <inheritdoc cref="MigrationPointWithCoordinates.Latitude"/>
+    public required double Latitude { get; init; }
+
+    /// <inheritdoc cref="MigrationPointWithCoordinates.Longitude"/>
+    public required double Longitude { get; init; }
+
+    /// <summary>
+    /// The line all events of the cluster belong to. The same place appears once per line.
+    /// </summary>
+    public required MaryHillColour MaryHillColour { get; init; }
+
+    /// <summary>
+    /// The number of events, which sets the size of the circle on the map.
+    /// </summary>
+    public required int Count { get; init; }
+
+    /// <summary>
+    /// The earliest year of all events, which sets the opacity of the circle on the map.
+    /// </summary>
+    public required int MinYear { get; init; }
+
+    /// <summary>
+    /// The latest year of all events, including the last years of residences.
+    /// </summary>
+    public required int MaxYear { get; init; }
+
+    /// <summary>
+    /// The name of the place as the report shows it, taken from the first event.
+    /// </summary>
+    public required string PlaceShortName { get; init; }
+
+    #endregion
+
+    #region Display
+
+    /// <summary>
+    /// Detailed HTML about events in this cluster to display in tooltip. What comes from the GEDCOM file is escaped, the markup is not.
+    /// </summary>
+    public string DescriptionHtml
+    {
+        get
+        {
+            var sbOuter = new StringBuilder();
+
+            if (MigrationPoints.Any())
+            {
+                sbOuter.Append("<ul>");
+
+                foreach (var pointsOfPerson in MigrationPoints.GroupBy(p => p.Person))
+                    sbOuter.Append(DescribePerson(pointsOfPerson.Key, pointsOfPerson));
+
+                sbOuter.Append("</ul>");
+            }
+
+            return sbOuter.ToString();
+        }
+    }
+
+    /// <summary>
+    /// The list item of the popup for <paramref name="person"/>: the name followed by the entries of the <paramref name="points"/>,
+    /// like "Doe, Jane: * 1890, ⚭ 1915 civil, † 1969", see <see cref="EventHtmlBuilder"/>.
+    /// </summary>
+    private static string DescribePerson(Person person, IEnumerable<MigrationPoint> points)
+    {
+        var entries = EventHtmlBuilder.ForPopup(points);
+
+        // the name comes from the gedcom file, the markup around it is ours
+        return $"<li>{HtmlHelper.Escape(person.FormattedName)}: {string.Join(", ", entries)}</li>";
+    }
+
+    /// <summary>
+    /// The text the debugger shows for this cluster.
+    /// </summary>
+    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    public string DebuggerDisplay => $"{PlaceShortName}, Count: {Count}, {MaryHillColour}, {MinYear}-{MaxYear}";
+
+    #endregion
+}

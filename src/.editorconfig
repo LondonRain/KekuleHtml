@@ -1,0 +1,3 @@
+[*.cs]
+# there is exactly one namespace per project, so it does not follow the folder structure (IDE0130).
+dotnet_style_namespace_match_folder = false

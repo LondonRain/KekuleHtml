@@ -1,0 +1,858 @@
+/* ==========================================================================
+   stylesheet of the report
+
+   the report is a single html file, so this stylesheet is written into it. the parts, in this order:
+     global                  variables and the plain elements of the page
+     shared building blocks  heading lines, icon buttons, colour dots, switches
+     one part per section    in the order the sections appear in the report:
+                             table of contents, timeline, migration map, research focus, ancestor list
+     print                   everything that only applies on paper
+
+   the colours of the four Mary Hill lines are generated and inserted in the global part.
+   where the order of rules matters, a comment next to them says so.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   global
+   ========================================================================== */
+
+/* values which several sections share, so a look can be changed in one place */
+:root
+{
+    --text-muted: #555555;       /* secondary text: dates, statistics, figures, flat buttons */
+    --accent: #4a6fa5;           /* what is switched on: the switches, the checkboxes of the layer control */
+    --border: #dddddd;           /* outline of the panels: timeline, map, legend, research focus */
+    --line-faint: #e5e7eb;       /* quiet lines and areas inside a chart or a card: gridlines, dividers, bar tracks */
+    --panel-background: #fafafa; /* fill of the legend and of the research focus panels */
+    --page-background: #ffffff;  /* the white of the page, also for parts on top of something: icon labels, timeline, knob of the switch */
+    --hover-background: #f0f0f0; /* flat buttons under the pointer: icon buttons, legend buttons */
+    --radius: 6px;               /* corners of those panels */
+    --radius-small: 3px;         /* corners of small parts: icon labels, bars, legend buttons */
+    --text-size-small: 0.95rem;  /* legend, layer control, icon labels, summary strip */
+}
+
+body
+{
+    /* the font of every system's own user interface (Segoe UI on windows, San Francisco on apple devices, Roboto on android),
+       so nothing has to be loaded. the only place naming a font: everything else inherits it, see below. */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 2rem auto;
+    max-width: 1200px;
+    line-height: 1.4;
+
+    /* enable background printing. makes sure that Mary-Hill colour legend circles will always be printed. */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+/* buttons do not take the page's font by default. leaflet's map does the same, see the part about the map. */
+button
+{
+    font-family: inherit;
+}
+
+/* make sure that links won't be ugly when printed and visited */
+a
+{
+    text-decoration: none;
+    color: #0000ff;
+}
+a:hover
+{
+    text-decoration: underline;
+}
+
+/* the colours of the four Mary Hill lines, generated from a single source (see BuildColourCss() in HtmlWriter): the left border
+   of a person entry and the background of a legend dot. the selectors name the element they colour, so the order does not matter. */
+/*__MARYHILL_COLOURS__*/
+
+
+/* ==========================================================================
+   shared building blocks
+   ========================================================================== */
+
+/* ---- heading lines ---- */
+
+/* every section heading shares its line with the section's buttons, so the buttons need no line of their own */
+.sectionHeading
+{
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    /* the bottom margin an h2 would contribute itself (browser default 0.83em at 1.5rem font size).
+       it lives here because the heading inside this flex row has none: flex items do not collapse margins,
+       so leaving it on the heading would make this row taller and push the buttons below the heading's centre. */
+    margin: 2rem 0 calc(0.83 * 1.5rem);
+}
+.sectionHeading h1,
+.sectionHeading h2,
+.sectionHeading h3
+{
+    /* margins moved to the flex container above, so the buttons stay on the heading's centre line.
+       the auto margin pushes the buttons to the far right of the line, flush with the content below;
+       together with the gap the padding keeps the former 1rem distance between heading and buttons. */
+    margin: 0 auto 0 0;
+    padding-right: 0.75rem;
+}
+/* the generations are nested in the ancestor list and therefore h3, but keep the size they had as h2 */
+.sectionHeading h3
+{
+    font-size: 1.5em;
+}
+/* the line of the main heading, the only one directly in the body: the margins of the h1 itself
+   (browser default 0.67em at 2rem font size on top, 1rem below) */
+body > .sectionHeading
+{
+    margin: calc(0.67 * 2rem) 0 1rem;
+}
+
+/* ---- icon buttons ---- */
+
+/* the interactive controls of the document: flat icons, no frame, no background of their own */
+.iconButton
+{
+    /* anchors the absolutely positioned label */
+    position: relative;
+
+    flex: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: none;
+
+    color: var(--text-muted);
+
+    cursor: pointer;
+
+    transition: background 0.15s ease, color 0.15s ease;
+}
+/* no outline reset: the browser's focus ring follows the border-radius on its own */
+.iconButton:hover
+{
+    background: var(--hover-background);
+    color: #222222;
+}
+.icon
+{
+    width: 1.25rem;
+    height: 1.25rem;
+}
+/* the label is taken out of the flow entirely, so neither the icon nor the heading moves when it appears */
+.iconLabel
+{
+    position: absolute;
+    right: 100%;
+    margin-right: 0.4rem;
+
+    /* the label of the rightmost button slides over its neighbour, so it brings its own background */
+    z-index: 1;
+    padding: 0 0.25rem;
+    border-radius: var(--radius-small);
+    background: var(--page-background);
+
+    opacity: 0;
+    transform: translateX(0.35rem);
+
+    white-space: nowrap;
+    pointer-events: none;
+
+    color: inherit;
+    font-size: var(--text-size-small);
+
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.iconButton:hover .iconLabel,
+.iconButton:focus-visible .iconLabel
+{
+    opacity: 1;
+    transform: translateX(0);
+}
+/* copy success: the icon becomes a check mark and turns green for a second.
+   .iconButton.copied and .iconButton:hover are equally specific: the green only survives the hover because this comes after it. */
+.copyIconDone
+{
+    display: none;
+}
+.iconButton.copied
+{
+    color: #2e7d32;
+}
+.iconButton.copied .copyIconCopy
+{
+    display: none;
+}
+.iconButton.copied .copyIconDone
+{
+    display: block;
+}
+@media (prefers-reduced-motion: reduce)
+{
+    .iconLabel,
+    .iconButton:hover .iconLabel,
+    .iconButton:focus-visible .iconLabel
+    {
+        transform: none;
+    }
+}
+
+/* ---- colour dots ---- */
+
+/* the round dots of the map legend and of the research focus cards, each section sets size and colour of its own */
+.legendColor,
+.focusDot
+{
+    display: inline-block;
+
+    border: 1px solid #666666;
+    border-radius: 50%;
+}
+
+
+/* ---- switches ---- */
+
+/* one restricts the map or the research focus to the births, at the far end of the map legend and of the summary strip,
+   one shows the details of the ancestor list, next to its heading */
+.switch
+{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    margin-left: auto;
+
+    font-size: var(--text-size-small);
+    cursor: pointer;
+
+    transition: opacity 0.15s ease;
+}
+/* the label of the print button is wide enough to cover an icon next to it, but only the end of a switch.
+   so the switch fades out while the label is shown, and keeps its room. */
+.switch:has(+ .iconButton:hover),
+.switch:has(+ .iconButton:focus-visible)
+{
+    opacity: 0;
+}
+/* a native checkbox drawn as a switch, here and in leaflet's layer control. the knob is a part of the background,
+   which moves from the left to the right, as not every browser draws pseudo elements on a checkbox. */
+.switch input,
+.leaflet-control-layers label:has(.birthEntry) input
+{
+    appearance: none;
+    flex: none;
+
+    width: 2rem;
+    height: 1.1rem;
+    margin: 0;
+
+    /* half the height, so the ends of the track are round. the radii of the panels are too small for that. */
+    border-radius: 0.55rem;
+
+    background: radial-gradient(circle closest-side, var(--page-background) 70%, transparent 78%) left / 1.1rem 100% no-repeat #bbbbbb;
+
+    cursor: pointer;
+}
+.switch input:checked,
+.leaflet-control-layers label:has(.birthEntry) input:checked
+{
+    background-position: right;
+    background-color: var(--accent);
+}
+
+
+/* ==========================================================================
+   table of contents
+   ========================================================================== */
+
+nav
+{
+    margin-bottom: 2rem;
+}
+/* its heading is a plain h2, not one of the section heading lines */
+nav h2
+{
+    margin-top: 2rem;
+}
+nav ul
+{
+    columns: 3;
+    padding-left: 1rem;
+}
+nav li
+{
+    margin-bottom: 0.25rem;
+}
+
+
+/* ==========================================================================
+   timeline
+   ========================================================================== */
+
+.timeline
+{
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+    background: var(--page-background);
+}
+/* the size of every text in the chart. it wins over a font-size attribute in the svg, hence the svg has none. */
+.timeline text
+{
+    font-size: 11px;
+}
+/* the vertical line every 50 years */
+.yearLine
+{
+    stroke: var(--line-faint);
+    stroke-width: 1px;
+}
+/* a generation from the first birth to the last death */
+.generationBar
+{
+    fill: #d1d5db;
+}
+/* the median lifespan of a generation, drawn on top of its whole span */
+.medianBar
+{
+    fill: #2563eb;
+}
+
+
+/* ==========================================================================
+   migration map
+   ========================================================================== */
+
+/* ---- legend ---- */
+
+.migrationLegend
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    background: var(--panel-background);
+}
+.legendItem
+{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    font-size: var(--text-size-small);
+}
+/* the background of .legendColor.blue/.green/.red/.yellow is generated, see the global part */
+.legendColor
+{
+    width: 16px;
+    height: 16px;
+}
+/* a branch with places on the map can be shown or hidden via its legend entry. the button looks just like the other entries,
+   the negative margin gives the hover background some room without moving anything. */
+button.legendItem
+{
+    margin: -0.15rem -0.4rem;
+    padding: 0.15rem 0.4rem;
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    background: none;
+    color: inherit;
+    line-height: inherit;
+
+    cursor: pointer;
+}
+button.legendItem:hover
+{
+    background: var(--hover-background);
+}
+button.legendItem[aria-pressed="false"]
+{
+    opacity: 0.4;
+}
+
+/* ---- map ---- */
+
+#migrationMap
+{
+    width: 100%;
+    height: 700px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+}
+
+/* ---- map prepared for printing on its own ---- */
+
+/* while the map is prepared for printing on its own, the section takes the size of an A4 landscape page, so leaflet lays out
+   exactly what goes on paper. a css pixel is 1/96 inch when printed: A4 landscape is 1123 x 794 px, less 0.5in browser margins
+   (48px, firefox's default; chrome's are smaller) that leaves 1027 x 698 px, less the body margin (32px) and a little slack.
+   other paper sizes can be fitted via the scaling of the print dialog.
+   the map gets whatever height the legend leaves, so a legend wrapping onto two lines cannot push it onto a second page.
+   fixed pixels on purpose: leaflet measures the container on screen, and the print layout has to keep that very size. */
+#migration.mapPrint
+{
+    display: flex;
+    flex-direction: column;
+    height: 660px;
+}
+/* not printed anyway (see the print part), and it must not take room from the map while leaflet measures it */
+#migration.mapPrint > .sectionHeading
+{
+    display: none;
+}
+#migration.mapPrint #migrationMap
+{
+    flex: 1;
+    min-height: 0;
+
+    width: 1020px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* ---- leaflet's own markup ---- */
+
+/* leaflet sets its own font for the whole map (popups, attribution, layer control). leaflet's zoom buttons and the popup's
+   close button keep their own, they set it for those glyphs on purpose. */
+.leaflet-container
+{
+    font-family: inherit;
+}
+/* the layer control lists the branches just like the legend */
+.leaflet-control-layers
+{
+    font-size: var(--text-size-small);
+    accent-color: var(--accent);
+}
+/* leaflet enlarges the entries once more, which would make them bigger than those of the legend */
+.leaflet-control-layers label
+{
+    font-size: inherit;
+}
+.leaflet-control-layers .legendColor
+{
+    vertical-align: middle;
+}
+/* the births only are the last entry of the layer control, set apart from the branches by a line */
+.leaflet-control-layers label:has(.birthEntry)
+{
+    margin-top: 4px;
+    padding-top: 4px;
+
+    border-top: 1px solid var(--border);
+}
+.leaflet-control-layers label:has(.birthEntry) input
+{
+    top: 0;
+    margin-right: 0.2rem;
+    vertical-align: middle;
+}
+/* leaflet draws the collapsed layer control larger than the zoom buttons. it gets their size here (leaflet-bar a),
+   with or without the touch layout.
+   leaflet's icon is an image file of its own, which "save page as" does not store with the page. so it is removed here,
+   and the map script puts an icon of the report into the control. the selector is as strong as leaflet's one for sharp
+   screens and stronger than its colour for links. */
+.leaflet-container .leaflet-control-layers-toggle
+{
+    width: 26px;
+    height: 26px;
+    background-image: none;
+    color: var(--text-muted);
+}
+.leaflet-touch .leaflet-control-layers-toggle
+{
+    width: 30px;
+    height: 30px;
+}
+/* centred in the square box by a padding, as a margin would reach out of the box at the top */
+.leaflet-control-layers-toggle .icon
+{
+    display: block;
+    padding: calc(50% - 0.625rem);
+}
+/* a slim label with the outline of the panels instead of leaflet's bulky box with an arrow. leaflet shows it at once,
+   here it waits a moment, so nothing flickers while the mouse just crosses the circles. */
+.leaflet-tooltip
+{
+    padding: 3px 8px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 15%);
+
+    animation: tooltipFadeIn 0.15s ease 0.4s backwards;
+}
+.leaflet-tooltip::before
+{
+    display: none;
+}
+@keyframes tooltipFadeIn
+{
+    from
+    {
+        opacity: 0;
+    }
+}
+/* tooltip and popup name the branch within their text, so the dot follows the size of the letters */
+.leaflet-tooltip .legendColor,
+.leaflet-popup-content .legendColor
+{
+    width: 0.75em;
+    height: 0.75em;
+    vertical-align: -0.05em;
+}
+/* the popup width follows its content up to maxWidth. beyond that lines wrap,
+   so a single overlong name or place must not be able to spill out of the popup sideways. */
+.leaflet-popup-content
+{
+    overflow-wrap: anywhere;
+}
+/* the collapsible details with text about its persons, only used in the popups. make sure that list with persons is condensed.
+   the line-height must not go below 1, otherwise a person entry that is long enough to wrap overlaps its own next line. */
+details
+{
+    font-size: smaller;
+    line-height: 1.2;
+}
+details ul
+{
+    margin-block-start: 0;
+    padding-left: 1rem;
+}
+
+
+/* ==========================================================================
+   research focus
+   ========================================================================== */
+
+/* holds the plain-text version of the whole section. it must stay selectable for the
+   execCommand fallback, so it is moved off-screen rather than hidden with display:none. */
+.copySource
+{
+    position: fixed;
+    top: 0;
+    left: -9999px;
+
+    opacity: 0;
+}
+
+/* aggregate "total" as a thin strip on top, styled like the map legend */
+.focusTotal
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.5rem;
+
+    margin-bottom: 1rem;
+    padding: 0.6rem 0.75rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    background: var(--panel-background);
+
+    color: var(--text-muted);
+    font-size: var(--text-size-small);
+}
+.focusTotalLabel
+{
+    color: inherit;
+    font-weight: bold;
+}
+/* the figures of the strip take part in its flex layout one by one */
+.focusValues
+{
+    display: contents;
+}
+/* totals and cards are written twice, with all events and with the births only. the switch of the section picks one of the two.
+   without a place of birth there is no switch and no second set. */
+#placesAndNames:has(.birthSwitch input:checked) .allEvents,
+#placesAndNames:not(:has(.birthSwitch input:checked)) .birthsOnly
+{
+    display: none;
+}
+.focusGrid
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.focusCard
+{
+    padding: 0.6rem;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    background: var(--panel-background);
+}
+.focusHeader
+{
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    margin-bottom: 0.4rem;
+
+    font-weight: bold;
+    font-size: 1rem;
+}
+/* the colour is set in the markup, as it is the colour of the ancestor's line */
+.focusDot
+{
+    flex: none;
+
+    width: 14px;
+    height: 14px;
+}
+.totalsRow
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.6rem;
+
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.4rem;
+
+    border-bottom: 1px solid var(--line-faint);
+
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+.focusList h3
+{
+    margin: 0.5rem 0 0.25rem;
+    font-size: 0.85rem;
+}
+.barRow
+{
+    display: grid;
+    /* name column sized to the longest label (--name-col, set on the section), but the bar always
+       keeps at least its minmax minimum; the name truncates if space runs short */
+    grid-template-columns: minmax(0, var(--name-col, 9rem)) minmax(6rem, 1fr) 2rem;
+    align-items: center;
+    gap: 0.4rem;
+
+    margin: 2px 0;
+    font-size: 0.82rem;
+}
+.barLabel
+{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.barTrack
+{
+    height: 12px;
+    overflow: hidden;
+
+    background: var(--line-faint);
+    border-radius: var(--radius-small);
+}
+.barFill
+{
+    display: block;
+    height: 100%;
+    min-width: 2px;
+
+    border-radius: var(--radius-small);
+}
+.barValue
+{
+    text-align: right;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   ancestor list
+   ========================================================================== */
+
+/* the statistics of one generation */
+.stats
+{
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+.label
+{
+    display: inline-block;
+    width: 100px;
+}
+
+/* single person entries. the left border carries the colour of the Mary Hill line, see the global part.
+   the number has a column of its own, so every line of the text behind it starts flush with the name. */
+.person
+{
+    display: flex;
+    align-items: baseline;
+    gap: 0.25em;
+
+    padding: 4px 8px;
+    margin: 2px 0;
+    border-left: 8px solid;
+}
+.number
+{
+    flex: none;
+    /* room for as many digits as set on the enclosing <section> (see GetNumberColumnDigits), plus a gap before the name.
+       1ch is the width of a zero in the font actually used, and tabular figures make every digit just as wide,
+       so the column fits in whatever font the system provides. */
+    width: calc(var(--kekule-number-digits, 10) * 1ch + 0.5em);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+.personText
+{
+    flex: 1;
+    min-width: 0;
+}
+.dates
+{
+    color: var(--text-muted);
+}
+.duplicateNote
+{
+    color: #888888;
+    font-style: italic;
+}
+/* the events of a person, shown while the switch next to the heading of the list is on */
+.details
+{
+    display: none;
+
+    color: var(--text-muted);
+    font-size: var(--text-size-small);
+}
+#ancestorList:has(.detailSwitch input:checked) .details
+{
+    display: block;
+}
+/* an entry only breaks within itself if it is longer than a whole line */
+.detailEntry
+{
+    display: inline-block;
+    vertical-align: top;
+}
+
+
+/* ==========================================================================
+   print
+   ========================================================================== */
+
+@media print
+{
+    @page landscape
+    {
+        size: landscape;
+    }
+
+    /* ---- controls ---- */
+
+    /* controls are meaningless on paper */
+    .iconButton,
+    .copySource,
+    .detailSwitch,
+    .leaflet-control-zoom,
+    .leaflet-control-zoom-fullscreen,
+    .leaflet-control-layers
+    {
+        display: none;
+    }
+
+    /* a hidden branch is missing on the printed map, so its legend entry goes as well */
+    button.legendItem[aria-pressed="false"]
+    {
+        display: none;
+    }
+
+    /* a switch which is off restricts nothing, so only one which is on is printed */
+    .birthSwitch:not(:has(input:checked))
+    {
+        display: none;
+    }
+
+    /* ---- page breaks ---- */
+
+    /* avoid page breaks within the listing of one generation */
+    section
+    {
+        break-inside: avoid;
+    }
+
+    /* the wrapper around all generations is far longer than a page, so it has to be allowed to break */
+    #ancestorList
+    {
+        break-inside: auto;
+    }
+
+    /* with the details a generation gets far longer, so it may break, but not within a person */
+    #ancestorList:has(.detailSwitch input:checked) section
+    {
+        break-inside: auto;
+    }
+    #ancestorList:has(.detailSwitch input:checked) .person
+    {
+        break-inside: avoid;
+    }
+    #ancestorList:has(.detailSwitch input:checked) :is(.sectionHeading, .stats)
+    {
+        break-inside: avoid;
+        break-after: avoid;
+    }
+
+    /* keep a card of the research focus together */
+    .focusCard
+    {
+        break-inside: avoid;
+    }
+
+    /* ---- printing a single section ---- */
+
+    /* printing a single section via its print button. the button's script marks the body, the section and - for a generation -
+       the ancestor list around it. ctrl+p marks nothing, so it keeps printing the whole document as before. */
+
+    /* everything but the section. the main heading names the starting person and stays for the generations only (printTitle).
+       it is the only heading line directly in the body, all others are inside their sections.
+       the heading of the ancestor list and the one of the map are left out, the main heading says it all and the map wants the room. */
+    body.printSection > *:not(.printTarget):not(.printTargetParent):not(.sectionHeading),
+    body.printSection:not(.printTitle) > .sectionHeading,
+    body.printSection .printTargetParent > *:not(.printTarget),
+    body.printSection #ancestorList.printTarget > .sectionHeading,
+    body.printSection #migration.printTarget > .sectionHeading
+    {
+        display: none;
+    }
+
+    /* the timeline and the map are wider than high, so they are printed in landscape.
+       the page name sits on the body rather than on the section: firefox appends an empty page after a named element otherwise. */
+    body.printSection:has(> #timeline.printTarget, > #migration.printTarget)
+    {
+        page: landscape;
+    }
+
+    /* the timeline keeps its fixed width on screen and is scaled down to the width of the page (see its viewBox) */
+    body.printSection #timeline.printTarget .timeline
+    {
+        width: 100%;
+        height: auto;
+    }
+}
